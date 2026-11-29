@@ -161,6 +161,41 @@ local function ResolveRecipeSource(rawSource, rawLocations, playerFaction)
     return true, rawSource, filtered
 end
 
+local function CollectSpellbookRanks()
+    local ranks = {}
+    local function Add(name, spellID, subtext)
+        if type(name) ~= "string" or (issecretvalue and issecretvalue(name)) then return end
+        if subtext == nil and spellID then subtext = (C_Spell and C_Spell.GetSpellSubtext and C_Spell.GetSpellSubtext(spellID)) or (GetSpellSubtext and GetSpellSubtext(spellID)) end
+        local rank = 0
+        if type(subtext) == "string" and not (issecretvalue and issecretvalue(subtext)) then rank = tonumber(subtext:match("%d+")) or 0 end
+        if not ranks[name] or rank > ranks[name] then ranks[name] = rank end
+    end
+
+    if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines and C_SpellBook.GetSpellBookSkillLineInfo and C_SpellBook.GetSpellBookItemInfo then
+        local bank = Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player or 0
+        local spellType = Enum.SpellBookItemType and Enum.SpellBookItemType.Spell or 1
+        for line = 1, C_SpellBook.GetNumSpellBookSkillLines() or 0 do
+            local lineInfo = C_SpellBook.GetSpellBookSkillLineInfo(line)
+            if lineInfo and not lineInfo.offSpecID and lineInfo.itemIndexOffset and lineInfo.numSpellBookItems then
+                for index = lineInfo.itemIndexOffset + 1, lineInfo.itemIndexOffset + lineInfo.numSpellBookItems do
+                    local item = C_SpellBook.GetSpellBookItemInfo(index, bank)
+                    if item and item.itemType == spellType and item.spellID and not item.isOffSpec then Add(item.name, item.spellID) end
+                end
+            end
+        end
+    elseif GetNumSpellTabs and GetSpellTabInfo and GetSpellBookItemName then
+        local bookType = BOOKTYPE_SPELL or "spell"
+        for tab = 1, GetNumSpellTabs() do
+            local _, _, offset, count = GetSpellTabInfo(tab)
+            for index = (offset or 0) + 1, (offset or 0) + (count or 0) do
+                local name, subtext = GetSpellBookItemName(index, bookType)
+                Add(name, nil, subtext or "")
+            end
+        end
+    end
+    return ranks
+end
+
 local function PrepareBuildContext(dataTable, questSpells)
     local playerFaction = TrainerSpells:GetPlayerFaction()
     local playerRace = TrainerSpells:GetPlayerRace()
@@ -206,6 +241,7 @@ local function PrepareBuildContext(dataTable, questSpells)
         factionName = factionName,
         priceEligible = priceEligible,
         beasts = TrainerSpells.HunterBeasts,
+        bookRanks = CollectSpellbookRanks(),
     }
 end
 
@@ -244,6 +280,10 @@ local function AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
         local beasts = ctx.beasts
         local isLearnedPetSpell = spellID and (TrainerSpells:IsPetSpellKnown(spellID) or (beasts and beasts.IsKnown and beasts.rankBySpell and beasts.rankBySpell[spellID] and beasts.IsKnown(spellID)))
         local directlyKnown = (spellID and IsPlayerSpell and IsPlayerSpell(spellID)) or isLearnedPetSpell or status == "used"
+        if not directlyKnown and type(key) == "number" then
+            local bookRank = ctx.bookRanks and ctx.bookRanks[name]
+            if bookRank and rankNum <= math.max(bookRank, 1) then directlyKnown = true end
+        end
         local entry = {
             level = lvl,
             key = key,
