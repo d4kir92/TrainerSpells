@@ -193,6 +193,22 @@ function professionPicker.GetInfo(professionKey)
     return {key = professionKey, name = TrainerSpells:GetProfessionName(professionKey) or professionKey, icon = TrainerSpells:GetProfessionIcon(professionKey), rank = 0, maxRank = 0}
 end
 
+function professionPicker.MoveLearnedRanks(groups, professionKey)
+    local info = professionPicker.GetInfo(professionKey)
+    if not info.owned or not info.name or info.maxRank <= 0 then return end
+    for _, groupName in ipairs({"available", "soon", "higher"}) do
+        local list = groups[groupName]
+        for index = #list, 1, -1 do
+            local entry = list[index]
+            local rankCap = entry.level <= 1 and 75 or entry.level + 100
+            if entry.name == info.name and rankCap <= info.maxRank then
+                table.remove(list, index)
+                table.insert(groups.known, entry)
+            end
+        end
+    end
+end
+
 function professionPicker.GetLabel(info)
     local icon = info.icon and ("|T" .. info.icon .. ":16:16|t ") or ""
     if info.owned then return icon .. info.name .. "  |cffaaaaaa" .. info.rank .. "/" .. info.maxRank .. "|r" end
@@ -742,6 +758,7 @@ function TrainerSpells:BuildProfessionViewItems(viewMode, searchText, profession
         if data and next(data) then
             local groups = TrainerSpells:ClassifyEntries(data, searchText, currentSkill, true, professionKey)
             MarkProfessionEntries(groups, professionKey, false)
+            professionPicker.MoveLearnedRanks(groups, professionKey)
             TrainerSpells:AppendGroupItems(items, groups, "tradeskillprofession_", nil, TrainerSpells:Trans("LID_SKILL"), nil, nil, "skill")
         end
 
@@ -774,6 +791,7 @@ function TrainerSpells:BuildProfessionViewItemsAsync(viewMode, searchText, profe
             professionPicker.AddRankUnlock(items, searchText, professionKey)
         end
         MarkProfessionEntries(groups, professionKey, isRecipes)
+        if professionKey and not isRecipes then professionPicker.MoveLearnedRanks(groups, professionKey) end
         if isRecipes then
             if grouping == "source" then
                 self:AppendRecipeSourceItems(items, groups, professionKey)
