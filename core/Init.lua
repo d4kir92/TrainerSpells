@@ -172,8 +172,12 @@ end
 
 TrainerSpells.SpellInfoCache = {}
 function TrainerSpells:GetSpellInfo(spell)
-    if GetSpellInfo then return GetSpellInfo(spell) end
-    if spell == nil or not C_Spell or not C_Spell.GetSpellInfo then return nil end
+    if spell == nil then return nil end
+    if not C_Spell or not C_Spell.GetSpellInfo then
+        if GetSpellInfo then return GetSpellInfo(spell) end
+
+        return nil
+    end
     if type(spell) == "number" then
         local cached = self.SpellInfoCache[spell]
         if cached then return cached[1], cached[2], cached[3], cached[4], cached[5], cached[6], cached[7] end
