@@ -407,6 +407,102 @@ function TrainerSpells:GetSettingsWindow()
             end
         end
 
+        if self.RefreshRecipeNameplates then
+            local function RefreshNameplates()
+                self:RefreshRecipeNameplates()
+            end
+
+            win:AddCategory({
+                label = "LID_SETTINGS_NAMEPLATES",
+                key = "nameplates",
+                added = "2026-12-03"
+            })
+
+            local nameplateBox = win:AddCheckbox({
+                label = "LID_RECIPE_NAMEPLATES",
+                tooltip = "LID_RECIPE_NAMEPLATES_DESC",
+                added = "2026-12-03",
+                value = TrainerSpells_Character.recipeNameplates ~= false,
+                func = function(value)
+                    TrainerSpells_Character.recipeNameplates = value
+                    win:UpdateDependencies()
+                    RefreshNameplates()
+                end
+            })
+
+            local anchorDropdown = win:AddDropdown({
+                label = "LID_RECIPE_NAMEPLATE_ANCHOR",
+                added = "2026-12-03",
+                value = TrainerSpells_Character.recipeNameplateAnchor or "TOP",
+                choices = {
+                    {
+                        value = "TOP",
+                        label = "LID_RECIPE_NAMEPLATE_TOP"
+                    },
+                    {
+                        value = "LEFT",
+                        label = "LID_RECIPE_NAMEPLATE_LEFT"
+                    },
+                    {
+                        value = "RIGHT",
+                        label = "LID_RECIPE_NAMEPLATE_RIGHT"
+                    }
+                },
+                func = function(value)
+                    TrainerSpells_Character.recipeNameplateAnchor = value
+                    RefreshNameplates()
+                end
+            })
+
+            local offsetXSlider = win:AddSlider({
+                label = "LID_RECIPE_NAMEPLATE_X",
+                added = "2026-12-03",
+                min = -60,
+                max = 60,
+                step = 1,
+                value = tonumber(TrainerSpells_Character.recipeNameplateX) or 0,
+                func = function(value)
+                    TrainerSpells_Character.recipeNameplateX = value
+                    RefreshNameplates()
+                end
+            })
+
+            local offsetYSlider = win:AddSlider({
+                label = "LID_RECIPE_NAMEPLATE_Y",
+                added = "2026-12-03",
+                min = -40,
+                max = 40,
+                step = 1,
+                value = tonumber(TrainerSpells_Character.recipeNameplateY) or 0,
+                func = function(value)
+                    TrainerSpells_Character.recipeNameplateY = value
+                    RefreshNameplates()
+                end
+            })
+
+            local sizeSlider = win:AddSlider({
+                label = "LID_RECIPE_NAMEPLATE_SIZE",
+                added = "2026-12-03",
+                min = 8,
+                max = 40,
+                step = 1,
+                value = tonumber(TrainerSpells_Character.recipeNameplateSize) or 18,
+                func = function(value)
+                    TrainerSpells_Character.recipeNameplateSize = value
+                    RefreshNameplates()
+                end
+            })
+
+            local function IsNameplatesEnabled()
+                return TrainerSpells_Character.recipeNameplates ~= false
+            end
+
+            for _, control in ipairs({anchorDropdown, offsetXSlider, offsetYSlider, sizeSlider}) do
+                win:AddDependency(control, IsNameplatesEnabled)
+                win:AddRequirement(control, nameplateBox)
+            end
+        end
+
         win:UpdateDependencies()
         win:Layout()
     end

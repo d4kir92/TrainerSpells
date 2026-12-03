@@ -136,6 +136,7 @@ function TrainerSpells:SyncOpenProfessionRecipes()
     profession.recipes = knownRecipes
     profession.recipesScanned = true
     profession.updatedAt = time and time() or nil
+    if TrainerSpells.RefreshRecipeNameplates then TrainerSpells:RefreshRecipeNameplates() end
 end
 
 local function GetRecipeSpellID(tooltipData, itemLink)
