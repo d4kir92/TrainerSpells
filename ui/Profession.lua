@@ -644,7 +644,8 @@ local function GetRecipeSourceTargets(entry)
                 if not seenVendors[vendorID] then
                     seenVendors[vendorID] = true
                     local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName or TrainerSpells:Trans("LID_SOURCE")
-                    local vendorSource = (loc.npcName or loc.zoneName) and ("Sold by " .. label) or entry.source
+                    local prefix = loc.taught and "Taught by " or "Sold by "
+                    local vendorSource = (loc.npcName or loc.zoneName) and (prefix .. label) or entry.source
                     table.insert(targets, {key = "vendor_" .. vendorID, label = label, bucket = 1, entry = CloneRecipeEntryWithLocations(entry, {loc}, vendorSource)})
                 end
             end
@@ -668,7 +669,7 @@ local function GetRecipeSourceTargets(entry)
             table.insert(targets, {key = "unknown", label = TrainerSpells:Trans("LID_UNKNOWNSOURCE"), bucket = 3, entry = entry})
         elseif src:find("^Quest") then
             table.insert(targets, {key = "quest", label = TrainerSpells:Trans("LID_QUEST_SPELL"), bucket = 2, entry = entry})
-        elseif src:find("^Sold by ") then
+        elseif src:find("^Sold by ") or src:find("^Taught by ") then
             table.insert(targets, {key = "sold_" .. src, label = src, bucket = 1, entry = entry})
         else
             table.insert(targets, {key = "other_" .. src, label = src, bucket = 3, entry = entry})

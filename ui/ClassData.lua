@@ -102,6 +102,7 @@ end
 
 local function FormatSourceLocationsText(locations)
     local vendors, seenVendors = {}, {}
+    local teachers, seenTeachers = {}, {}
     local quests, seenQuests = {}, {}
     for _, loc in ipairs(locations or {}) do
         if loc.questID then
@@ -109,6 +110,12 @@ local function FormatSourceLocationsText(locations)
             if not seenQuests[name] then
                 seenQuests[name] = true
                 table.insert(quests, name)
+            end
+        elseif loc.taught then
+            local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName
+            if label and not seenTeachers[label] then
+                seenTeachers[label] = true
+                table.insert(teachers, label)
             end
         else
             local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName
@@ -120,6 +127,7 @@ local function FormatSourceLocationsText(locations)
     end
     local parts = {}
     if #vendors > 0 then table.insert(parts, "Sold by " .. table.concat(vendors, ", ")) end
+    if #teachers > 0 then table.insert(parts, "Taught by " .. table.concat(teachers, ", ")) end
     if #quests > 0 then table.insert(parts, "Quest reward: " .. table.concat(quests, ", ")) end
     return parts
 end
@@ -131,7 +139,7 @@ local function ExtractNonLocationSourceParts(rawSource)
     while true do
         local sepStart, sepEnd = rawSource:find(" / ", start, true)
         local segment = sepStart and rawSource:sub(start, sepStart - 1) or rawSource:sub(start)
-        if segment ~= "" and not segment:find("^Sold by ") and not segment:find("^Quest reward:") then
+        if segment ~= "" and not segment:find("^Sold by ") and not segment:find("^Taught by ") and not segment:find("^Quest reward:") then
             table.insert(parts, segment)
         end
         if not sepStart then break end

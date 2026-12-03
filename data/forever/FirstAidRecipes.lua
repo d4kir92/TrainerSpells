@@ -61,6 +61,62 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 },
             },
         },
+        [240] = {
+            [10841] = {
+                icon = "Interface\\Icons\\inv_misc_bandage_20",
+                source = "Taught by Doctor Gustaf VanHowzen (Dustwallow Marsh), Doctor Gregory Victor (Arathi Highlands) / After Triage quest",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 12939,
+                        npcName = "Doctor Gustaf VanHowzen",
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 67.8,
+                        y = 49,
+                        taught = true,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 12920,
+                        npcName = "Doctor Gregory Victor",
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 73.4,
+                        y = 36.9,
+                        taught = true,
+                    },
+                },
+            },
+        },
+        [260] = {
+            [18629] = {
+                icon = "Interface\\Icons\\inv_misc_bandage_11",
+                source = "Taught by Doctor Gustaf VanHowzen (Dustwallow Marsh), Doctor Gregory Victor (Arathi Highlands) / After Triage quest",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 12939,
+                        npcName = "Doctor Gustaf VanHowzen",
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 67.8,
+                        y = 49,
+                        taught = true,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 12920,
+                        npcName = "Doctor Gregory Victor",
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 73.4,
+                        y = 36.9,
+                        taught = true,
+                    },
+                },
+            },
+        },
         [275] = {
             [1244436] = {
                 icon = "Interface\\Icons\\inv_potion_54",
@@ -73,6 +129,34 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Mount Hyjal",
                         x = 58.8,
                         y = 41.8,
+                    },
+                },
+            },
+        },
+        [290] = {
+            [18630] = {
+                icon = "Interface\\Icons\\inv_misc_bandage_12",
+                source = "Taught by Doctor Gustaf VanHowzen (Dustwallow Marsh), Doctor Gregory Victor (Arathi Highlands) / After Triage quest",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 12939,
+                        npcName = "Doctor Gustaf VanHowzen",
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 67.8,
+                        y = 49,
+                        taught = true,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 12920,
+                        npcName = "Doctor Gregory Victor",
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 73.4,
+                        y = 36.9,
+                        taught = true,
                     },
                 },
             },
