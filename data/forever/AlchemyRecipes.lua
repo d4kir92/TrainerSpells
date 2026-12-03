@@ -4,37 +4,194 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [15] = {
             [1250793] = {
                 icon = "Interface\\Icons\\inv_potion_113",
-                source = "World drop",
+                source = "Dropped by Gnarlpine Gardener (Teldrassil), Kul Tiras Sailor (Durotar)",
+                sourceLocations = {
+                    {
+                        npcID = 2007,
+                        npcName = "Gnarlpine Gardener",
+                        drop = true,
+                        uiMapID = 1438,
+                        zoneName = "Teldrassil",
+                        x = 66,
+                        y = 60.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3128,
+                        npcName = "Kul Tiras Sailor",
+                        drop = true,
+                        uiMapID = 1411,
+                        zoneName = "Durotar",
+                        x = 57.7,
+                        y = 56.1,
+                    },
+                },
             },
         },
         [25] = {
             [1250788] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_a12",
-                source = "World drop",
+                source = "Dropped by Young Wendigo (Dun Morogh), Venture Co. Hireling (Mulgore)",
+                sourceLocations = {
+                    {
+                        npcID = 1134,
+                        npcName = "Young Wendigo",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Dun Morogh",
+                        x = 42,
+                        y = 54.1,
+                    },
+                    {
+                        npcID = 2975,
+                        npcName = "Venture Co. Hireling",
+                        drop = true,
+                        uiMapID = 1412,
+                        zoneName = "Mulgore",
+                        x = 51.9,
+                        y = 68.6,
+                    },
+                },
             },
         },
         [30] = {
             [1251741] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_d13",
-                source = "World drop",
+                source = "Dropped by Tirisfal Farmer (Tirisfal Glades), Gnarlpine Mystic (Teldrassil)",
+                sourceLocations = {
+                    {
+                        npcID = 1934,
+                        npcName = "Tirisfal Farmer",
+                        drop = true,
+                        uiMapID = 1420,
+                        zoneName = "Tirisfal Glades",
+                        x = 37.2,
+                        y = 51,
+                    },
+                    {
+                        npcID = 7235,
+                        npcName = "Gnarlpine Mystic",
+                        drop = true,
+                        uiMapID = 1438,
+                        zoneName = "Teldrassil",
+                        x = 68.9,
+                        y = 52.8,
+                    },
+                },
             },
         },
         [35] = {
             [1251729] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_d14",
-                source = "World drop",
+                source = "Dropped by Kobold Geomancer (Northshire Valley -> Elwynn Forest), Dustwind Harpy (Durotar)",
+                sourceLocations = {
+                    {
+                        npcID = 476,
+                        npcName = "Kobold Geomancer",
+                        drop = true,
+                        uiMapID = 1429,
+                        zoneName = "Northshire Valley -> Elwynn Forest",
+                        x = 62.9,
+                        y = 55.2,
+                    },
+                    {
+                        npcID = 3115,
+                        npcName = "Dustwind Harpy",
+                        drop = true,
+                        uiMapID = 1411,
+                        zoneName = "Durotar",
+                        x = 47.8,
+                        y = 30.2,
+                    },
+                },
             },
         },
         [40] = {
             [1251735] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_d12",
-                source = "World drop",
+                source = "Dropped by Bloodfeather Harpy (Teldrassil), Windfury Wind Witch (Mulgore), Hatescreech (Teldrassil), Windmistress Gaedress (Teldrassil)",
+                sourceLocations = {
+                    {
+                        npcID = 2015,
+                        npcName = "Bloodfeather Harpy",
+                        drop = true,
+                        uiMapID = 1438,
+                        zoneName = "Teldrassil",
+                        x = 36.6,
+                        y = 39.7,
+                    },
+                    {
+                        npcID = 2963,
+                        npcName = "Windfury Wind Witch",
+                        drop = true,
+                        uiMapID = 1412,
+                        zoneName = "Mulgore",
+                        x = 49.2,
+                        y = 60.8,
+                    },
+                    {
+                        npcID = 272034,
+                        npcName = "Hatescreech",
+                        drop = true,
+                        uiMapID = 1438,
+                        zoneName = "Teldrassil",
+                        x = 35,
+                        y = 39.3,
+                    },
+                    {
+                        npcID = 272044,
+                        npcName = "Windmistress Gaedress",
+                        drop = true,
+                        uiMapID = 1438,
+                        zoneName = "Teldrassil",
+                        x = 33.2,
+                        y = 36.1,
+                    },
+                },
             },
         },
         [45] = {
             [1250779] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_a17",
-                source = "World drop",
+                source = "Dropped by Murloc Forager (Northshire Valley -> Elwynn Forest), Vile Fin Muckdweller (Tirisfal Glades), Vile Fin Attacker (Tirisfal Glades), Elder Finseer (Northshire Valley -> Elwynn Forest)",
+                sourceLocations = {
+                    {
+                        npcID = 46,
+                        npcName = "Murloc Forager",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Northshire Valley -> Elwynn Forest",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 1545,
+                        npcName = "Vile Fin Muckdweller",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Tirisfal Glades",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 250283,
+                        npcName = "Vile Fin Attacker",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Tirisfal Glades",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 276180,
+                        npcName = "Elder Finseer",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Northshire Valley -> Elwynn Forest",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
         },
         [50] = {
@@ -161,13 +318,54 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [80] = {
             [1251742] = {
                 icon = "Interface\\Icons\\inv_misc_potionsete",
-                source = "World drop",
+                source = "Dropped by Stormscale Siren (Darkshore), Theramore Preserver (The Barrens)",
+                sourceLocations = {
+                    {
+                        npcID = 2180,
+                        npcName = "Stormscale Siren",
+                        drop = true,
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 55.7,
+                        y = 34.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3386,
+                        npcName = "Theramore Preserver",
+                        drop = true,
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 61.6,
+                        y = 54.9,
+                    },
+                },
             },
         },
         [85] = {
             [1251730] = {
                 icon = "Interface\\Icons\\inv_misc_potionsetc",
-                source = "World drop",
+                source = "Dropped by Blackwood Totemic (Darkshore), Witchwing Windcaller (The Barrens)",
+                sourceLocations = {
+                    {
+                        npcID = 2169,
+                        npcName = "Blackwood Totemic",
+                        drop = true,
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 47.4,
+                        y = 59.4,
+                    },
+                    {
+                        npcID = 3280,
+                        npcName = "Witchwing Windcaller",
+                        drop = true,
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 38.8,
+                        y = 14,
+                    },
+                },
             },
         },
         [90] = {
@@ -199,7 +397,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1251736] = {
                 icon = "Interface\\Icons\\inv_misc_potionsetf",
-                source = "World drop",
+                source = "Dropped by Raging Rot Hide (Silverpine Forest)",
+                sourceLocations = {
+                    {
+                        npcID = 1943,
+                        npcName = "Raging Rot Hide",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 65.8,
+                        y = 24,
+                    },
+                },
             },
         },
         [95] = {
@@ -702,7 +911,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [21923] = {
                 icon = "Interface\\Icons\\inv_potion_76",
-                source = "World drop",
+                source = "Dropped by Frenzied Plaguehound (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8598,
+                        npcName = "Frenzied Plaguehound",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Eastern Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [1250791] = {
                 icon = "Interface\\Icons\\inv_potion_107",
@@ -934,7 +1154,27 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [240] = {
             [11466] = {
                 icon = "Interface\\Icons\\inv_potion_28",
-                source = "World drop",
+                source = "Dropped by Skeletal Flayer (Western Plaguelands), Slavering Ghoul (Western Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 1783,
+                        npcName = "Skeletal Flayer",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Western Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 1791,
+                        npcName = "Slavering Ghoul",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Western Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [11468] = {
                 icon = "Interface\\Icons\\inv_potion_14",
@@ -1050,7 +1290,36 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [26277] = {
                 icon = "Interface\\Icons\\inv_potion_62",
-                source = "World drop",
+                source = "Dropped by Dark Iron Slaver (Searing Gorge), Dark Iron Taskmaster (Searing Gorge), Dark Iron Watchman (Searing Gorge)",
+                sourceLocations = {
+                    {
+                        npcID = 5844,
+                        npcName = "Dark Iron Slaver",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 42.8,
+                        y = 42.8,
+                    },
+                    {
+                        npcID = 5846,
+                        npcName = "Dark Iron Taskmaster",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 42.5,
+                        y = 39.8,
+                    },
+                    {
+                        npcID = 8637,
+                        npcName = "Dark Iron Watchman",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 62.7,
+                        y = 59.9,
+                    },
+                },
             },
             [1250778] = {
                 icon = "Interface\\Icons\\trade_alchemy_dpotion_a25",
@@ -1080,7 +1349,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [255] = {
             [17552] = {
                 icon = "Interface\\Icons\\inv_potion_41",
-                source = "World drop",
+                source = "Dropped by Blackrock Slayer (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 7027,
+                        npcName = "Blackrock Slayer",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 46.5,
+                        y = 46.3,
+                    },
+                },
             },
         },
         [260] = {
@@ -1162,7 +1442,45 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [270] = {
             [17555] = {
                 icon = "Interface\\Icons\\inv_potion_29",
-                source = "World drop",
+                source = "Dropped by Scarlet Cleric (Eastern Plaguelands), Scarlet Curate (Eastern Plaguelands), Scarlet Archmage (Eastern Plaguelands), Scarlet Enchanter (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 9449,
+                        npcName = "Scarlet Cleric",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Eastern Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 9450,
+                        npcName = "Scarlet Curate",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 76.5,
+                        y = 72.3,
+                    },
+                    {
+                        npcID = 9451,
+                        npcName = "Scarlet Archmage",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 76.4,
+                        y = 72.3,
+                    },
+                    {
+                        npcID = 9452,
+                        npcName = "Scarlet Enchanter",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Eastern Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
         },
         [275] = {
@@ -1430,7 +1748,27 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [17571] = {
                 icon = "Interface\\Icons\\inv_potion_32",
-                source = "World drop",
+                source = "Dropped by Legashi Rogue (Azshara), Jadefire Rogue (Felwood)",
+                sourceLocations = {
+                    {
+                        npcID = 6201,
+                        npcName = "Legashi Rogue",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 61.1,
+                        y = 20.5,
+                    },
+                    {
+                        npcID = 7106,
+                        npcName = "Jadefire Rogue",
+                        drop = true,
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 36.5,
+                        y = 67.2,
+                    },
+                },
             },
             [1250786] = {
                 icon = "Interface\\Icons\\inv_potion_164",
@@ -1604,23 +1942,105 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [290] = {
             [17574] = {
                 icon = "Interface\\Icons\\inv_potion_24",
-                source = "World drop",
+                source = "Dropped by Firebrand Invoker (Blackrock Spire), Firebrand Pyromancer (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 9262,
+                        npcName = "Firebrand Invoker",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                    {
+                        npcID = 9264,
+                        npcName = "Firebrand Pyromancer",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [17575] = {
                 icon = "Interface\\Icons\\inv_potion_20",
-                source = "World drop",
+                source = "Dropped by Frostmaul Giant (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7428,
+                        npcName = "Frostmaul Giant",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 61.8,
+                        y = 68.6,
+                    },
+                },
             },
             [17576] = {
                 icon = "Interface\\Icons\\inv_potion_22",
-                source = "World drop",
+                source = "Dropped by Rotting Behemoth (Western Plaguelands), Decaying Horror (Western Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 1812,
+                        npcName = "Rotting Behemoth",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 62.8,
+                        y = 35.4,
+                    },
+                    {
+                        npcID = 1813,
+                        npcName = "Decaying Horror",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 61.8,
+                        y = 35,
+                    },
+                },
             },
             [17577] = {
                 icon = "Interface\\Icons\\inv_potion_83",
-                source = "World drop",
+                source = "Dropped by Cobalt Mageweaver (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7437,
+                        npcName = "Cobalt Mageweaver",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 57.2,
+                        y = 51.4,
+                    },
+                },
             },
             [17578] = {
                 icon = "Interface\\Icons\\inv_potion_23",
-                source = "World drop",
+                source = "Dropped by Dark Adept (Eastern Plaguelands), Shadowmage (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8546,
+                        npcName = "Dark Adept",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 52.2,
+                        y = 38,
+                    },
+                    {
+                        npcID = 8550,
+                        npcName = "Shadowmage",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 52.2,
+                        y = 38,
+                    },
+                },
             },
             [17579] = {
                 icon = "Interface\\Icons\\inv_potion_09",
@@ -1668,7 +2088,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [295] = {
             [17580] = {
                 icon = "Interface\\Icons\\inv_potion_76",
-                source = "Sold by Magnus Frostwake (Western Plaguelands) / World drop",
+                source = "Sold by Magnus Frostwake (Western Plaguelands) / Dropped by Darkmaster Gandling (Scholomance)",
                 sourceLocations = {
                     {
                         npcID = 11278,
@@ -1677,6 +2097,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Western Plaguelands",
                         x = 68,
                         y = 77.4,
+                    },
+                    {
+                        npcID = 1853,
+                        npcName = "Darkmaster Gandling",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
                     },
                 },
             },
@@ -1698,7 +2127,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [17635] = {
                 icon = "Interface\\Icons\\inv_potion_62",
-                source = "Sold by Pix Xizzix (Stranglethorn Vale) / World drop",
+                source = "Sold by Pix Xizzix (Stranglethorn Vale) / Dropped by General Drakkisath (Blackrock Spire)",
                 sourceLocations = {
                     {
                         npcID = 227853,
@@ -1707,12 +2136,21 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Stranglethorn Vale",
                         x = 28.4,
                         y = 75.8,
+                    },
+                    {
+                        npcID = 10363,
+                        npcName = "General Drakkisath",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
                     },
                 },
             },
             [17636] = {
                 icon = "Interface\\Icons\\inv_potion_97",
-                source = "Sold by Pix Xizzix (Stranglethorn Vale) / World drop",
+                source = "Sold by Pix Xizzix (Stranglethorn Vale) / Dropped by Balnazzar (Stratholme)",
                 sourceLocations = {
                     {
                         npcID = 227853,
@@ -1721,12 +2159,21 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Stranglethorn Vale",
                         x = 28.4,
                         y = 75.8,
+                    },
+                    {
+                        npcID = 10813,
+                        npcName = "Balnazzar",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 26.5,
+                        y = 10.4,
                     },
                 },
             },
             [17637] = {
                 icon = "Interface\\Icons\\inv_potion_41",
-                source = "Sold by Pix Xizzix (Stranglethorn Vale) / World drop",
+                source = "Sold by Pix Xizzix (Stranglethorn Vale) / Dropped by Ras Frostwhisper (Scholomance)",
                 sourceLocations = {
                     {
                         npcID = 227853,
@@ -1736,11 +2183,20 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         x = 28.4,
                         y = 75.8,
                     },
+                    {
+                        npcID = 10508,
+                        npcName = "Ras Frostwhisper",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
                 },
             },
             [17638] = {
                 icon = "Interface\\Icons\\inv_potion_48",
-                source = "Sold by Pix Xizzix (Stranglethorn Vale) / World drop",
+                source = "Sold by Pix Xizzix (Stranglethorn Vale) / Dropped by Gyth (Blackrock Spire)",
                 sourceLocations = {
                     {
                         npcID = 227853,
@@ -1749,6 +2205,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Stranglethorn Vale",
                         x = 28.4,
                         y = 75.8,
+                    },
+                    {
+                        npcID = 10339,
+                        npcName = "Gyth",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
                     },
                 },
             },

@@ -100,7 +100,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [20] = {
             [7443] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "Sold by Jessara Cordell (Stormwind City), Nata Dawnstrider (Thunder Bluff), Kithas (Orgrimmar), Vaean (Darnassus), Thaddeus Webb (Undercity), Tilli Thistlefuzz (Ironforge), Lilly (Silverpine Forest), Leo Sarn (Silverpine Forest), Kania (Silithus), Eaysaa Brightgust (Zephras Isle), Nasalanna Windsinger (Zephras Isle) / World drop",
+                source = "Sold by Jessara Cordell (Stormwind City), Nata Dawnstrider (Thunder Bluff), Kithas (Orgrimmar), Vaean (Darnassus), Thaddeus Webb (Undercity), Tilli Thistlefuzz (Ironforge), Lilly (Silverpine Forest), Leo Sarn (Silverpine Forest), Kania (Silithus), Eaysaa Brightgust (Zephras Isle), Nasalanna Windsinger (Zephras Isle) / Dropped by Carnivous the Breaker (Darkshore)",
                 sourceLocations = {
                     {
                         faction = "Alliance",
@@ -198,6 +198,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         x = 43.2,
                         y = 43.2,
                     },
+                    {
+                        npcID = 2186,
+                        npcName = "Carnivous the Breaker",
+                        drop = true,
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 40.4,
+                        y = 70.4,
+                    },
                 },
             },
         },
@@ -210,7 +219,27 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [70] = {
             [1248458] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Vile Fin Tidehunter (Silverpine Forest), Coastal Frenzy (Darkshore)",
+                sourceLocations = {
+                    {
+                        npcID = 1768,
+                        npcName = "Vile Fin Tidehunter",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 61.1,
+                        y = 17.3,
+                    },
+                    {
+                        npcID = 2174,
+                        npcName = "Coastal Frenzy",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Darkshore",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
         },
         [80] = {
@@ -336,7 +365,43 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [448624] = {
                 icon = "Interface\\Icons\\inv_scroll_09",
-                source = "World drop",
+                source = "Dropped by Fel Interloper, Fel Interloper (Blasted Lands), Fel Interloper (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 223340,
+                        npcName = "Fel Interloper",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 223543,
+                        npcName = "Fel Interloper",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 223544,
+                        npcName = "Fel Interloper",
+                        drop = true,
+                        uiMapID = 1419,
+                        zoneName = "Blasted Lands",
+                        x = 52.3,
+                        y = 41.3,
+                    },
+                    {
+                        npcID = 230146,
+                        npcName = "Fel Interloper",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 51.7,
+                        y = 48.5,
+                    },
+                },
             },
         },
         [125] = {
@@ -655,15 +720,156 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [145] = {
             [13612] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Dark Iron Dwarf (Wetlands), Dark Iron Saboteur (Wetlands), Dark Iron Tunneler (Wetlands), Dark Iron Demolitionist (Wetlands) (+1)",
+                sourceLocations = {
+                    {
+                        npcID = 1051,
+                        npcName = "Dark Iron Dwarf",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 54.5,
+                        y = 21.5,
+                    },
+                    {
+                        npcID = 1052,
+                        npcName = "Dark Iron Saboteur",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 53,
+                        y = 19.3,
+                    },
+                    {
+                        npcID = 1053,
+                        npcName = "Dark Iron Tunneler",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 51.7,
+                        y = 19.8,
+                    },
+                    {
+                        npcID = 1054,
+                        npcName = "Dark Iron Demolitionist",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 55,
+                        y = 22.4,
+                    },
+                    {
+                        npcID = 1364,
+                        npcName = "Balgaras the Foul",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 56.9,
+                        y = 24.6,
+                    },
+                },
             },
             [13617] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Crazed Ancient (Ashenvale), Withered Ancient (Ashenvale), Charred Ancient (Stonetalon Mountains), Blackened Ancient (Stonetalon Mountains) (+1)",
+                sourceLocations = {
+                    {
+                        npcID = 3834,
+                        npcName = "Crazed Ancient",
+                        drop = true,
+                        uiMapID = 1440,
+                        zoneName = "Ashenvale",
+                        x = 59.4,
+                        y = 39.2,
+                    },
+                    {
+                        npcID = 3919,
+                        npcName = "Withered Ancient",
+                        drop = true,
+                        uiMapID = 1440,
+                        zoneName = "Ashenvale",
+                        x = 56.3,
+                        y = 36.3,
+                    },
+                    {
+                        npcID = 4028,
+                        npcName = "Charred Ancient",
+                        drop = true,
+                        uiMapID = 1442,
+                        zoneName = "Stonetalon Mountains",
+                        x = 33.2,
+                        y = 67.9,
+                    },
+                    {
+                        npcID = 4029,
+                        npcName = "Blackened Ancient",
+                        drop = true,
+                        uiMapID = 1442,
+                        zoneName = "Stonetalon Mountains",
+                        x = 31.9,
+                        y = 64,
+                    },
+                    {
+                        npcID = 4030,
+                        npcName = "Vengeful Ancient",
+                        drop = true,
+                        uiMapID = 1442,
+                        zoneName = "Stonetalon Mountains",
+                        x = 30.4,
+                        y = 68.1,
+                    },
+                },
             },
             [13620] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Torn Fin Muckdweller (Hillsbrad Foothills), Torn Fin Coastrunner (Hillsbrad Foothills), Torn Fin Oracle (Hillsbrad Foothills), Torn Fin Tidehunter (Hillsbrad Foothills) (+1)",
+                sourceLocations = {
+                    {
+                        npcID = 2374,
+                        npcName = "Torn Fin Muckdweller",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 27,
+                        y = 70.5,
+                    },
+                    {
+                        npcID = 2375,
+                        npcName = "Torn Fin Coastrunner",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 28,
+                        y = 71.2,
+                    },
+                    {
+                        npcID = 2376,
+                        npcName = "Torn Fin Oracle",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 42.1,
+                        y = 68.3,
+                    },
+                    {
+                        npcID = 2377,
+                        npcName = "Torn Fin Tidehunter",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 42.6,
+                        y = 68.6,
+                    },
+                    {
+                        npcID = 14276,
+                        npcName = "Scargil",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 29.1,
+                        y = 73.6,
+                    },
+                },
             },
         },
         [150] = {
@@ -817,7 +1023,54 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [200] = {
             [13698] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Witherbark Headhunter (Arathi Highlands), Witherbark Shadow Hunter (Arathi Highlands), Witherbark Berserker (Arathi Highlands), Zalas Witherbark (Arathi Highlands) (+1)",
+                sourceLocations = {
+                    {
+                        npcID = 2556,
+                        npcName = "Witherbark Headhunter",
+                        drop = true,
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 68.4,
+                        y = 75.4,
+                    },
+                    {
+                        npcID = 2557,
+                        npcName = "Witherbark Shadow Hunter",
+                        drop = true,
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 68.1,
+                        y = 80.5,
+                    },
+                    {
+                        npcID = 2558,
+                        npcName = "Witherbark Berserker",
+                        drop = true,
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 23.7,
+                        y = 65.5,
+                    },
+                    {
+                        npcID = 2605,
+                        npcName = "Zalas Witherbark",
+                        drop = true,
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 67.1,
+                        y = 78.7,
+                    },
+                    {
+                        npcID = 2606,
+                        npcName = "Nimar the Slayer",
+                        drop = true,
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 67,
+                        y = 68.5,
+                    },
+                },
             },
             [25126] = {
                 icon = "Interface\\Icons\\inv_potion_103",
@@ -1131,7 +1384,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [215] = {
             [13841] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Venture Co. Strip Miner (Blackwater Cove -> Stranglethorn Vale)",
+                sourceLocations = {
+                    {
+                        npcID = 674,
+                        npcName = "Venture Co. Strip Miner",
+                        drop = true,
+                        uiMapID = 1434,
+                        zoneName = "Blackwater Cove -> Stranglethorn Vale",
+                        x = 41.6,
+                        y = 43.6,
+                    },
+                },
             },
         },
         [220] = {
@@ -1263,11 +1527,87 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [225] = {
             [13868] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Swampwalker (Swamp of Sorrows), Swampwalker Elder (Swamp of Sorrows), Tangled Horror (Swamp of Sorrows), Mire Lord (Swamp of Sorrows) (+1)",
+                sourceLocations = {
+                    {
+                        npcID = 764,
+                        npcName = "Swampwalker",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 27.7,
+                        y = 37,
+                    },
+                    {
+                        npcID = 765,
+                        npcName = "Swampwalker Elder",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 11.5,
+                        y = 32.4,
+                    },
+                    {
+                        npcID = 766,
+                        npcName = "Tangled Horror",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 58.4,
+                        y = 47.1,
+                    },
+                    {
+                        npcID = 1081,
+                        npcName = "Mire Lord",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 5.5,
+                        y = 31.4,
+                    },
+                    {
+                        npcID = 14448,
+                        npcName = "Molt Thorn",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 33.3,
+                        y = 40.4,
+                    },
+                },
             },
             [13882] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Syndicate Assassin (Alterac Mountains), Wastewander Assassin (Tanaris), Wastewander Scofflaw (Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 2246,
+                        npcName = "Syndicate Assassin",
+                        drop = true,
+                        uiMapID = 1416,
+                        zoneName = "Alterac Mountains",
+                        x = 39.6,
+                        y = 17.2,
+                    },
+                    {
+                        npcID = 5623,
+                        npcName = "Wastewander Assassin",
+                        drop = true,
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 61.8,
+                        y = 37.9,
+                    },
+                    {
+                        npcID = 7805,
+                        npcName = "Wastewander Scofflaw",
+                        drop = true,
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 66.2,
+                        y = 35,
+                    },
+                },
             },
             [435481] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
@@ -1385,7 +1725,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [255] = {
             [20008] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Vilebranch Shadowcaster (The Hinterlands)",
+                sourceLocations = {
+                    {
+                        npcID = 2642,
+                        npcName = "Vilebranch Shadowcaster",
+                        drop = true,
+                        uiMapID = 1425,
+                        zoneName = "The Hinterlands",
+                        x = 65,
+                        y = 70.6,
+                    },
+                },
             },
         },
         [260] = {
@@ -1397,15 +1748,48 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [265] = {
             [13898] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Pyromancer Loregrain (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 9024,
+                        npcName = "Pyromancer Loregrain",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [15596] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Lord Roccor (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 9025,
+                        npcName = "Lord Roccor",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [20014] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Atal'ai Witch Doctor (The Temple of Atal'Hakkar)",
+                sourceLocations = {
+                    {
+                        npcID = 5259,
+                        npcName = "Atal'ai Witch Doctor",
+                        drop = true,
+                        uiMapID = 1435,
+                        zoneName = "The Temple of Atal'Hakkar",
+                        x = 69.9,
+                        y = 53.5,
+                    },
+                },
             },
             [20017] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
@@ -1439,7 +1823,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20012] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Legashi Rogue (Azshara)",
+                sourceLocations = {
+                    {
+                        npcID = 6201,
+                        npcName = "Legashi Rogue",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 61.1,
+                        y = 20.5,
+                    },
+                },
             },
         },
         [275] = {
@@ -1525,7 +1920,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [280] = {
             [20016] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Scarlet Warder (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 9447,
+                        npcName = "Scarlet Warder",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Eastern Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
         },
         [285] = {
@@ -1545,13 +1951,35 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20029] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Anguished Highborne (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7524,
+                        npcName = "Anguished Highborne",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 53.5,
+                        y = 43.8,
+                    },
+                },
             },
         },
         [290] = {
             [20028] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Scarlet Enchanter (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 9452,
+                        npcName = "Scarlet Enchanter",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Eastern Plaguelands",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [20051] = {
                 icon = "Interface\\Icons\\inv_wand_09",
@@ -1659,11 +2087,33 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [295] = {
             [20010] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Deadwind Warlock (Deadwind Pass)",
+                sourceLocations = {
+                    {
+                        npcID = 7372,
+                        npcName = "Deadwind Warlock",
+                        drop = true,
+                        uiMapID = 1430,
+                        zoneName = "Deadwind Pass",
+                        x = 63,
+                        y = 73.5,
+                    },
+                },
             },
             [20013] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Spirestone Mystic (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 9198,
+                        npcName = "Spirestone Mystic",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [20023] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
@@ -1671,11 +2121,33 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20030] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Blackhand Elite (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 10317,
+                        npcName = "Blackhand Elite",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [20033] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Thuzadin Shadowcaster (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10398,
+                        npcName = "Thuzadin Shadowcaster",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 26.5,
+                        y = 10.4,
+                    },
+                },
             },
         },
         [300] = {
@@ -1693,19 +2165,72 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20032] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
-                source = "World drop",
+                source = "Dropped by Spectral Researcher (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 10499,
+                        npcName = "Spectral Researcher",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
             },
             [20034] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Scarlet Spellbinder (Western Plaguelands), Scarlet Archmage (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 4494,
+                        npcName = "Scarlet Spellbinder",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 55,
+                        y = 25.9,
+                    },
+                    {
+                        npcID = 9451,
+                        npcName = "Scarlet Archmage",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 76.4,
+                        y = 72.3,
+                    },
+                },
             },
             [20035] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Scholomance Adept (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 10469,
+                        npcName = "Scholomance Adept",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
             },
             [20036] = {
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
-                source = "World drop",
+                source = "Dropped by Crimson Sorcerer (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10422,
+                        npcName = "Crimson Sorcerer",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 26.5,
+                        y = 10.4,
+                    },
+                },
             },
             [22749] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
@@ -1777,7 +2302,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25072] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
-                source = "World drop",
+                source = "Dropped by Emperor Vek'nilash (Temple of Ahn'Qiraj)",
+                sourceLocations = {
+                    {
+                        npcID = 15275,
+                        npcName = "Emperor Vek'nilash",
+                        drop = true,
+                        uiMapID = 1451,
+                        zoneName = "Temple of Ahn'Qiraj",
+                        x = 28.6,
+                        y = 92.3,
+                    },
+                },
             },
             [25073] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
@@ -1833,7 +2369,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25084] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
-                source = "World drop",
+                source = "Dropped by Emperor Vek'lor (Temple of Ahn'Qiraj)",
+                sourceLocations = {
+                    {
+                        npcID = 15276,
+                        npcName = "Emperor Vek'lor",
+                        drop = true,
+                        uiMapID = 1451,
+                        zoneName = "Temple of Ahn'Qiraj",
+                        x = 28.6,
+                        y = 92.3,
+                    },
+                },
             },
             [25086] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
@@ -1897,7 +2444,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1213607] = {
                 icon = "Interface\\Icons\\inv_scroll_14",
-                source = "Sold by Kania (Silithus) / World drop",
+                source = "Sold by Kania (Silithus) / Dropped by Gilded Scarab (Temple of Ahn'Qiraj)",
                 sourceLocations = {
                     {
                         npcID = 15419,
@@ -1906,6 +2453,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Silithus",
                         x = 52,
                         y = 39.4,
+                    },
+                    {
+                        npcID = 234193,
+                        npcName = "Gilded Scarab",
+                        drop = true,
+                        uiMapID = 1451,
+                        zoneName = "Temple of Ahn'Qiraj",
+                        x = 28.6,
+                        y = 92.3,
                     },
                 },
             },

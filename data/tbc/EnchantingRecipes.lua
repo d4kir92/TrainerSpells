@@ -1,226 +1,846 @@
-TrainerSpellsBuiltin_AddProfessionRecipes("Enchanting", {
-    [305] = {
-        [27948] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+TrainerSpellsBuiltin_AddProfessionRecipes(
+    "Enchanting",
+    {
+        [305] = {
+            [27948] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
         },
-    },
-    [310] = {
-        [28016] = {
-            icon = "Interface\\Icons\\inv_potion_101",
-            source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
+        [310] = {
+            [28016] = {
+                icon = "Interface\\Icons\\inv_potion_101",
+                source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16635,
+                        npcName = "Lyna",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 70.2,
+                        y = 24.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16722,
+                        npcName = "Egomis",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 39.8,
+                        y = 40.2,
+                    },
+                    {
+                        npcID = 19663,
+                        npcName = "Madame Ruby",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 63.3,
+                        y = 71,
+                    },
+                },
+            },
         },
-    },
-    [320] = {
-        [27906] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Ethereum Nullifier and Ethereum Jailor (Netherstorm)",
+        [320] = {
+            [27906] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Ethereum Nullifier and Ethereum Jailor (Netherstorm)",
+                sourceLocations = {
+                    {
+                        npcID = 22822,
+                        npcName = "Ethereum Nullifier",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Netherstorm",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 23008,
+                        npcName = "Ethereum Jailor",
+                        drop = true,
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 67.2,
+                        y = 41,
+                    },
+                },
+            },
+            [27950] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Ethereal Priest (Mana-Tombs)",
+                sourceLocations = {
+                    {
+                        npcID = 18317,
+                        npcName = "Ethereal Priest",
+                        drop = true,
+                        uiMapID = 1952,
+                        zoneName = "Mana-Tombs",
+                        x = 39.7,
+                        y = 60.2,
+                    },
+                    {
+                        npcID = 20257,
+                        npcName = "Ethereal Priest (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-        [27950] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Ethereal Priest (Mana-Tombs)",
+        [325] = {
+            [27911] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Friendly)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 17585,
+                        npcName = "Quartermaster Urgronn",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.9,
+                        y = 37.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 17657,
+                        npcName = "Logistics Officer Ulrike",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 56.7,
+                        y = 62.6,
+                    },
+                },
+            },
+            [27945] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Aged Dalaran Wizard (Alterac Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 18664,
+                        npcName = "Aged Dalaran Wizard",
+                        uiMapID = 1446,
+                        zoneName = "Old Hillsbrad Foothills",
+                        x = 65.7,
+                        y = 49.8,
+                    },
+                },
+            },
+            [34003] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Sold by Karaaz (Netherstorm) / Paulsta'ats (Nagrand) (requires The Consortium - Friendly)",
+                sourceLocations = {
+                    {
+                        npcID = 20242,
+                        npcName = "Karaaz",
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 43.6,
+                        y = 34.3,
+                    },
+                    {
+                        npcID = 23007,
+                        npcName = "Paulsta'ats",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 30.2,
+                        y = 57.1,
+                    },
+                },
+            },
+            [34009] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Madame Ruby (Shattrath City)",
+                sourceLocations = {
+                    {
+                        npcID = 19663,
+                        npcName = "Madame Ruby",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 63.3,
+                        y = 71,
+                    },
+                },
+            },
         },
-    },
-    [325] = {
-        [27911] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Friendly)",
+        [330] = {
+            [27962] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
         },
-        [27945] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Aged Dalaran Wizard (Alterac Mountains)",
+        [335] = {
+            [27913] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [28022] = {
+                icon = "Interface\\Icons\\inv_enchant_shardprismaticlarge",
+                source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16635,
+                        npcName = "Lyna",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 70.2,
+                        y = 24.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16722,
+                        npcName = "Egomis",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 39.8,
+                        y = 40.2,
+                    },
+                    {
+                        npcID = 19663,
+                        npcName = "Madame Ruby",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 63.3,
+                        y = 71,
+                    },
+                },
+            },
         },
-        [34003] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Sold by Karaaz (Netherstorm) / Paulsta'ats (Nagrand) (requires The Consortium - Friendly)",
+        [340] = {
+            [27946] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [27951] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Raging Skeleton (Auchenai Crypts)",
+                sourceLocations = {
+                    {
+                        npcID = 18521,
+                        npcName = "Raging Skeleton",
+                        drop = true,
+                        uiMapID = 1952,
+                        zoneName = "Auchenai Crypts",
+                        x = 36.1,
+                        y = 65.6,
+                    },
+                    {
+                        npcID = 20315,
+                        npcName = "Raging Skeleton (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [27967] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Karaaz (Netherstorm) / Paulsta'ats (Nagrand) (requires The Consortium - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 20242,
+                        npcName = "Karaaz",
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 43.6,
+                        y = 34.3,
+                    },
+                    {
+                        npcID = 23007,
+                        npcName = "Paulsta'ats",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 30.2,
+                        y = 57.1,
+                    },
+                },
+            },
+            [27968] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Sunfury Researcher (Netherstorm)",
+                sourceLocations = {
+                    {
+                        npcID = 20136,
+                        npcName = "Sunfury Researcher",
+                        drop = true,
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 52.1,
+                        y = 83.6,
+                    },
+                },
+            },
+            [28019] = {
+                icon = "Interface\\Icons\\inv_potion_141",
+                source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16635,
+                        npcName = "Lyna",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 70.2,
+                        y = 24.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16722,
+                        npcName = "Egomis",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 39.8,
+                        y = 40.2,
+                    },
+                    {
+                        npcID = 19663,
+                        npcName = "Madame Ruby",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 63.3,
+                        y = 71,
+                    },
+                },
+            },
         },
-        [34009] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Madame Ruby (Shattrath City)",
+        [345] = {
+            [27960] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Revered)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 17585,
+                        npcName = "Quartermaster Urgronn",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.9,
+                        y = 37.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 17657,
+                        npcName = "Logistics Officer Ulrike",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 56.7,
+                        y = 62.6,
+                    },
+                },
+            },
+            [33992] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
         },
-    },
-    [330] = {
-        [27962] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+        [350] = {
+            [27914] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Coilfang Oracle (The Steamvault)",
+                sourceLocations = {
+                    {
+                        npcID = 17803,
+                        npcName = "Coilfang Oracle",
+                        drop = true,
+                        uiMapID = 1946,
+                        zoneName = "The Steamvault",
+                        x = 50.4,
+                        y = 40.9,
+                    },
+                    {
+                        npcID = 20622,
+                        npcName = "Coilfang Oracle (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [27971] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Shattered Hand Centurion (The Shattered Halls)",
+                sourceLocations = {
+                    {
+                        npcID = 17465,
+                        npcName = "Shattered Hand Centurion",
+                        drop = true,
+                        uiMapID = 1944,
+                        zoneName = "The Shattered Halls",
+                        x = 47.7,
+                        y = 52,
+                    },
+                    {
+                        npcID = 20583,
+                        npcName = "Shattered Hand Centurion (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [27972] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan, The Shattered Halls); also found in Sealed Scroll Case",
+            },
+            [27975] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Bash'ir Spell-Thief and Simon Unit (Blade's Edge Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 22242,
+                        npcName = "Bash'ir Spell-Thief",
+                        drop = true,
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 52.7,
+                        y = 15.6,
+                    },
+                    {
+                        npcID = 22243,
+                        npcName = "Bash'ir Arcanist",
+                        drop = true,
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 51.7,
+                        y = 16.6,
+                    },
+                },
+            },
+            [32665] = {
+                icon = "Interface\\Icons\\inv_rod_enchantedadamantite",
+                source = "Sold by Rungor (Terokkar Forest, Horde) / Vodesiin (Hellfire Peninsula, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18960,
+                        npcName = "Rungor",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 48.7,
+                        y = 46,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19004,
+                        npcName = "Vodesiin",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 24.4,
+                        y = 38.8,
+                    },
+                },
+            },
+            [33999] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                },
+            },
+            [34005] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Eclipsion Archmage (Shadowmoon Valley)",
+                sourceLocations = {
+                    {
+                        npcID = 19796,
+                        npcName = "Eclipsion Archmage",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 46.8,
+                        y = 67.5,
+                    },
+                },
+            },
+            [34006] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Voidshrieker (Netherstorm)",
+                sourceLocations = {
+                    {
+                        npcID = 18870,
+                        npcName = "Voidshrieker",
+                        drop = true,
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 62.8,
+                        y = 40.1,
+                    },
+                },
+            },
+            [34010] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                },
+            },
+            [42620] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Apprentice Darius (Deadwind Pass) (requires The Violet Eye - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 18255,
+                        npcName = "Apprentice Darius",
+                        uiMapID = 1430,
+                        zoneName = "Deadwind Pass",
+                        x = 46.9,
+                        y = 75.4,
+                    },
+                },
+            },
         },
-    },
-    [335] = {
-        [27913] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+        [360] = {
+            [27917] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Bloodmaul Geomancer (Blade's Edge Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 19952,
+                        npcName = "Bloodmaul Geomancer",
+                        drop = true,
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 45.4,
+                        y = 75.7,
+                    },
+                },
+            },
+            [27920] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Ythyar (Karazhan) (requires The Consortium - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 17518,
+                        npcName = "Ythyar",
+                        uiMapID = 1430,
+                        zoneName = "Karazhan",
+                        x = 46.7,
+                        y = 70.2,
+                    },
+                },
+            },
+            [27924] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Alurmi (Tanaris) (requires Keepers of Time - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 21643,
+                        npcName = "Alurmi",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 63.6,
+                        y = 57.6,
+                    },
+                },
+            },
+            [27947] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Deadwind Pass, Karazhan); also found in Sealed Scroll Case",
+            },
+            [27977] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Eredar Deathbringer (The Arcatraz)",
+                sourceLocations = {
+                    {
+                        npcID = 20880,
+                        npcName = "Eredar Deathbringer",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 21594,
+                        npcName = "Eredar Deathbringer (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [28003] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan, Nagrand); also found in Sealed Scroll Case",
+            },
+            [28004] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan, The Shattered Halls, The Slave Pens); also found in Sealed Scroll Case",
+            },
+            [33994] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                },
+            },
+            [33997] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Sold by Alurmi (Tanaris) (requires Keepers of Time - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 21643,
+                        npcName = "Alurmi",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 63.6,
+                        y = 57.6,
+                    },
+                },
+            },
+            [34007] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan)",
+            },
+            [34008] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [46594] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
         },
-        [28022] = {
-            icon = "Interface\\Icons\\inv_enchant_shardprismaticlarge",
-            source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
+        [370] = {
+            [27926] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                },
+            },
+            [27954] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Phantom Stagehand (Karazhan)",
+                sourceLocations = {
+                    {
+                        npcID = 16472,
+                        npcName = "Phantom Stagehand",
+                        drop = true,
+                        uiMapID = 1430,
+                        zoneName = "Karazhan",
+                        x = 46.7,
+                        y = 70.2,
+                    },
+                },
+            },
         },
-    },
-    [340] = {
-        [27946] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+        [375] = {
+            [27927] = {
+                icon = "Interface\\Icons\\inv_misc_note_01",
+                source = "Sold by Nakodu (Shattrath City) (requires Lower City - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 21655,
+                        npcName = "Nakodu",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 62,
+                        y = 68.8,
+                    },
+                },
+            },
+            [27981] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Shade of Aran (Karazhan)",
+                sourceLocations = {
+                    {
+                        npcID = 16524,
+                        npcName = "Shade of Aran",
+                        drop = true,
+                        uiMapID = 1430,
+                        zoneName = "Karazhan",
+                        x = 46.7,
+                        y = 70.2,
+                    },
+                },
+            },
+            [27982] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Terestian Illhoof (Karazhan)",
+                sourceLocations = {
+                    {
+                        npcID = 15688,
+                        npcName = "Terestian Illhoof",
+                        drop = true,
+                        uiMapID = 1430,
+                        zoneName = "Karazhan",
+                        x = 46.7,
+                        y = 70.2,
+                    },
+                },
+            },
+            [27984] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Moroes (Karazhan)",
+                sourceLocations = {
+                    {
+                        npcID = 15687,
+                        npcName = "Moroes",
+                        drop = true,
+                        uiMapID = 1430,
+                        zoneName = "Karazhan",
+                        x = 46.7,
+                        y = 70.2,
+                    },
+                },
+            },
+            [32667] = {
+                icon = "Interface\\Icons\\inv_rod_enchantedeternium",
+                source = "Sold by Madame Ruby (Shattrath City)",
+                sourceLocations = {
+                    {
+                        npcID = 19663,
+                        npcName = "Madame Ruby",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 63.3,
+                        y = 71,
+                    },
+                },
+            },
+            [42974] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "World drop (Zul'Aman)",
+                sourceLocations = {
+                    {
+                        npcID = 23574,
+                        npcName = "Akil'zon",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                    {
+                        npcID = 23576,
+                        npcName = "Nalorakk",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                    {
+                        npcID = 23577,
+                        npcName = "Halazzi",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                    {
+                        npcID = 23578,
+                        npcName = "Jan'alai",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                    {
+                        npcID = 23863,
+                        npcName = "Zul'jin",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                    {
+                        npcID = 24239,
+                        npcName = "Hex Lord Malacrass",
+                        drop = true,
+                        uiMapID = 1942,
+                        zoneName = "Zul'Aman",
+                        x = 82.2,
+                        y = 64.3,
+                    },
+                },
+            },
+            [45765] = {
+                icon = "Interface\\Icons\\inv_enchant_shardprismaticlarge",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
+            [47051] = {
+                icon = "Interface\\Icons\\spell_holy_greaterheal",
+                source = "Dropped by Priestess Delrissa (Magisters' Terrace)",
+                sourceLocations = {
+                    {
+                        npcID = 24560,
+                        npcName = "Priestess Delrissa",
+                        drop = true,
+                        uiMapID = 1957,
+                        zoneName = "Magisters' Terrace",
+                        x = 61.2,
+                        y = 30.9,
+                    },
+                    {
+                        npcID = 25560,
+                        npcName = "Priestess Delrissa (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-        [27951] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Raging Skeleton (Auchenai Crypts)",
-        },
-        [27967] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Karaaz (Netherstorm) / Paulsta'ats (Nagrand) (requires The Consortium - Honored)",
-        },
-        [27968] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Sunfury Researcher (Netherstorm)",
-        },
-        [28019] = {
-            icon = "Interface\\Icons\\inv_potion_141",
-            source = "Sold by Lyna (Silvermoon City, Horde) / Egomis (The Exodar, Alliance) / Madame Ruby (Shattrath City)",
-        },
-    },
-    [345] = {
-        [27960] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Revered)",
-        },
-        [33992] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
-        },
-    },
-    [350] = {
-        [27914] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Coilfang Oracle (The Steamvault)",
-        },
-        [27971] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Shattered Hand Centurion (The Shattered Halls)",
-        },
-        [27972] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan, The Shattered Halls); also found in Sealed Scroll Case",
-        },
-        [27975] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Bash'ir Spell-Thief and Simon Unit (Blade's Edge Mountains)",
-        },
-        [32665] = {
-            icon = "Interface\\Icons\\inv_rod_enchantedadamantite",
-            source = "Sold by Rungor (Terokkar Forest, Horde) / Vodesiin (Hellfire Peninsula, Alliance)",
-        },
-        [33999] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Honored)",
-        },
-        [34005] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Eclipsion Archmage (Shadowmoon Valley)",
-        },
-        [34006] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Voidshrieker (Netherstorm)",
-        },
-        [34010] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
-        },
-        [42620] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Apprentice Darius (Deadwind Pass) (requires The Violet Eye - Exalted)",
-        },
-    },
-    [360] = {
-        [27917] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Bloodmaul Geomancer (Blade's Edge Mountains)",
-        },
-        [27920] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Ythyar (Karazhan) (requires The Consortium - Revered)",
-        },
-        [27924] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Alurmi (Tanaris) (requires Keepers of Time - Honored)",
-        },
-        [27947] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Deadwind Pass, Karazhan); also found in Sealed Scroll Case",
-        },
-        [27977] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Eredar Deathbringer (The Arcatraz)",
-        },
-        [28003] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan, Nagrand); also found in Sealed Scroll Case",
-        },
-        [28004] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan, The Shattered Halls, The Slave Pens); also found in Sealed Scroll Case",
-        },
-        [33994] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Revered)",
-        },
-        [33997] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Sold by Alurmi (Tanaris) (requires Keepers of Time - Honored)",
-        },
-        [34007] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan)",
-        },
-        [34008] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
-        },
-        [46594] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Honored)",
-        },
-    },
-    [370] = {
-        [27926] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
-        },
-        [27954] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Phantom Stagehand (Karazhan)",
-        },
-    },
-    [375] = {
-        [27927] = {
-            icon = "Interface\\Icons\\inv_misc_note_01",
-            source = "Sold by Nakodu (Shattrath City) (requires Lower City - Honored)",
-        },
-        [27981] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Shade of Aran (Karazhan)",
-        },
-        [27982] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Terestian Illhoof (Karazhan)",
-        },
-        [27984] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Moroes (Karazhan)",
-        },
-        [32667] = {
-            icon = "Interface\\Icons\\inv_rod_enchantedeternium",
-            source = "Sold by Madame Ruby (Shattrath City)",
-        },
-        [42974] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "World drop (Zul'Aman)",
-        },
-        [45765] = {
-            icon = "Interface\\Icons\\inv_enchant_shardprismaticlarge",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Honored)",
-        },
-        [47051] = {
-            icon = "Interface\\Icons\\spell_holy_greaterheal",
-            source = "Dropped by Priestess Delrissa (Magisters' Terrace)",
-        },
-    },
-})
+    }
+)

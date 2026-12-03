@@ -1,204 +1,882 @@
-TrainerSpellsBuiltin_AddProfessionRecipes("Alchemy", {
-    [225] = {
-        [11479] = {
-            icon = "Interface\\Icons\\inv_ingot_03",
-            source = "Sold by Alchemist Pestlezugg (Tanaris)",
+TrainerSpellsBuiltin_AddProfessionRecipes(
+    "Alchemy",
+    {
+        [225] = {
+            [11479] = {
+                icon = "Interface\\Icons\\inv_ingot_03",
+                source = "Sold by Alchemist Pestlezugg (Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 5594,
+                        npcName = "Alchemist Pestlezugg",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 50.9,
+                        y = 27,
+                    },
+                },
+            },
         },
-    },
-    [300] = {
-        [17632] = {
-            icon = "Interface\\Icons\\spell_holy_pureofheart",
-            source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
+        [300] = {
+            [17632] = {
+                icon = "Interface\\Icons\\spell_holy_pureofheart",
+                source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                },
+            },
         },
-    },
-    [305] = {
-        [28543] = {
-            icon = "Interface\\Icons\\inv_potion_150",
-            source = "Sold by Apothecary Antonivich (Hellfire Peninsula, Horde) / Melaris (Silvermoon City, Horde) / Altaa (The Exodar, Alliance) / Alchemist Gribble (Hellfire Peninsula, Alliance)",
+        [305] = {
+            [28543] = {
+                icon = "Interface\\Icons\\inv_potion_150",
+                source = "Sold by Apothecary Antonivich (Hellfire Peninsula, Horde) / Melaris (Silvermoon City, Horde) / Altaa (The Exodar, Alliance) / Alchemist Gribble (Hellfire Peninsula, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16588,
+                        npcName = "Apothecary Antonivich",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 52.3,
+                        y = 36.5,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 16641,
+                        npcName = "Melaris",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 67.2,
+                        y = 19.5,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16705,
+                        npcName = "Altaa",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 28.1,
+                        y = 61.9,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 18802,
+                        npcName = "Alchemist Gribble",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 53.8,
+                        y = 65.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 19837,
+                        npcName = "Daga Ramba",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 51.1,
+                        y = 57.8,
+                    },
+                },
+            },
         },
-    },
-    [315] = {
-        [28546] = {
-            icon = "Interface\\Icons\\inv_potion_110",
-            source = "Sold by Seer Janidi (Zangarmarsh, Horde) / Leeli Longhaggle (Terokkar Forest, Alliance)",
+        [315] = {
+            [28546] = {
+                icon = "Interface\\Icons\\inv_potion_110",
+                source = "Sold by Seer Janidi (Zangarmarsh, Horde) / Leeli Longhaggle (Terokkar Forest, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18017,
+                        npcName = "Seer Janidi",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 32.4,
+                        y = 52,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19042,
+                        npcName = "Leeli Longhaggle",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 57.7,
+                        y = 53.4,
+                    },
+                },
+            },
         },
-    },
-    [320] = {
-        [28549] = {
-            icon = "Interface\\Icons\\inv_potion_148",
-            source = "Sold by Haalrun (Zangarmarsh, Alliance) / Seer Janidi (Zangarmarsh, Horde)",
+        [320] = {
+            [28549] = {
+                icon = "Interface\\Icons\\inv_potion_148",
+                source = "Sold by Haalrun (Zangarmarsh, Alliance) / Seer Janidi (Zangarmarsh, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 18005,
+                        npcName = "Haalrun",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 67.8,
+                        y = 47.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 18017,
+                        npcName = "Seer Janidi",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 32.4,
+                        y = 52,
+                    },
+                },
+            },
+            [28550] = {
+                icon = "Interface\\Icons\\inv_potion_109",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [39637] = {
+                icon = "Interface\\Icons\\inv_potion_154",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                },
+            },
         },
-        [28550] = {
-            icon = "Interface\\Icons\\inv_potion_109",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+        [325] = {
+            [28552] = {
+                icon = "Interface\\Icons\\inv_potion_135",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
         },
-        [39637] = {
-            icon = "Interface\\Icons\\inv_potion_154",
-            source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Honored)",
+        [330] = {
+            [28553] = {
+                icon = "Interface\\Icons\\inv_potion_127",
+                source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Honored)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 17585,
+                        npcName = "Quartermaster Urgronn",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.9,
+                        y = 37.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 17657,
+                        npcName = "Logistics Officer Ulrike",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 56.7,
+                        y = 62.6,
+                    },
+                },
+            },
+            [39639] = {
+                icon = "Interface\\Icons\\inv_potion_159",
+                source = "Sold by Quartermaster Jaffrey Noreliqe / Quartermaster Davian Vaclav (Nagrand, Halaa PvP token vendor)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18821,
+                        npcName = "Quartermaster Jaffrey Noreliqe",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 18822,
+                        npcName = "Quartermaster Davian Vaclav",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-    },
-    [325] = {
-        [28552] = {
-            icon = "Interface\\Icons\\inv_potion_135",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
+        [335] = {
+            [28554] = {
+                icon = "Interface\\Icons\\inv_potion_144",
+                source = "Sold by Mycah (Zangarmarsh) (requires Sporeggar - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 18382,
+                        npcName = "Mycah",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 17.9,
+                        y = 51.1,
+                    },
+                },
+            },
+            [38960] = {
+                icon = "Interface\\Icons\\inv_potion_152",
+                source = "World drop (Shadowmoon Valley)",
+                sourceLocations = {
+                    {
+                        npcID = 19740,
+                        npcName = "Wrathwalker",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Shadowmoon Valley",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 19755,
+                        npcName = "Mo'arg Weaponsmith",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 23.6,
+                        y = 33.2,
+                    },
+                    {
+                        npcID = 21302,
+                        npcName = "Shadow Council Warlock",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 22.8,
+                        y = 39.2,
+                    },
+                    {
+                        npcID = 21314,
+                        npcName = "Terrormaster",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 23.4,
+                        y = 37.7,
+                    },
+                },
+            },
         },
-    },
-    [330] = {
-        [28553] = {
-            icon = "Interface\\Icons\\inv_potion_127",
-            source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Honored)",
+        [340] = {
+            [28555] = {
+                icon = "Interface\\Icons\\inv_potion_137",
+                source = "Sold by Haalrun (Zangarmarsh, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 18005,
+                        npcName = "Haalrun",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 67.8,
+                        y = 47.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 19837,
+                        npcName = "Daga Ramba",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 51.1,
+                        y = 57.8,
+                    },
+                },
+            },
         },
-        [39639] = {
-            icon = "Interface\\Icons\\inv_potion_159",
-            source = "Sold by Quartermaster Jaffrey Noreliqe / Quartermaster Davian Vaclav (Nagrand, Halaa PvP token vendor)",
+        [345] = {
+            [28556] = {
+                icon = "Interface\\Icons\\inv_potion_146",
+                source = "Sold by Quartermaster Enuril (Shattrath City) (requires The Scryers - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 19331,
+                        npcName = "Quartermaster Enuril",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 60.5,
+                        y = 64.4,
+                    },
+                },
+            },
+            [28557] = {
+                icon = "Interface\\Icons\\inv_potion_122",
+                source = "Sold by Haalrun (Zangarmarsh, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 18005,
+                        npcName = "Haalrun",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 67.8,
+                        y = 47.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 19837,
+                        npcName = "Daga Ramba",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 51.1,
+                        y = 57.8,
+                    },
+                },
+            },
+            [38962] = {
+                icon = "Interface\\Icons\\inv_potion_140",
+                source = "World drop (Shadowmoon Valley)",
+                sourceLocations = {
+                    {
+                        npcID = 19754,
+                        npcName = "Deathforge Tinkerer",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 36.6,
+                        y = 41.3,
+                    },
+                    {
+                        npcID = 19756,
+                        npcName = "Deathforge Smith",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 37,
+                        y = 42,
+                    },
+                    {
+                        npcID = 20878,
+                        npcName = "Deathforge Guardian",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 39.2,
+                        y = 39.7,
+                    },
+                    {
+                        npcID = 20887,
+                        npcName = "Deathforge Imp",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 39.6,
+                        y = 38.9,
+                    },
+                },
+            },
         },
-    },
-    [335] = {
-        [28554] = {
-            icon = "Interface\\Icons\\inv_potion_144",
-            source = "Sold by Mycah (Zangarmarsh) (requires Sporeggar - Exalted)",
+        [350] = {
+            [28558] = {
+                icon = "Interface\\Icons\\inv_potion_145",
+                source = "Sold by Nakodu (Shattrath City) (requires Lower City - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 21655,
+                        npcName = "Nakodu",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 62,
+                        y = 68.8,
+                    },
+                },
+            },
+            [28562] = {
+                icon = "Interface\\Icons\\inv_potion_139",
+                source = "Sold by Leeli Longhaggle (Terokkar Forest, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 19042,
+                        npcName = "Leeli Longhaggle",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 57.7,
+                        y = 53.4,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 19837,
+                        npcName = "Daga Ramba",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 51.1,
+                        y = 57.8,
+                    },
+                },
+            },
+            [28563] = {
+                icon = "Interface\\Icons\\inv_potion_106",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [28564] = {
+                icon = "Interface\\Icons\\inv_potion_108",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [28565] = {
+                icon = "Interface\\Icons\\inv_potion_107",
+                source = "World drop (Karazhan)",
+            },
+            [28566] = {
+                icon = "Interface\\Icons\\inv_elemental_primal_fire",
+                source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                },
+            },
+            [28567] = {
+                icon = "Interface\\Icons\\inv_elemental_primal_water",
+                source = "Sold by Mycah (Zangarmarsh) (requires Sporeggar - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 18382,
+                        npcName = "Mycah",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 17.9,
+                        y = 51.1,
+                    },
+                },
+            },
+            [28568] = {
+                icon = "Interface\\Icons\\inv_elemental_primal_earth",
+                source = "Sold by Provisioner Nasela (Nagrand, Horde) (requires The Mag'har - Revered)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 20240,
+                        npcName = "Trader Narasu",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 54.5,
+                        y = 75.2,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20241,
+                        npcName = "Provisioner Nasela",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 53.5,
+                        y = 37,
+                    },
+                },
+            },
+            [28569] = {
+                icon = "Interface\\Icons\\inv_elemental_primal_air",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                },
+            },
+            [29688] = {
+                icon = "Interface\\Icons\\spell_nature_lightningoverload",
+                source = "Sold by Melaris (Silvermoon City, Horde) / Altaa (The Exodar, Alliance) / Skreah (Shattrath City)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16641,
+                        npcName = "Melaris",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 67.2,
+                        y = 19.5,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16705,
+                        npcName = "Altaa",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 28.1,
+                        y = 61.9,
+                    },
+                    {
+                        npcID = 19074,
+                        npcName = "Skreah",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 45.8,
+                        y = 20,
+                    },
+                },
+            },
+            [32765] = {
+                icon = "Interface\\Icons\\inv_misc_gem_diamond_04",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                },
+            },
+            [32766] = {
+                icon = "Interface\\Icons\\inv_misc_gem_diamond_05",
+                source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Honored)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 17585,
+                        npcName = "Quartermaster Urgronn",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.9,
+                        y = 37.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 17657,
+                        npcName = "Logistics Officer Ulrike",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 56.7,
+                        y = 62.6,
+                    },
+                },
+            },
         },
-        [38960] = {
-            icon = "Interface\\Icons\\inv_potion_152",
-            source = "World drop (Shadowmoon Valley)",
+        [355] = {
+            [28570] = {
+                icon = "Interface\\Icons\\inv_potion_151",
+                source = "World drop (Karazhan)",
+            },
         },
-    },
-    [340] = {
-        [28555] = {
-            icon = "Interface\\Icons\\inv_potion_137",
-            source = "Sold by Haalrun (Zangarmarsh, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
+        [360] = {
+            [28571] = {
+                icon = "Interface\\Icons\\inv_potion_124",
+                source = "Dropped by Sunseeker Astromage and Nethermancer Sepethrea (The Mechanar)",
+                sourceLocations = {
+                    {
+                        npcID = 19168,
+                        npcName = "Sunseeker Astromage",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 19221,
+                        npcName = "Nethermancer Sepethrea",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 21536,
+                        npcName = "Nethermancer Sepethrea (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 21539,
+                        npcName = "Sunseeker Astromage (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [28572] = {
+                icon = "Interface\\Icons\\inv_potion_126",
+                source = "Dropped by Nexus-Prince Shaffar (Mana-Tombs)",
+                sourceLocations = {
+                    {
+                        npcID = 18344,
+                        npcName = "Nexus-Prince Shaffar",
+                        drop = true,
+                        uiMapID = 1952,
+                        zoneName = "Mana-Tombs",
+                        x = 39.7,
+                        y = 60.2,
+                    },
+                    {
+                        npcID = 20266,
+                        npcName = "Nexus-Prince Shaffar (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [28573] = {
+                icon = "Interface\\Icons\\inv_potion_127",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                },
+            },
+            [28575] = {
+                icon = "Interface\\Icons\\inv_potion_128",
+                source = "Dropped by Vir'aani Arcanist (Nagrand)",
+                sourceLocations = {
+                    {
+                        npcID = 17150,
+                        npcName = "Vir'aani Arcanist",
+                        drop = true,
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 35.6,
+                        y = 69.8,
+                    },
+                },
+            },
+            [28576] = {
+                icon = "Interface\\Icons\\inv_potion_123",
+                source = "Dropped by Shadow Council Warlock (Shadowmoon Valley)",
+                sourceLocations = {
+                    {
+                        npcID = 21302,
+                        npcName = "Shadow Council Warlock",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 22.8,
+                        y = 39.2,
+                    },
+                },
+            },
+            [28577] = {
+                icon = "Interface\\Icons\\inv_potion_125",
+                source = "Dropped by Abyssal Flamebringer (Blade's Edge Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 19973,
+                        npcName = "Abyssal Flamebringer",
+                        drop = true,
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 29.2,
+                        y = 80.8,
+                    },
+                },
+            },
+            [38961] = {
+                icon = "Interface\\Icons\\inv_potion_138",
+                source = "World drop (Shadowmoon Valley)",
+                sourceLocations = {
+                    {
+                        npcID = 19792,
+                        npcName = "Eclipsion Centurion",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 46.9,
+                        y = 67,
+                    },
+                    {
+                        npcID = 19795,
+                        npcName = "Eclipsion Blood Knight",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 51.6,
+                        y = 64.9,
+                    },
+                    {
+                        npcID = 19796,
+                        npcName = "Eclipsion Archmage",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 46.8,
+                        y = 67.5,
+                    },
+                    {
+                        npcID = 19806,
+                        npcName = "Eclipsion Bloodwarder",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 47.1,
+                        y = 66.2,
+                    },
+                    {
+                        npcID = 22016,
+                        npcName = "Eclipsion Soldier",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Shadowmoon Valley",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 22017,
+                        npcName = "Eclipsion Spellbinder",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Shadowmoon Valley",
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 22018,
+                        npcName = "Eclipsion Cavalier",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 52.6,
+                        y = 67.2,
+                    },
+                    {
+                        npcID = 22076,
+                        npcName = "Torloth the Magnificent",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 22093,
+                        npcName = "Illidari Watcher",
+                        drop = true,
+                        uiMapID = 1948,
+                        zoneName = "Shadowmoon Valley",
+                        x = 52.5,
+                        y = 72,
+                    },
+                },
+            },
         },
-    },
-    [345] = {
-        [28556] = {
-            icon = "Interface\\Icons\\inv_potion_146",
-            source = "Sold by Quartermaster Enuril (Shattrath City) (requires The Scryers - Revered)",
+        [365] = {
+            [28578] = {
+                icon = "Interface\\Icons\\inv_potion_136",
+                source = "World drop (Karazhan); also found in Sealed Scroll Case",
+            },
+            [28579] = {
+                icon = "Interface\\Icons\\inv_potion_133",
+                source = "Dropped by Captain Skarloc (Old Hillsbrad Foothills)",
+                sourceLocations = {
+                    {
+                        npcID = 17862,
+                        npcName = "Captain Skarloc",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 20521,
+                        npcName = "Captain Skarloc (1)",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-        [28557] = {
-            icon = "Interface\\Icons\\inv_potion_122",
-            source = "Sold by Haalrun (Zangarmarsh, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
+        [375] = {
+            [42736] = {
+                icon = "Interface\\Icons\\inv_potion_48",
+                source = "Sold by Apprentice Darius (Deadwind Pass) (requires The Violet Eye - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 18255,
+                        npcName = "Apprentice Darius",
+                        uiMapID = 1430,
+                        zoneName = "Deadwind Pass",
+                        x = 46.9,
+                        y = 75.4,
+                    },
+                },
+            },
+            [47046] = {
+                icon = "Interface\\Icons\\classic_spell_nature_healingway",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
+            [47048] = {
+                icon = "Interface\\Icons\\classic_spell_nature_healingway",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
+            [47049] = {
+                icon = "Interface\\Icons\\classic_spell_nature_healingway",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
+            [47050] = {
+                icon = "Interface\\Icons\\classic_spell_nature_healingway",
+                source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
+                sourceLocations = {
+                    {
+                        npcID = 25032,
+                        npcName = "Eldara Dawnrunner",
+                        uiMapID = 1957,
+                        zoneName = "Isle of Quel'Danas",
+                        x = 47.2,
+                        y = 30.8,
+                    },
+                },
+            },
         },
-        [38962] = {
-            icon = "Interface\\Icons\\inv_potion_140",
-            source = "World drop (Shadowmoon Valley)",
-        },
-    },
-    [350] = {
-        [28558] = {
-            icon = "Interface\\Icons\\inv_potion_145",
-            source = "Sold by Nakodu (Shattrath City) (requires Lower City - Revered)",
-        },
-        [28562] = {
-            icon = "Interface\\Icons\\inv_potion_139",
-            source = "Sold by Leeli Longhaggle (Terokkar Forest, Alliance) / Daga Ramba (Blade's Edge Mountains, Horde)",
-        },
-        [28563] = {
-            icon = "Interface\\Icons\\inv_potion_106",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
-        },
-        [28564] = {
-            icon = "Interface\\Icons\\inv_potion_108",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
-        },
-        [28565] = {
-            icon = "Interface\\Icons\\inv_potion_107",
-            source = "World drop (Karazhan)",
-        },
-        [28566] = {
-            icon = "Interface\\Icons\\inv_elemental_primal_fire",
-            source = "Sold by Almaador (Shattrath City) (requires The Sha'tar - Revered)",
-        },
-        [28567] = {
-            icon = "Interface\\Icons\\inv_elemental_primal_water",
-            source = "Sold by Mycah (Zangarmarsh) (requires Sporeggar - Revered)",
-        },
-        [28568] = {
-            icon = "Interface\\Icons\\inv_elemental_primal_earth",
-            source = "Sold by Provisioner Nasela (Nagrand, Horde) (requires The Mag'har - Revered)",
-        },
-        [28569] = {
-            icon = "Interface\\Icons\\inv_elemental_primal_air",
-            source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Revered)",
-        },
-        [29688] = {
-            icon = "Interface\\Icons\\spell_nature_lightningoverload",
-            source = "Sold by Melaris (Silvermoon City, Horde) / Altaa (The Exodar, Alliance) / Skreah (Shattrath City)",
-        },
-        [32765] = {
-            icon = "Interface\\Icons\\inv_misc_gem_diamond_04",
-            source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Honored)",
-        },
-        [32766] = {
-            icon = "Interface\\Icons\\inv_misc_gem_diamond_05",
-            source = "Sold by Logistics Officer Ulrike (Hellfire Peninsula) (requires Honor Hold - Honored)",
-        },
-    },
-    [355] = {
-        [28570] = {
-            icon = "Interface\\Icons\\inv_potion_151",
-            source = "World drop (Karazhan)",
-        },
-    },
-    [360] = {
-        [28571] = {
-            icon = "Interface\\Icons\\inv_potion_124",
-            source = "Dropped by Sunseeker Astromage and Nethermancer Sepethrea (The Mechanar)",
-        },
-        [28572] = {
-            icon = "Interface\\Icons\\inv_potion_126",
-            source = "Dropped by Nexus-Prince Shaffar (Mana-Tombs)",
-        },
-        [28573] = {
-            icon = "Interface\\Icons\\inv_potion_127",
-            source = "Sold by Fedryen Swiftspear (Zangarmarsh) (requires Cenarion Expedition - Exalted)",
-        },
-        [28575] = {
-            icon = "Interface\\Icons\\inv_potion_128",
-            source = "Dropped by Vir'aani Arcanist (Nagrand)",
-        },
-        [28576] = {
-            icon = "Interface\\Icons\\inv_potion_123",
-            source = "Dropped by Shadow Council Warlock (Shadowmoon Valley)",
-        },
-        [28577] = {
-            icon = "Interface\\Icons\\inv_potion_125",
-            source = "Dropped by Abyssal Flamebringer (Blade's Edge Mountains)",
-        },
-        [38961] = {
-            icon = "Interface\\Icons\\inv_potion_138",
-            source = "World drop (Shadowmoon Valley)",
-        },
-    },
-    [365] = {
-        [28578] = {
-            icon = "Interface\\Icons\\inv_potion_136",
-            source = "World drop (Karazhan); also found in Sealed Scroll Case",
-        },
-        [28579] = {
-            icon = "Interface\\Icons\\inv_potion_133",
-            source = "Dropped by Captain Skarloc (Old Hillsbrad Foothills)",
-        },
-    },
-    [375] = {
-        [42736] = {
-            icon = "Interface\\Icons\\inv_potion_48",
-            source = "Sold by Apprentice Darius (Deadwind Pass) (requires The Violet Eye - Honored)",
-        },
-        [47046] = {
-            icon = "Interface\\Icons\\classic_spell_nature_healingway",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
-        },
-        [47048] = {
-            icon = "Interface\\Icons\\classic_spell_nature_healingway",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
-        },
-        [47049] = {
-            icon = "Interface\\Icons\\classic_spell_nature_healingway",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
-        },
-        [47050] = {
-            icon = "Interface\\Icons\\classic_spell_nature_healingway",
-            source = "Sold by Eldara Dawnrunner (Isle of Quel'Danas) (requires Shattered Sun Offensive - Exalted)",
-        },
-    },
-})
+    }
+)

@@ -641,7 +641,7 @@ function TrainerSpells:OpenWorldMapAt(uiMapID)
 end
 
 function TrainerSpells:SetMapWaypoint(location)
-    if not location or not location.uiMapID or not location.x or not location.y then return false end
+    if not location or not location.uiMapID or location.uiMapID <= 0 or not location.x or not location.y then return false end
     if TrainerSpells:HasWaypointSupport() and TrainerSpells:SetTrackedWaypoint(location.uiMapID, location.x / 100, location.y / 100) then
         if not (InCombatLockdown and InCombatLockdown()) then TrainerSpells:OpenWorldMapAt(location.uiMapID) end
         return true
@@ -1512,7 +1512,14 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
             nameFS:SetPoint("RIGHT", sourceFS, "LEFT", -8, 0)
         end
 
-        local locations = entry.sourceLocations
+        local locations = nil
+        if entry.sourceLocations and #entry.sourceLocations > 0 then
+            locations = {}
+            for _, loc in ipairs(entry.sourceLocations) do
+                if loc.uiMapID and loc.uiMapID > 0 and loc.x and loc.y then table.insert(locations, loc) end
+            end
+        end
+
         if locations and #locations > 0 then
             local locationSize = math.max(12, math.min(20, (rowFrame:GetHeight() or TrainerSpells.RowHeight) - 4))
             local shown = math.min(3, #locations)

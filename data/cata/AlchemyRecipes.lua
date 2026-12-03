@@ -1,301 +1,1065 @@
-TrainerSpellsBuiltin_AddProfessionRecipes("Alchemy", {
-    [50] = {
-        [3230] = {
-            icon = "Interface\\Icons\\inv_potion_91",
-            source = "World drop",
+TrainerSpellsBuiltin_AddProfessionRecipes(
+    "Alchemy",
+    {
+        [50] = {
+            [3230] = {
+                icon = "Interface\\Icons\\inv_potion_91",
+                source = "World drop",
+            },
         },
-    },
-    [60] = {
-        [2335] = {
-            icon = "Interface\\Icons\\inv_potion_95",
-            source = "World drop",
+        [60] = {
+            [2335] = {
+                icon = "Interface\\Icons\\inv_potion_95",
+                source = "World drop",
+            },
+            [6617] = {
+                icon = "Interface\\Icons\\inv_potion_24",
+                source = "Sold by Defias Profiteer, Xandar Goodbeard (Loch Modan), Hagrus (Orgrimmar), Ranik (The Barrens)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1669,
+                        npcName = "Defias Profiteer",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 1685,
+                        npcName = "Xandar Goodbeard",
+                        uiMapID = 1432,
+                        zoneName = "Loch Modan",
+                        x = 82.5,
+                        y = 63.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3335,
+                        npcName = "Hagrus",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 47,
+                        y = 55.2,
+                    },
+                    {
+                        npcID = 3499,
+                        npcName = "Ranik",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 67.1,
+                        y = 73.4,
+                    },
+                },
+            },
         },
-        [6617] = {
-            icon = "Interface\\Icons\\inv_potion_24",
-            source = "Sold by vendor",
+        [90] = {
+            [8240] = {
+                icon = "Interface\\Icons\\inv_potion_10",
+                source = "World drop",
+            },
         },
-    },
-    [90] = {
-        [8240] = {
-            icon = "Interface\\Icons\\inv_potion_10",
-            source = "World drop",
+        [100] = {
+            [7255] = {
+                icon = "Interface\\Icons\\inv_potion_09",
+                source = "Sold by Xandar Goodbeard (Loch Modan), Kzixx (Duskwood), Hula'mahi (The Barrens)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1685,
+                        npcName = "Xandar Goodbeard",
+                        uiMapID = 1432,
+                        zoneName = "Loch Modan",
+                        x = 82.5,
+                        y = 63.3,
+                    },
+                    {
+                        npcID = 3134,
+                        npcName = "Kzixx",
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 81.8,
+                        y = 19.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3490,
+                        npcName = "Hula'mahi",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 48.5,
+                        y = 58.4,
+                    },
+                },
+            },
         },
-    },
-    [100] = {
-        [7255] = {
-            icon = "Interface\\Icons\\inv_potion_09",
-            source = "Sold by vendor",
+        [110] = {
+            [3172] = {
+                icon = "Interface\\Icons\\inv_potion_08",
+                source = "World drop",
+            },
         },
-    },
-    [110] = {
-        [3172] = {
-            icon = "Interface\\Icons\\inv_potion_08",
-            source = "World drop",
+        [120] = {
+            [3174] = {
+                icon = "Interface\\Icons\\inv_potion_12",
+                source = "World drop",
+            },
         },
-    },
-    [120] = {
-        [3174] = {
-            icon = "Interface\\Icons\\inv_potion_12",
-            source = "World drop",
+        [135] = {
+            [7256] = {
+                icon = "Interface\\Icons\\inv_potion_44",
+                source = "Sold by Christoph Jeffcoat (Hillsbrad Foothills)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 2393,
+                        npcName = "Christoph Jeffcoat",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 57.5,
+                        y = 47.8,
+                    },
+                },
+            },
         },
-    },
-    [135] = {
-        [7256] = {
-            icon = "Interface\\Icons\\inv_potion_44",
-            source = "Sold by vendor",
+        [140] = {
+            [2333] = {
+                icon = "Interface\\Icons\\inv_potion_92",
+                source = "World drop",
+            },
         },
-    },
-    [140] = {
-        [2333] = {
-            icon = "Interface\\Icons\\inv_potion_92",
-            source = "World drop",
+        [150] = {
+            [3188] = {
+                icon = "Interface\\Icons\\inv_potion_57",
+                source = "World drop",
+            },
+            [6624] = {
+                icon = "Interface\\Icons\\inv_potion_04",
+                source = "Sold by Kor'geld (Orgrimmar), Ulthir (Darnassus), Soolie Berryfizz (Ironforge)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3348,
+                        npcName = "Kor'geld",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 55.2,
+                        y = 45.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4226,
+                        npcName = "Ulthir",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 54.6,
+                        y = 38.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 5178,
+                        npcName = "Soolie Berryfizz",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 66.2,
+                        y = 54.5,
+                    },
+                },
+            },
         },
-    },
-    [150] = {
-        [3188] = {
-            icon = "Interface\\Icons\\inv_potion_57",
-            source = "World drop",
+        [165] = {
+            [7257] = {
+                icon = "Interface\\Icons\\inv_potion_16",
+                source = "Sold by Nandar Branson, Jeeda (Stonetalon Mountains)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2380,
+                        npcName = "Nandar Branson",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4083,
+                        npcName = "Jeeda",
+                        uiMapID = 1442,
+                        zoneName = "Stonetalon Mountains",
+                        x = 50.5,
+                        y = 63.4,
+                    },
+                },
+            },
         },
-        [6624] = {
-            icon = "Interface\\Icons\\inv_potion_04",
-            source = "Sold by vendor",
+        [175] = {
+            [6618] = {
+                icon = "Interface\\Icons\\inv_potion_21",
+                source = "Sold by Hagrus (Orgrimmar), Ulthir (Darnassus)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3335,
+                        npcName = "Hagrus",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 47,
+                        y = 55.2,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4226,
+                        npcName = "Ulthir",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 54.6,
+                        y = 38.8,
+                    },
+                },
+            },
         },
-    },
-    [165] = {
-        [7257] = {
-            icon = "Interface\\Icons\\inv_potion_16",
-            source = "Sold by vendor",
+        [180] = {
+            [3451] = {
+                icon = "Interface\\Icons\\inv_potion_79",
+                source = "World drop",
+            },
         },
-    },
-    [175] = {
-        [6618] = {
-            icon = "Interface\\Icons\\inv_potion_21",
-            source = "Sold by vendor",
+        [190] = {
+            [7258] = {
+                icon = "Interface\\Icons\\inv_potion_13",
+                source = "Sold by Drovnar Strongbrew (Arathi Highlands), Glyx Brewright (The Cape of Stranglethorn)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2812,
+                        npcName = "Drovnar Strongbrew",
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 40.6,
+                        y = 48.3,
+                    },
+                    {
+                        npcID = 2848,
+                        npcName = "Glyx Brewright",
+                        uiMapID = 210,
+                        zoneName = "The Cape of Stranglethorn",
+                        x = 42.7,
+                        y = 75.1,
+                    },
+                },
+            },
+            [7259] = {
+                icon = "Interface\\Icons\\inv_potion_06",
+                source = "Sold by Glyx Brewright (The Cape of Stranglethorn), Alchemist Pestlezugg (Tanaris), Logannas (Feralas), Bronk (Feralas)",
+                sourceLocations = {
+                    {
+                        npcID = 2848,
+                        npcName = "Glyx Brewright",
+                        uiMapID = 210,
+                        zoneName = "The Cape of Stranglethorn",
+                        x = 42.7,
+                        y = 75.1,
+                    },
+                    {
+                        npcID = 5594,
+                        npcName = "Alchemist Pestlezugg",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 50.8,
+                        y = 28,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8157,
+                        npcName = "Logannas",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 46.8,
+                        y = 43.2,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 8158,
+                        npcName = "Bronk",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 76.1,
+                        y = 43.3,
+                    },
+                },
+            },
+            [21923] = {
+                icon = "Interface\\Icons\\inv_potion_03",
+                source = "World drop",
+            },
         },
-    },
-    [180] = {
-        [3451] = {
-            icon = "Interface\\Icons\\inv_potion_79",
-            source = "World drop",
+        [195] = {
+            [3453] = {
+                icon = "Interface\\Icons\\inv_potion_01",
+                source = "World drop",
+            },
         },
-    },
-    [190] = {
-        [7258] = {
-            icon = "Interface\\Icons\\inv_potion_13",
-            source = "Sold by vendor",
+        [200] = {
+            [3454] = {
+                icon = "Interface\\Icons\\inv_potion_20",
+                source = "Sold by Bro'kin (Hillsbrad Foothills)",
+                sourceLocations = {
+                    {
+                        npcID = 2480,
+                        npcName = "Bro'kin",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 44,
+                        y = 21.8,
+                    },
+                },
+            },
         },
-        [7259] = {
-            icon = "Interface\\Icons\\inv_potion_06",
-            source = "Sold by vendor",
+        [210] = {
+            [11453] = {
+                icon = "Interface\\Icons\\inv_potion_16",
+                source = "World drop",
+            },
+            [11456] = {
+                icon = "Interface\\Icons\\inv_cask_02",
+                source = "Crafted",
+            },
         },
-        [21923] = {
-            icon = "Interface\\Icons\\inv_potion_03",
-            source = "World drop",
+        [225] = {
+            [11459] = {
+                icon = "Interface\\Icons\\inv_misc_orb_01",
+                source = "Sold by Alchemist Pestlezugg (Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 5594,
+                        npcName = "Alchemist Pestlezugg",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 50.8,
+                        y = 28,
+                    },
+                },
+            },
         },
-    },
-    [195] = {
-        [3453] = {
-            icon = "Interface\\Icons\\inv_potion_01",
-            source = "World drop",
+        [235] = {
+            [11464] = {
+                icon = "Interface\\Icons\\inv_potion_25",
+                source = "World drop",
+            },
         },
-    },
-    [200] = {
-        [3454] = {
-            icon = "Interface\\Icons\\inv_potion_20",
-            source = "Sold by vendor",
+        [240] = {
+            [11466] = {
+                icon = "Interface\\Icons\\inv_potion_28",
+                source = "Dropped by Skeletal Flayer (Western Plaguelands), Slavering Ghoul",
+                sourceLocations = {
+                    {
+                        npcID = 1783,
+                        npcName = "Skeletal Flayer",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 54.1,
+                        y = 79.8,
+                    },
+                    {
+                        npcID = 1791,
+                        npcName = "Slavering Ghoul",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [11468] = {
+                icon = "Interface\\Icons\\inv_potion_14",
+                source = "World drop",
+            },
         },
-    },
-    [210] = {
-        [11453] = {
-            icon = "Interface\\Icons\\inv_potion_16",
-            source = "World drop",
+        [245] = {
+            [11472] = {
+                icon = "Interface\\Icons\\inv_potion_61",
+                source = "World drop",
+            },
+            [11473] = {
+                icon = "Interface\\Icons\\inv_poison_mindnumbing",
+                source = "Sold by Logannas (Feralas), Bronk (Feralas)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 8157,
+                        npcName = "Logannas",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 46.8,
+                        y = 43.2,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 8158,
+                        npcName = "Bronk",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 76.1,
+                        y = 43.3,
+                    },
+                },
+            },
         },
-        [11456] = {
-            icon = "Interface\\Icons\\inv_cask_02",
-            source = "Crafted",
+        [250] = {
+            [3175] = {
+                icon = "Interface\\Icons\\inv_potion_62",
+                source = "World drop",
+            },
+            [11476] = {
+                icon = "Interface\\Icons\\inv_potion_46",
+                source = "Sold by Maria Lumere (Stormwind City), Algernon (Undercity)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1313,
+                        npcName = "Maria Lumere",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 55.9,
+                        y = 85.6,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4610,
+                        npcName = "Algernon",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 51.7,
+                        y = 74.7,
+                    },
+                },
+            },
+            [11477] = {
+                icon = "Interface\\Icons\\inv_potion_27",
+                source = "Sold by Rartar (Swamp of Sorrows), Nina Lightbrew (Blasted Lands)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 8177,
+                        npcName = "Rartar",
+                        uiMapID = 1435,
+                        zoneName = "Swamp of Sorrows",
+                        x = 47.2,
+                        y = 57.1,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8178,
+                        npcName = "Nina Lightbrew",
+                        uiMapID = 1419,
+                        zoneName = "Blasted Lands",
+                        x = 62.5,
+                        y = 16,
+                    },
+                },
+            },
         },
-    },
-    [225] = {
-        [11459] = {
-            icon = "Interface\\Icons\\inv_misc_orb_01",
-            source = "Sold by vendor",
+        [265] = {
+            [17554] = {
+                icon = "Interface\\Icons\\inv_potion_66",
+                source = "Sold by Kor'geld (Orgrimmar), Soolie Berryfizz (Ironforge)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3348,
+                        npcName = "Kor'geld",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 55.2,
+                        y = 45.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 5178,
+                        npcName = "Soolie Berryfizz",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 66.2,
+                        y = 54.5,
+                    },
+                },
+            },
         },
-    },
-    [235] = {
-        [11464] = {
-            icon = "Interface\\Icons\\inv_potion_25",
-            source = "World drop",
+        [275] = {
+            [17187] = {
+                icon = "Interface\\Icons\\inv_misc_stonetablet_05",
+                source = "Sold by Alchemist Pestlezugg (Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 5594,
+                        npcName = "Alchemist Pestlezugg",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 50.8,
+                        y = 28,
+                    },
+                },
+            },
+            [17559] = {
+                icon = "Interface\\Icons\\spell_fire_volcano",
+                source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 10856,
+                        npcName = "Argent Quartermaster Hasana",
+                        uiMapID = 1420,
+                        zoneName = "Tirisfal Glades",
+                        x = 83.3,
+                        y = 68.1,
+                    },
+                    {
+                        npcID = 10857,
+                        npcName = "Argent Quartermaster Lightspark",
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 42.8,
+                        y = 83.8,
+                    },
+                    {
+                        npcID = 11536,
+                        npcName = "Quartermaster Miranda Breechlock",
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 75.9,
+                        y = 54,
+                    },
+                },
+            },
+            [17560] = {
+                icon = "Interface\\Icons\\spell_nature_strengthofearthtotem02",
+                source = "Sold by Plugger Spazzring (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 9499,
+                        npcName = "Plugger Spazzring",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                },
+            },
+            [17561] = {
+                icon = "Interface\\Icons\\spell_nature_acid_01",
+                source = "Sold by Meilosh (Felwood)",
+                sourceLocations = {
+                    {
+                        npcID = 11557,
+                        npcName = "Meilosh",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 64.9,
+                        y = 5.2,
+                    },
+                },
+            },
+            [17562] = {
+                icon = "Interface\\Icons\\spell_nature_earthbind",
+                source = "Sold by Magnus Frostwake (Western Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 11278,
+                        npcName = "Magnus Frostwake",
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 68.1,
+                        y = 77.5,
+                    },
+                },
+            },
+            [17563] = {
+                icon = "Interface\\Icons\\spell_nature_acid_01",
+                source = "World drop",
+            },
+            [17564] = {
+                icon = "Interface\\Icons\\spell_shadow_shadetruesight",
+                source = "World drop",
+            },
+            [17565] = {
+                icon = "Interface\\Icons\\spell_nature_strengthofearthtotem02",
+                source = "World drop",
+            },
+            [17566] = {
+                icon = "Interface\\Icons\\spell_nature_abolishmagic",
+                source = "World drop",
+            },
+            [24365] = {
+                icon = "Interface\\Icons\\inv_potion_45",
+                source = "Sold by Rin'wosho the Trader",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [24366] = {
+                icon = "Interface\\Icons\\inv_potion_83",
+                source = "Sold by Rin'wosho the Trader",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-    },
-    [240] = {
-        [11466] = {
-            icon = "Interface\\Icons\\inv_potion_28",
-            source = "World drop",
+        [280] = {
+            [17570] = {
+                icon = "Interface\\Icons\\inv_potion_69",
+                source = "World drop",
+            },
         },
-        [11468] = {
-            icon = "Interface\\Icons\\inv_potion_14",
-            source = "World drop",
+        [285] = {
+            [24367] = {
+                icon = "Interface\\Icons\\inv_potion_07",
+                source = "Sold by Evie Whirlbrew (Winterspring), Rin'wosho the Trader",
+                sourceLocations = {
+                    {
+                        npcID = 11188,
+                        npcName = "Evie Whirlbrew",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 59.2,
+                        y = 50,
+                    },
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-    },
-    [245] = {
-        [11472] = {
-            icon = "Interface\\Icons\\inv_potion_61",
-            source = "World drop",
+        [290] = {
+            [17574] = {
+                icon = "Interface\\Icons\\inv_potion_24",
+                source = "Dropped by Firebrand Invoker (Blackrock Spire), Firebrand Pyromancer (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 9262,
+                        npcName = "Firebrand Invoker",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                    {
+                        npcID = 9264,
+                        npcName = "Firebrand Pyromancer",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                },
+            },
+            [17575] = {
+                icon = "Interface\\Icons\\inv_potion_20",
+                source = "Dropped by Frostmaul Giant (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7428,
+                        npcName = "Frostmaul Giant",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 59.3,
+                        y = 87.7,
+                    },
+                },
+            },
+            [17576] = {
+                icon = "Interface\\Icons\\inv_potion_22",
+                source = "Sold by Calandrath (Silithus) / Dropped by Rotting Behemoth, Decaying Horror",
+                sourceLocations = {
+                    {
+                        npcID = 15174,
+                        npcName = "Calandrath",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 55.5,
+                        y = 36.8,
+                    },
+                    {
+                        npcID = 1812,
+                        npcName = "Rotting Behemoth",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 1813,
+                        npcName = "Decaying Horror",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [17577] = {
+                icon = "Interface\\Icons\\inv_potion_83",
+                source = "Dropped by Cobalt Mageweaver",
+                sourceLocations = {
+                    {
+                        npcID = 7437,
+                        npcName = "Cobalt Mageweaver",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
+            [24368] = {
+                icon = "Interface\\Icons\\inv_potion_80",
+                source = "Sold by Rin'wosho the Trader",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                },
+            },
         },
-        [11473] = {
-            icon = "Interface\\Icons\\inv_poison_mindnumbing",
-            source = "Sold by vendor",
+        [295] = {
+            [17580] = {
+                icon = "Interface\\Icons\\inv_potion_76",
+                source = "Sold by Magnus Frostwake (Western Plaguelands) / Dropped by Darkmaster Gandling (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 11278,
+                        npcName = "Magnus Frostwake",
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 68.1,
+                        y = 77.5,
+                    },
+                    {
+                        npcID = 1853,
+                        npcName = "Darkmaster Gandling",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
+            },
         },
-    },
-    [250] = {
-        [3175] = {
-            icon = "Interface\\Icons\\inv_potion_62",
-            source = "World drop",
+        [300] = {
+            [17634] = {
+                icon = "Interface\\Icons\\inv_potion_26",
+                source = "World drop",
+            },
+            [17635] = {
+                icon = "Interface\\Icons\\inv_potion_62",
+                source = "Sold by Almaador (Shattrath City) / Dropped by General Drakkisath (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 21432,
+                        npcName = "Almaador",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 51,
+                        y = 41.7,
+                    },
+                    {
+                        npcID = 10363,
+                        npcName = "General Drakkisath",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                },
+            },
+            [17636] = {
+                icon = "Interface\\Icons\\inv_potion_97",
+                source = "Sold by Fedryen Swiftspear (Zangarmarsh) / Dropped by Balnazzar (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 17904,
+                        npcName = "Fedryen Swiftspear",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 79.3,
+                        y = 63.7,
+                    },
+                    {
+                        npcID = 10813,
+                        npcName = "Balnazzar",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 27.7,
+                        y = 11.5,
+                    },
+                },
+            },
+            [17637] = {
+                icon = "Interface\\Icons\\inv_potion_41",
+                source = "Sold by Alurmi (Tanaris) / Dropped by Ras Frostwhisper (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 21643,
+                        npcName = "Alurmi",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 63,
+                        y = 57.3,
+                    },
+                    {
+                        npcID = 10508,
+                        npcName = "Ras Frostwhisper",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
+            },
+            [17638] = {
+                icon = "Interface\\Icons\\inv_potion_48",
+                source = "Sold by Nakodu (Shattrath City) / Dropped by Gyth (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 21655,
+                        npcName = "Nakodu",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 62,
+                        y = 68.8,
+                    },
+                    {
+                        npcID = 10339,
+                        npcName = "Gyth",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                },
+            },
+            [22732] = {
+                icon = "Interface\\Icons\\inv_potion_145",
+                source = "World drop",
+            },
+            [25146] = {
+                icon = "Interface\\Icons\\spell_fire_fire",
+                source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 12944,
+                        npcName = "Lokhtos Darkbargainer",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.9,
+                        y = 83.9,
+                    },
+                },
+            },
         },
-        [11476] = {
-            icon = "Interface\\Icons\\inv_potion_46",
-            source = "Sold by vendor",
+        [525] = {
+            [92643] = {
+                icon = "Interface\\Icons\\inv_guild_cauldron_a",
+                source = "Sold by Goram (Orgrimmar), Shay Pressler (Stormwind City), Steeg Haskell (Ironforge), Kim Horn (Undercity) (+6)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 46572,
+                        npcName = "Goram",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 48.5,
+                        y = 75.6,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 46602,
+                        npcName = "Shay Pressler",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 64.2,
+                        y = 77,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 51495,
+                        npcName = "Steeg Haskell",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 36.3,
+                        y = 85.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 51496,
+                        npcName = "Kim Horn",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 69.9,
+                        y = 43.7,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 51501,
+                        npcName = "Nuri",
+                        uiMapID = 1947,
+                        zoneName = "The Exodar",
+                        x = 53.6,
+                        y = 69.7,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 51502,
+                        npcName = "Larissia",
+                        uiMapID = 1954,
+                        zoneName = "Silvermoon City",
+                        x = 78.3,
+                        y = 85.2,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 51503,
+                        npcName = "Randah Songhorn",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 37.1,
+                        y = 63.3,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 51504,
+                        npcName = "Velia Moonbow",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 64.8,
+                        y = 37.6,
+                    },
+                    {
+                        npcID = 51512,
+                        npcName = "Mirla Silverblaze",
+                        uiMapID = 125,
+                        zoneName = "Dalaran - Dungeon?",
+                        x = 52.6,
+                        y = 55,
+                    },
+                    {
+                        npcID = 52268,
+                        npcName = "Riha",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 58.8,
+                        y = 46.4,
+                    },
+                },
+            },
+            [92688] = {
+                icon = "Interface\\Icons\\inv_guild_cauldron_b",
+                source = "Sold by Goram (Orgrimmar), Shay Pressler (Stormwind City), Steeg Haskell (Ironforge), Kim Horn (Undercity) (+4)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 46572,
+                        npcName = "Goram",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 48.5,
+                        y = 75.6,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 46602,
+                        npcName = "Shay Pressler",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 64.2,
+                        y = 77,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 51495,
+                        npcName = "Steeg Haskell",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 36.3,
+                        y = 85.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 51496,
+                        npcName = "Kim Horn",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 69.9,
+                        y = 43.7,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 51503,
+                        npcName = "Randah Songhorn",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 37.1,
+                        y = 63.3,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 51504,
+                        npcName = "Velia Moonbow",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 64.8,
+                        y = 37.6,
+                    },
+                    {
+                        npcID = 51512,
+                        npcName = "Mirla Silverblaze",
+                        uiMapID = 125,
+                        zoneName = "Dalaran - Dungeon?",
+                        x = 52.6,
+                        y = 55,
+                    },
+                    {
+                        npcID = 52268,
+                        npcName = "Riha",
+                        uiMapID = 1955,
+                        zoneName = "Shattrath City",
+                        x = 58.8,
+                        y = 46.4,
+                    },
+                },
+            },
+            [93328] = {
+                icon = "Interface\\Icons\\inv_alchemy_potion_06",
+                requires = {34090},
+                source = "World drop",
+            },
         },
-        [11477] = {
-            icon = "Interface\\Icons\\inv_potion_27",
-            source = "Sold by vendor",
-        },
-    },
-    [265] = {
-        [17554] = {
-            icon = "Interface\\Icons\\inv_potion_66",
-            source = "Sold by vendor",
-        },
-    },
-    [275] = {
-        [17187] = {
-            icon = "Interface\\Icons\\inv_misc_stonetablet_05",
-            source = "Sold by vendor",
-        },
-        [17559] = {
-            icon = "Interface\\Icons\\spell_fire_volcano",
-            source = "Sold by vendor",
-        },
-        [17560] = {
-            icon = "Interface\\Icons\\spell_nature_strengthofearthtotem02",
-            source = "Sold by vendor",
-        },
-        [17561] = {
-            icon = "Interface\\Icons\\spell_nature_acid_01",
-            source = "Sold by vendor",
-        },
-        [17562] = {
-            icon = "Interface\\Icons\\spell_nature_earthbind",
-            source = "Sold by vendor",
-        },
-        [17563] = {
-            icon = "Interface\\Icons\\spell_nature_acid_01",
-            source = "World drop",
-        },
-        [17564] = {
-            icon = "Interface\\Icons\\spell_shadow_shadetruesight",
-            source = "World drop",
-        },
-        [17565] = {
-            icon = "Interface\\Icons\\spell_nature_strengthofearthtotem02",
-            source = "World drop",
-        },
-        [17566] = {
-            icon = "Interface\\Icons\\spell_nature_abolishmagic",
-            source = "World drop",
-        },
-        [24365] = {
-            icon = "Interface\\Icons\\inv_potion_45",
-            source = "Sold by vendor",
-        },
-        [24366] = {
-            icon = "Interface\\Icons\\inv_potion_83",
-            source = "Sold by vendor",
-        },
-    },
-    [280] = {
-        [17570] = {
-            icon = "Interface\\Icons\\inv_potion_69",
-            source = "World drop",
-        },
-    },
-    [285] = {
-        [24367] = {
-            icon = "Interface\\Icons\\inv_potion_07",
-            source = "Sold by vendor",
-        },
-    },
-    [290] = {
-        [17574] = {
-            icon = "Interface\\Icons\\inv_potion_24",
-            source = "World drop",
-        },
-        [17575] = {
-            icon = "Interface\\Icons\\inv_potion_20",
-            source = "World drop",
-        },
-        [17576] = {
-            icon = "Interface\\Icons\\inv_potion_22",
-            source = "Sold by vendor",
-        },
-        [17577] = {
-            icon = "Interface\\Icons\\inv_potion_83",
-            source = "World drop",
-        },
-        [24368] = {
-            icon = "Interface\\Icons\\inv_potion_80",
-            source = "Sold by vendor",
-        },
-    },
-    [295] = {
-        [17580] = {
-            icon = "Interface\\Icons\\inv_potion_76",
-            source = "World drop",
-        },
-    },
-    [300] = {
-        [17634] = {
-            icon = "Interface\\Icons\\inv_potion_26",
-            source = "World drop",
-        },
-        [17635] = {
-            icon = "Interface\\Icons\\inv_potion_62",
-            source = "World drop",
-        },
-        [17636] = {
-            icon = "Interface\\Icons\\inv_potion_97",
-            source = "World drop",
-        },
-        [17637] = {
-            icon = "Interface\\Icons\\inv_potion_41",
-            source = "World drop",
-        },
-        [17638] = {
-            icon = "Interface\\Icons\\inv_potion_48",
-            source = "World drop",
-        },
-        [22732] = {
-            icon = "Interface\\Icons\\inv_potion_145",
-            source = "World drop",
-        },
-        [25146] = {
-            icon = "Interface\\Icons\\spell_fire_fire",
-            source = "Sold by vendor",
-        },
-    },
-    [525] = {
-        [92643] = {
-            icon = "Interface\\Icons\\inv_guild_cauldron_a",
-            source = "Sold by vendor",
-        },
-        [92688] = {
-            icon = "Interface\\Icons\\inv_guild_cauldron_b",
-            source = "Sold by vendor",
-        },
-        [93328] = {
-            icon = "Interface\\Icons\\inv_alchemy_potion_06",
-            source = "World drop",
-            requires = {34090},
-        },
-    },
-})
+    }
+)

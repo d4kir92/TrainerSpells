@@ -1,145 +1,299 @@
-TrainerSpellsBuiltin_AddProfessionRecipes("Tailoring", {
-    [325] = {
-        [59390] = {
-            icon = "Interface\\Icons\\inv_fabric_soulcloth",
-            source = "World drop",
+TrainerSpellsBuiltin_AddProfessionRecipes(
+    "Tailoring",
+    {
+        [325] = {
+            [59390] = {
+                icon = "Interface\\Icons\\inv_fabric_soulcloth",
+                source = "World drop",
+            },
         },
-    },
-    [400] = {
-        [55993] = {
-            icon = "Interface\\Icons\\inv_shirt_red_01",
-            source = "World drop",
+        [400] = {
+            [55993] = {
+                icon = "Interface\\Icons\\inv_shirt_red_01",
+                source = "World drop",
+            },
+            [55994] = {
+                icon = "Interface\\Icons\\inv_shirt_blue_01",
+                source = "World drop",
+            },
+            [55996] = {
+                icon = "Interface\\Icons\\inv_shirt_green_01",
+                source = "World drop",
+            },
+            [55997] = {
+                icon = "Interface\\Icons\\inv_shirt_red_01",
+                source = "World drop",
+            },
+            [55998] = {
+                icon = "Interface\\Icons\\inv_shirt_13",
+                source = "World drop",
+            },
+            [55999] = {
+                icon = "Interface\\Icons\\inv_shirt_14",
+                source = "World drop",
+            },
         },
-        [55994] = {
-            icon = "Interface\\Icons\\inv_shirt_blue_01",
-            source = "World drop",
+        [415] = {
+            [56016] = {
+                icon = "Interface\\Icons\\inv_misc_cape_02",
+                source = "Quest reward",
+            },
         },
-        [55996] = {
-            icon = "Interface\\Icons\\inv_shirt_green_01",
-            source = "World drop",
+        [425] = {
+            [75597] = {
+                icon = "Interface\\Icons\\ability_mount_frostyflyingcarpet",
+                requires = {34091},
+                source = "Sold by Frozo the Renowned (Dalaran - Dungeon?)",
+                sourceLocations = {
+                    {
+                        npcID = 40160,
+                        npcName = "Frozo the Renowned",
+                        uiMapID = 125,
+                        zoneName = "Dalaran - Dungeon?",
+                        x = 40,
+                        y = 28.3,
+                    },
+                },
+            },
         },
-        [55997] = {
-            icon = "Interface\\Icons\\inv_shirt_red_01",
-            source = "World drop",
+        [430] = {
+            [56009] = {
+                icon = "Interface\\Icons\\spell_nature_astralrecalgroup",
+                source = "Sold by Veteran Crusader Aliocha Segard (Icecrown)",
+                sourceLocations = {
+                    {
+                        npcID = 30431,
+                        npcName = "Veteran Crusader Aliocha Segard",
+                        uiMapID = 118,
+                        zoneName = "Icecrown",
+                        x = 87.5,
+                        y = 75.6,
+                    },
+                },
+            },
+            [56011] = {
+                icon = "Interface\\Icons\\spell_nature_astralrecalgroup",
+                source = "Sold by Archmage Alvareaux (Dalaran - Dungeon?)",
+                sourceLocations = {
+                    {
+                        npcID = 32287,
+                        npcName = "Archmage Alvareaux",
+                        uiMapID = 125,
+                        zoneName = "Dalaran - Dungeon?",
+                        x = 25.2,
+                        y = 47.8,
+                    },
+                },
+            },
         },
-        [55998] = {
-            icon = "Interface\\Icons\\inv_shirt_13",
-            source = "World drop",
+        [435] = {
+            [56004] = {
+                icon = "Interface\\Icons\\inv_misc_bag_corefelclothbag",
+                source = "Sold by Duchess Mynx (Icecrown)",
+                sourceLocations = {
+                    {
+                        npcID = 32538,
+                        npcName = "Duchess Mynx",
+                        uiMapID = 118,
+                        zoneName = "Icecrown",
+                        x = 43.4,
+                        y = 20.6,
+                    },
+                },
+            },
+            [63924] = {
+                icon = "Interface\\Icons\\inv_misc_bag_18",
+                source = "Sold by Tanaika (Howling Fjord), Sairuk (Dragonblight)",
+                sourceLocations = {
+                    {
+                        npcID = 31916,
+                        npcName = "Tanaika",
+                        uiMapID = 117,
+                        zoneName = "Howling Fjord",
+                        x = 25.5,
+                        y = 58.7,
+                    },
+                    {
+                        npcID = 32763,
+                        npcName = "Sairuk",
+                        uiMapID = 115,
+                        zoneName = "Dragonblight",
+                        x = 48.5,
+                        y = 75.6,
+                    },
+                },
+            },
         },
-        [55999] = {
-            icon = "Interface\\Icons\\inv_shirt_14",
-            source = "World drop",
+        [440] = {
+            [56006] = {
+                icon = "Interface\\Icons\\inv_misc_bag_17",
+                source = "Sold by Cielstrasza (Dragonblight)",
+                sourceLocations = {
+                    {
+                        npcID = 32533,
+                        npcName = "Cielstrasza",
+                        uiMapID = 115,
+                        zoneName = "Dragonblight",
+                        x = 60,
+                        y = 53,
+                    },
+                },
+            },
         },
-    },
-    [415] = {
-        [56016] = {
-            icon = "Interface\\Icons\\inv_misc_cape_02",
-            source = "Quest reward",
+        [445] = {
+            [56005] = {
+                icon = "Interface\\Icons\\inv_misc_bag_enchantedrunecloth",
+                source = "Sold by Lillehoff (The Storm Peaks)",
+                sourceLocations = {
+                    {
+                        npcID = 32540,
+                        npcName = "Lillehoff",
+                        uiMapID = 120,
+                        zoneName = "The Storm Peaks",
+                        x = 66.2,
+                        y = 61.4,
+                    },
+                },
+            },
         },
-    },
-    [425] = {
-        [75597] = {
-            icon = "Interface\\Icons\\ability_mount_frostyflyingcarpet",
-            source = "Sold by vendor",
-            requires = {34091},
+        [450] = {
+            [63203] = {
+                icon = "Interface\\Icons\\inv_belt_10",
+                source = "Dropped by Yogg-Saron (Ulduar)",
+                sourceLocations = {
+                    {
+                        npcID = 33288,
+                        npcName = "Yogg-Saron",
+                        drop = true,
+                        uiMapID = 120,
+                        zoneName = "Ulduar",
+                        x = 41.6,
+                        y = 17.8,
+                    },
+                },
+            },
+            [63204] = {
+                icon = "Interface\\Icons\\inv_boots_cloth_03",
+                source = "Dropped by Yogg-Saron (Ulduar)",
+                sourceLocations = {
+                    {
+                        npcID = 33288,
+                        npcName = "Yogg-Saron",
+                        drop = true,
+                        uiMapID = 120,
+                        zoneName = "Ulduar",
+                        x = 41.6,
+                        y = 17.8,
+                    },
+                },
+            },
+            [63205] = {
+                icon = "Interface\\Icons\\inv_belt_40b",
+                source = "Dropped by Yogg-Saron (Ulduar)",
+                sourceLocations = {
+                    {
+                        npcID = 33288,
+                        npcName = "Yogg-Saron",
+                        drop = true,
+                        uiMapID = 120,
+                        zoneName = "Ulduar",
+                        x = 41.6,
+                        y = 17.8,
+                    },
+                },
+            },
+            [63206] = {
+                icon = "Interface\\Icons\\inv_boots_cloth_21",
+                source = "World drop",
+            },
+            [67064] = {
+                icon = "Interface\\Icons\\inv_chest_cloth_75",
+                source = "World drop",
+            },
+            [67065] = {
+                icon = "Interface\\Icons\\inv_bracer_37",
+                source = "World drop",
+            },
+            [67066] = {
+                icon = "Interface\\Icons\\inv_chest_cloth_75",
+                source = "World drop",
+            },
+            [67079] = {
+                icon = "Interface\\Icons\\inv_bracer_37",
+                source = "World drop",
+            },
+            [67144] = {
+                icon = "Interface\\Icons\\inv_chest_cloth_73",
+                source = "World drop",
+            },
+            [67145] = {
+                icon = "Interface\\Icons\\inv_bracer_32a",
+                source = "World drop",
+            },
+            [67146] = {
+                icon = "Interface\\Icons\\inv_chest_cloth_64",
+                source = "World drop",
+            },
+            [67147] = {
+                icon = "Interface\\Icons\\inv_bracer_24b",
+                source = "World drop",
+            },
+            [70550] = {
+                icon = "Interface\\Icons\\inv_pants_cloth_34",
+                source = "Sold by Alchemist Finklestein (Icecrown Citadel)",
+                sourceLocations = {
+                    {
+                        npcID = 37687,
+                        npcName = "Alchemist Finklestein",
+                        uiMapID = 118,
+                        zoneName = "Icecrown Citadel",
+                        x = 53.3,
+                        y = 85.5,
+                    },
+                },
+            },
+            [70551] = {
+                icon = "Interface\\Icons\\inv_boots_cloth_25",
+                source = "Sold by Alchemist Finklestein (Icecrown Citadel)",
+                sourceLocations = {
+                    {
+                        npcID = 37687,
+                        npcName = "Alchemist Finklestein",
+                        uiMapID = 118,
+                        zoneName = "Icecrown Citadel",
+                        x = 53.3,
+                        y = 85.5,
+                    },
+                },
+            },
+            [70552] = {
+                icon = "Interface\\Icons\\inv_pants_cloth_12",
+                source = "Sold by Alchemist Finklestein (Icecrown Citadel)",
+                sourceLocations = {
+                    {
+                        npcID = 37687,
+                        npcName = "Alchemist Finklestein",
+                        uiMapID = 118,
+                        zoneName = "Icecrown Citadel",
+                        x = 53.3,
+                        y = 85.5,
+                    },
+                },
+            },
+            [70553] = {
+                icon = "Interface\\Icons\\inv_boots_cloth_26",
+                source = "Sold by Alchemist Finklestein (Icecrown Citadel)",
+                sourceLocations = {
+                    {
+                        npcID = 37687,
+                        npcName = "Alchemist Finklestein",
+                        uiMapID = 118,
+                        zoneName = "Icecrown Citadel",
+                        x = 53.3,
+                        y = 85.5,
+                    },
+                },
+            },
         },
-    },
-    [430] = {
-        [56009] = {
-            icon = "Interface\\Icons\\spell_nature_astralrecalgroup",
-            source = "Sold by vendor",
-        },
-        [56011] = {
-            icon = "Interface\\Icons\\spell_nature_astralrecalgroup",
-            source = "Sold by vendor",
-        },
-    },
-    [435] = {
-        [56004] = {
-            icon = "Interface\\Icons\\inv_misc_bag_corefelclothbag",
-            source = "Sold by vendor",
-        },
-        [63924] = {
-            icon = "Interface\\Icons\\inv_misc_bag_18",
-            source = "Sold by vendor",
-        },
-    },
-    [440] = {
-        [56006] = {
-            icon = "Interface\\Icons\\inv_misc_bag_17",
-            source = "Sold by vendor",
-        },
-    },
-    [445] = {
-        [56005] = {
-            icon = "Interface\\Icons\\inv_misc_bag_enchantedrunecloth",
-            source = "Sold by vendor",
-        },
-    },
-    [450] = {
-        [63203] = {
-            icon = "Interface\\Icons\\inv_belt_10",
-            source = "World drop",
-        },
-        [63204] = {
-            icon = "Interface\\Icons\\inv_boots_cloth_03",
-            source = "World drop",
-        },
-        [63205] = {
-            icon = "Interface\\Icons\\inv_belt_40b",
-            source = "World drop",
-        },
-        [63206] = {
-            icon = "Interface\\Icons\\inv_boots_cloth_21",
-            source = "World drop",
-        },
-        [67064] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_75",
-            source = "World drop",
-        },
-        [67065] = {
-            icon = "Interface\\Icons\\inv_bracer_37",
-            source = "World drop",
-        },
-        [67066] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_75",
-            source = "World drop",
-        },
-        [67079] = {
-            icon = "Interface\\Icons\\inv_bracer_37",
-            source = "World drop",
-        },
-        [67144] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_73",
-            source = "World drop",
-        },
-        [67145] = {
-            icon = "Interface\\Icons\\inv_bracer_32a",
-            source = "World drop",
-        },
-        [67146] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_64",
-            source = "World drop",
-        },
-        [67147] = {
-            icon = "Interface\\Icons\\inv_bracer_24b",
-            source = "World drop",
-        },
-        [70550] = {
-            icon = "Interface\\Icons\\inv_pants_cloth_34",
-            source = "Sold by vendor",
-        },
-        [70551] = {
-            icon = "Interface\\Icons\\inv_boots_cloth_25",
-            source = "Sold by vendor",
-        },
-        [70552] = {
-            icon = "Interface\\Icons\\inv_pants_cloth_12",
-            source = "Sold by vendor",
-        },
-        [70553] = {
-            icon = "Interface\\Icons\\inv_boots_cloth_26",
-            source = "Sold by vendor",
-        },
-    },
-})
+    }
+)

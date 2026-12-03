@@ -306,7 +306,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1249957] = {
                 icon = "Interface\\Icons\\inv_drink_15",
-                source = "World drop",
+                source = "Dropped by Frostmane Seer (Dun Morogh)",
+                sourceLocations = {
+                    {
+                        npcID = 1397,
+                        npcName = "Frostmane Seer",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Dun Morogh",
+                        x = 41.7,
+                        y = 38.9,
+                    },
+                },
             },
             [1249963] = {
                 icon = "Interface\\Icons\\inv_drink_21",
@@ -334,7 +345,27 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1250156] = {
                 icon = "Interface\\Icons\\inv_misc_food_68",
-                source = "World drop",
+                source = "Dropped by Mottled Raptor (Wetlands), Sunscale Screecher (The Barrens)",
+                sourceLocations = {
+                    {
+                        npcID = 1020,
+                        npcName = "Mottled Raptor",
+                        drop = true,
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 25.5,
+                        y = 48.8,
+                    },
+                    {
+                        npcID = 3255,
+                        npcName = "Sunscale Screecher",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "The Barrens",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [1270633] = {
                 icon = "Interface\\Icons\\inv_misc_food_cooked_fishcake",
@@ -838,7 +869,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1250157] = {
                 icon = "Interface\\Icons\\inv_misc_food_cooked_fishcake",
-                source = "World drop",
+                source = "Dropped by Dire Condor (Redridge Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 428,
+                        npcName = "Dire Condor",
+                        drop = true,
+                        uiMapID = 1433,
+                        zoneName = "Redridge Mountains",
+                        x = 47.7,
+                        y = 56.9,
+                    },
+                },
             },
         },
         [80] = {
@@ -2809,7 +2851,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [22761] = {
                 icon = "Interface\\Icons\\inv_misc_food_63",
-                source = "World drop",
+                source = "Dropped by Pusillin (Dire Maul)",
+                sourceLocations = {
+                    {
+                        npcID = 14354,
+                        npcName = "Pusillin",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 64.8,
+                        y = 30.2,
+                    },
+                },
             },
         },
         [300] = {

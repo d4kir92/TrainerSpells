@@ -21,6 +21,25 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3939] = {
                 icon = "Interface\\Icons\\inv_weapon_rifle_07",
                 source = "Sold by Fradd Swiftgear (Wetlands), Jinky Twizzlefixxit (Thousand Needles)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2682,
+                        npcName = "Fradd Swiftgear",
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 26.4,
+                        y = 25.8,
+                    },
+                    {
+                        npcID = 6730,
+                        npcName = "Jinky Twizzlefixxit",
+                        uiMapID = 1441,
+                        zoneName = "Thousand Needles",
+                        x = 77.7,
+                        y = 77.9,
+                    },
+                },
             },
             [3940] = {
                 icon = "Interface\\Icons\\inv_helmet_47",
@@ -31,10 +50,49 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3944] = {
                 icon = "Interface\\Icons\\inv_gizmo_01",
                 source = "Dropped by Mekgineer Thermaplugg and STX-04/BD (Gnomeregan)",
+                sourceLocations = {
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
             [9269] = {
                 icon = "Interface\\Icons\\inv_misc_pocketwatch_01",
                 source = "Sold by Gearcutter Cogspinner (Ironforge), Jinky Twizzlefixxit (Thousand Needles); rare drop from Mekgineer Thermaplugg/STX-04/BD (Gnomeregan)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 5175,
+                        npcName = "Gearcutter Cogspinner",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 67.8,
+                        y = 42.5,
+                    },
+                    {
+                        npcID = 6730,
+                        npcName = "Jinky Twizzlefixxit",
+                        uiMapID = 1441,
+                        zoneName = "Thousand Needles",
+                        x = 77.7,
+                        y = 77.9,
+                    },
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
             [26416] = {
                 icon = "Interface\\Icons\\inv_misc_missilesmall_blue",
@@ -53,6 +111,34 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3952] = {
                 icon = "Interface\\Icons\\inv_gizmo_07",
                 source = "Sold by Fradd Swiftgear (Wetlands), Namdo Bizzfizzle, Gagsprocket (Barrens)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2682,
+                        npcName = "Fradd Swiftgear",
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 26.4,
+                        y = 25.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 2683,
+                        npcName = "Namdo Bizzfizzle",
+                        uiMapID = 1426,
+                        zoneName = "Dun Morogh",
+                        x = 21.9,
+                        y = 31.9,
+                    },
+                    {
+                        npcID = 3495,
+                        npcName = "Gagsprocket",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 62.6,
+                        y = 36.3,
+                    },
+                },
             },
         },
         [145] = {
@@ -64,29 +150,99 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [150] = {
             [23066] = {
                 icon = "Interface\\Icons\\spell_fire_fireball02",
-                source = "Sold by Sovik (Orgrimmar)",
                 faction = "Horde",
+                source = "Sold by Sovik (Orgrimmar)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3413,
+                        npcName = "Sovik",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 75.5,
+                        y = 25.4,
+                    },
+                },
             },
             [23067] = {
                 icon = "Interface\\Icons\\spell_ice_magicdamage",
-                source = "Sold by Darian Singh (Stormwind), Gearcutter Cogspinner (Ironforge)",
                 faction = "Alliance",
+                source = "Sold by Darian Singh (Stormwind), Gearcutter Cogspinner (Ironforge)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1304,
+                        npcName = "Darian Singh",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 29.4,
+                        y = 67.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 5175,
+                        npcName = "Gearcutter Cogspinner",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 67.8,
+                        y = 42.5,
+                    },
+                },
             },
             [23068] = {
                 icon = "Interface\\Icons\\spell_nature_abolishmagic",
                 source = "Sold by Gagsprocket (Barrens), Crazk Sparks (Booty Bay)",
+                sourceLocations = {
+                    {
+                        npcID = 2838,
+                        npcName = "Crazk Sparks",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.4,
+                        y = 76.7,
+                    },
+                    {
+                        npcID = 3495,
+                        npcName = "Gagsprocket",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 62.6,
+                        y = 36.3,
+                    },
+                },
             },
         },
         [155] = {
             [3957] = {
                 icon = "Interface\\Icons\\inv_gizmo_01",
                 source = "Sold by Rizz Loosebolt (Alterac Mountains), Super-Seller 680 (Desolace)",
+                sourceLocations = {
+                    {
+                        npcID = 2684,
+                        npcName = "Rizz Loosebolt",
+                        uiMapID = 1416,
+                        zoneName = "Alterac Mountains",
+                        x = 47.3,
+                        y = 35.2,
+                    },
+                },
             },
         },
         [160] = {
             [3959] = {
                 icon = "Interface\\Icons\\inv_misc_spyglass_02",
                 source = "Dropped by Mekgineer Thermaplugg and STX-04/BD (Gnomeregan)",
+                sourceLocations = {
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
         },
         [165] = {
@@ -97,6 +253,41 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [9273] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_10",
                 source = "Sold by Veenix (Stonetalon Mountains), Kzixx (Duskwood), Zixil (Hillsbrad), Super-Seller 680 (Desolace)",
+                sourceLocations = {
+                    {
+                        npcID = 3134,
+                        npcName = "Kzixx",
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 81.8,
+                        y = 19.8,
+                    },
+                    {
+                        npcID = 3537,
+                        npcName = "Zixil",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 55.4,
+                        y = 34.7,
+                    },
+                    {
+                        npcID = 4086,
+                        npcName = "Veenix",
+                        uiMapID = 1442,
+                        zoneName = "Stonetalon Mountains",
+                        x = 58.2,
+                        y = 51.7,
+                    },
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
         },
         [175] = {
@@ -121,6 +312,16 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3979] = {
                 icon = "Interface\\Icons\\inv_misc_spyglass_02",
                 source = "Sold by Mazk Snipeshot (Booty Bay), Super-Seller 680 (Desolace)",
+                sourceLocations = {
+                    {
+                        npcID = 2685,
+                        npcName = "Mazk Snipeshot",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.5,
+                        y = 75.1,
+                    },
+                },
             },
         },
         [185] = {
@@ -131,6 +332,27 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [8243] = {
                 icon = "Interface\\Icons\\inv_misc_ammo_bullet_01",
                 source = "Dropped by Mekgineer Thermaplugg and STX-04/BD (Gnomeregan); quest reward: \"Flash Bomb Recipe\"",
+                sourceLocations = {
+                    {
+                        npcID = 2817,
+                        npcName = "Rigglefuzz",
+                        questID = 1559,
+                        questName = "Flash Bomb Recipe",
+                        uiMapID = 1418,
+                        zoneName = "Badlands",
+                        x = 42.4,
+                        y = 52.9,
+                    },
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
         },
         [190] = {
@@ -149,10 +371,39 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3969] = {
                 icon = "Interface\\Icons\\inv_misc_head_dragon_01",
                 source = "Sold by Gnaz Blunderflame (Stranglethorn Vale)",
+                sourceLocations = {
+                    {
+                        npcID = 2687,
+                        npcName = "Gnaz Blunderflame",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 51,
+                        y = 35.2,
+                    },
+                },
             },
             [3971] = {
                 icon = "Interface\\Icons\\inv_gizmo_01",
                 source = "Sold by Zan Shivsproket (Alterac Mountains); rare drop from Mekgineer Thermaplugg (Gnomeregan)",
+                sourceLocations = {
+                    {
+                        npcID = 6777,
+                        npcName = "Zan Shivsproket",
+                        uiMapID = 1416,
+                        zoneName = "Alterac Mountains",
+                        x = 86,
+                        y = 80,
+                    },
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
             [3972] = {
                 icon = "Interface\\Icons\\inv_misc_urn_01",
@@ -161,24 +412,74 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23069] = {
                 icon = "Interface\\Icons\\inv_misc_bomb_03",
                 source = "Sold by Blizrik Buckshot (Gadgetzan, Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 8131,
+                        npcName = "Blizrik Buckshot",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 50.7,
+                        y = 27.5,
+                    },
+                },
             },
         },
         [205] = {
             [15628] = {
                 icon = "Interface\\Icons\\inv_misc_bomb_04",
+                requires = {20222},
                 source = "Found in Goblin Engineer's Renewal Gift",
-                requires = {20222}
+                sourceLocations = {
+                    {
+                        npcID = 7800,
+                        npcName = "Mekgineer Thermaplugg",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
             [15633] = {
                 icon = "Interface\\Icons\\inv_misc_idol_02",
+                requires = {20219},
                 source = "Found in Gnome Engineer's Renewal Gift",
-                requires = {20219}
+                sourceLocations = {
+                    {
+                        npcID = 6229,
+                        npcName = "Crowd Pummeler 9-60",
+                        drop = true,
+                        uiMapID = 1426,
+                        zoneName = "Gnomeregan",
+                        x = 24.3,
+                        y = 39.8,
+                    },
+                },
             },
         },
         [210] = {
             [12597] = {
                 icon = "Interface\\Icons\\inv_misc_spyglass_02",
                 source = "Sold by Knaz Blunderflame (Stranglethorn Vale), Yuka Screwspigot (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 8679,
+                        npcName = "Knaz Blunderflame",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 51,
+                        y = 35.2,
+                    },
+                    {
+                        npcID = 9544,
+                        npcName = "Yuka Screwspigot",
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 66.1,
+                        y = 22,
+                    },
+                },
             },
         },
         [220] = {
@@ -215,12 +516,34 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [26442] = {
                 icon = "Interface\\Icons\\inv_musket_04",
                 source = "Quest reward: \"Firework Launcher\" (Lunar Festival)",
+                sourceLocations = {
+                    {
+                        npcID = 15909,
+                        npcName = "Fariel Starsong",
+                        questID = 8877,
+                        questName = "Firework Launcher",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 53.8,
+                        y = 35.3,
+                    },
+                },
             },
         },
         [230] = {
             [12617] = {
                 icon = "Interface\\Icons\\inv_helmet_49",
                 source = "Sold by Jubie Gadgetspring (Azshara)",
+                sourceLocations = {
+                    {
+                        npcID = 8678,
+                        npcName = "Jubie Gadgetspring",
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 45.3,
+                        y = 91,
+                    },
+                },
             },
         },
         [240] = {
@@ -233,20 +556,62 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [12624] = {
                 icon = "Interface\\Icons\\inv_misc_head_dragon_01",
                 source = "Sold by Ruppo Zipcoil (Hinterlands)",
+                sourceLocations = {
+                    {
+                        npcID = 2688,
+                        npcName = "Ruppo Zipcoil",
+                        uiMapID = 1425,
+                        zoneName = "The Hinterlands",
+                        x = 34.3,
+                        y = 37.8,
+                    },
+                },
             },
             [23507] = {
                 icon = "Interface\\Icons\\spell_holy_holybolt",
                 source = "Sold by Zorbin Fandazzle (Feralas), unlocked after quests Zapped Giants & Fuel for the Zapping",
+                sourceLocations = {
+                    {
+                        npcID = 14637,
+                        npcName = "Zorbin Fandazzle",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 44.8,
+                        y = 43.4,
+                    },
+                },
             },
         },
         [260] = {
             [19790] = {
                 icon = "Interface\\Icons\\inv_misc_bomb_08",
                 source = "Sold by Gearcutter Cogspinner (Ironforge), Sovik (Orgrimmar)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 5175,
+                        npcName = "Gearcutter Cogspinner",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 67.8,
+                        y = 42.5,
+                    },
+                },
             },
             [19791] = {
                 icon = "Interface\\Icons\\inv_gizmo_04",
                 source = "Sold by Gearcutter Cogspinner (Ironforge), Sovik (Orgrimmar)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 5175,
+                        npcName = "Gearcutter Cogspinner",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 67.8,
+                        y = 42.5,
+                    },
+                },
             },
             [19792] = {
                 icon = "Interface\\Icons\\inv_weapon_rifle_07",
@@ -255,15 +620,46 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23071] = {
                 icon = "Interface\\Icons\\inv_staff_18",
                 source = "Sold by Mazk Snipeshot (Stranglethorn Vale, Booty Bay)",
+                sourceLocations = {
+                    {
+                        npcID = 2685,
+                        npcName = "Mazk Snipeshot",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.5,
+                        y = 75.1,
+                    },
+                },
             },
             [23077] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_02",
                 source = "Sold by Xizzer Fizzbolt (Winterspring/Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11185,
+                        npcName = "Xizzer Fizzbolt",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 60.8,
+                        y = 38.6,
+                    },
+                },
             },
             [23129] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_08",
+                requires = {20219},
                 source = "Dropped by Weapon Technician (Blackrock Depths)",
-                requires = {20219}
+                sourceLocations = {
+                    {
+                        npcID = 8920,
+                        npcName = "Weapon Technician",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
         },
         [265] = {
@@ -274,6 +670,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23078] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_11",
                 source = "Dropped by Plugger Spazzring (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 9499,
+                        npcName = "Plugger Spazzring",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [23096] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_13",
@@ -284,20 +691,62 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [19794] = {
                 icon = "Interface\\Icons\\inv_helmet_47",
                 source = "Dropped by Spitelash Siren (Azshara)",
+                sourceLocations = {
+                    {
+                        npcID = 6195,
+                        npcName = "Spitelash Siren",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Azshara",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
         },
         [275] = {
             [19795] = {
                 icon = "Interface\\Icons\\inv_gizmo_pipe_04",
                 source = "Sold by Xizzer Fizzbolt (Winterspring/Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11185,
+                        npcName = "Xizzer Fizzbolt",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 60.8,
+                        y = 38.6,
+                    },
+                },
             },
             [19796] = {
                 icon = "Interface\\Icons\\inv_weapon_rifle_08",
                 source = "Dropped by Doomforge Craftsman (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 8897,
+                        npcName = "Doomforge Craftsman",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [19814] = {
                 icon = "Interface\\Icons\\inv_crate_02",
                 source = "Sold by Xizzer Fizzbolt (Winterspring/Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11185,
+                        npcName = "Xizzer Fizzbolt",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 60.8,
+                        y = 38.6,
+                    },
+                },
             },
             [23079] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_09",
@@ -306,6 +755,16 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23080] = {
                 icon = "Interface\\Icons\\spell_shadow_detectinvisibility",
                 source = "Sold by Xizzer Fizzbolt (Winterspring/Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11185,
+                        npcName = "Xizzer Fizzbolt",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 60.8,
+                        y = 38.6,
+                    },
+                },
             },
             [26426] = {
                 icon = "Interface\\Icons\\inv_misc_missilelargecluster_blue",
@@ -332,6 +791,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [19799] = {
                 icon = "Interface\\Icons\\inv_misc_bomb_05",
                 source = "Dropped by Weapon Technician (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 8920,
+                        npcName = "Weapon Technician",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [19800] = {
                 icon = "Interface\\Icons\\inv_ammo_bullet_03",
@@ -340,26 +810,80 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [19815] = {
                 icon = "Interface\\Icons\\inv_gizmo_07",
                 source = "Sold by Xizzer Fizzbolt (Winterspring/Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11185,
+                        npcName = "Xizzer Fizzbolt",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 60.8,
+                        y = 38.6,
+                    },
+                },
             },
         },
         [290] = {
             [19819] = {
                 icon = "Interface\\Icons\\inv_jewelry_amulet_07",
                 source = "Dropped by Crimson Inquisitor (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10426,
+                        npcName = "Crimson Inquisitor",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 31.3,
+                        y = 15.7,
+                    },
+                },
             },
             [19825] = {
                 icon = "Interface\\Icons\\inv_helmet_47",
                 source = "Dropped by Doomforge Arcanasmith (Blackrock Depths)",
+                sourceLocations = {
+                    {
+                        npcID = 8900,
+                        npcName = "Doomforge Arcanasmith",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [23081] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_04",
                 source = "Dropped by Solakar Flamewreath (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 10264,
+                        npcName = "Solakar Flamewreath",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
         },
         [300] = {
             [19830] = {
                 icon = "Interface\\Icons\\inv_misc_head_dragon_01",
                 source = "Dropped by Cobalt Mageweaver (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7437,
+                        npcName = "Cobalt Mageweaver",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 57.2,
+                        y = 51.4,
+                    },
+                },
             },
             [19831] = {
                 icon = "Interface\\Icons\\spell_shadow_mindbomb",
@@ -368,6 +892,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [19833] = {
                 icon = "Interface\\Icons\\inv_weapon_rifle_03",
                 source = "Dropped by Mossflayer Shadowhunter (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8561,
+                        npcName = "Mossflayer Shadowhunter",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 70.8,
+                        y = 16.3,
+                    },
+                },
             },
             [22704] = {
                 icon = "Interface\\Icons\\inv_egg_05",
@@ -388,14 +923,45 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23082] = {
                 icon = "Interface\\Icons\\inv_misc_enggizmos_16",
                 source = "Dropped by Crimson Inquisitor (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10426,
+                        npcName = "Crimson Inquisitor",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 31.3,
+                        y = 15.7,
+                    },
+                },
             },
             [24356] = {
                 icon = "Interface\\Icons\\inv_helmet_47",
                 source = "Zandalar Tribe - Honored (Rin'wosho the Trader, Zul'Gurub isle)",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 15.1,
+                        y = 16,
+                    },
+                },
             },
             [24357] = {
                 icon = "Interface\\Icons\\inv_helmet_44",
                 source = "Zandalar Tribe - Friendly (Rin'wosho the Trader, Zul'Gurub isle)",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 15.1,
+                        y = 16,
+                    },
+                },
             },
         },
     }

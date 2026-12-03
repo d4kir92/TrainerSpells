@@ -15,16 +15,166 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [7630] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_37",
                 source = "Sold by Tharynn Bouden (Elwynn Forest, Goldshire), Valdaron (Darkshore, Auberdine), Borya (Orgrimmar), Constance Brisboise (Tirisfal Glades), Wrahk (Barrens, Crossroads)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 66,
+                        npcName = "Tharynn Bouden",
+                        uiMapID = 1429,
+                        zoneName = "Elwynn Forest",
+                        x = 41.8,
+                        y = 67.2,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3364,
+                        npcName = "Borya",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 63.1,
+                        y = 51.4,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3522,
+                        npcName = "Constance Brisboise",
+                        uiMapID = 1420,
+                        zoneName = "Tirisfal Glades",
+                        x = 52.6,
+                        y = 55.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4189,
+                        npcName = "Valdaron",
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 38.2,
+                        y = 40.6,
+                    },
+                },
             },
         },
         [70] = {
             [6686] = {
                 icon = "Interface\\Icons\\inv_misc_bag_02",
                 source = "Sold by Valdaron (Darkshore, Auberdine), Gina MacGregor (Westfall), Mahu (Thunder Bluff), Andrew Hilbert (Silverpine Forest)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 843,
+                        npcName = "Gina MacGregor",
+                        uiMapID = 1436,
+                        zoneName = "Westfall",
+                        x = 57.6,
+                        y = 54,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3005,
+                        npcName = "Mahu",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 43.8,
+                        y = 45.1,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3556,
+                        npcName = "Andrew Hilbert",
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 43.2,
+                        y = 40.7,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4189,
+                        npcName = "Valdaron",
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 38.2,
+                        y = 40.6,
+                    },
+                    {
+                        npcID = 590,
+                        npcName = "Defias Looter",
+                        drop = true,
+                        uiMapID = 1436,
+                        zoneName = "Westfall",
+                        x = 38.7,
+                        y = 59.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3530,
+                        npcName = "Pyrewood Tailor",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 46.6,
+                        y = 72.4,
+                    },
+                    {
+                        npcID = 3531,
+                        npcName = "Moonrage Tailor",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 46.7,
+                        y = 72.4,
+                    },
+                },
             },
             [7633] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_23",
                 source = "Sold by Elynna (Darnassus), Drake Lindgren (Elwynn Forest), Andrew Hilbert (Silverpine Forest)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1250,
+                        npcName = "Drake Lindgren",
+                        uiMapID = 1429,
+                        zoneName = "Elwynn Forest",
+                        x = 83.3,
+                        y = 66.7,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3485,
+                        npcName = "Wrahk",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 52.2,
+                        y = 31.7,
+                    },
+                    {
+                        npcID = 3499,
+                        npcName = "Ranik",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 61.9,
+                        y = 38.7,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3556,
+                        npcName = "Andrew Hilbert",
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 43.2,
+                        y = 40.7,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4168,
+                        npcName = "Elynna",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 64.6,
+                        y = 21.6,
+                    },
+                },
             },
         },
         [95] = {
@@ -45,6 +195,44 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [7639] = {
                 icon = "Interface\\Icons\\inv_shirt_13",
                 source = "Sold by Alexandra Bolero (Stormwind), Gina MacGregor (Westfall), Borya (Orgrimmar), Yonada (Barrens, Camp Taurajo), Mallen Swain (Hillsbrad Foothills, Tarren Mill)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 843,
+                        npcName = "Gina MacGregor",
+                        uiMapID = 1436,
+                        zoneName = "Westfall",
+                        x = 57.6,
+                        y = 54,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 1347,
+                        npcName = "Alexandra Bolero",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 43.2,
+                        y = 74.1,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 2394,
+                        npcName = "Mallen Swain",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 61.9,
+                        y = 21,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3364,
+                        npcName = "Borya",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 63.1,
+                        y = 51.4,
+                    },
+                },
             },
         },
         [105] = {
@@ -57,10 +245,175 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [6688] = {
                 icon = "Interface\\Icons\\inv_misc_bag_10_red",
                 source = "Sold by Valdaron (Darkshore), Rann Flamespinner (Loch Modan), Kiknikle (Barrens), Amy Davenport (Redridge Mountains), Jennabink Powerseam (Wetlands), Borya (Orgrimmar), Mahu (Thunder Bluff), Millie Gregorian (Undercity), Zixil (Hillsbrad Foothills), Wrahk (Barrens), Yonada (Barrens)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 777,
+                        npcName = "Amy Davenport",
+                        uiMapID = 1433,
+                        zoneName = "Redridge Mountains",
+                        x = 29.1,
+                        y = 47.3,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 1454,
+                        npcName = "Jennabink Powerseam",
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 8.1,
+                        y = 55.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 1474,
+                        npcName = "Rann Flamespinner",
+                        uiMapID = 1432,
+                        zoneName = "Loch Modan",
+                        x = 36,
+                        y = 45.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3005,
+                        npcName = "Mahu",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 43.8,
+                        y = 45.1,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3364,
+                        npcName = "Borya",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 63.1,
+                        y = 51.4,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3485,
+                        npcName = "Wrahk",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 52.2,
+                        y = 31.7,
+                    },
+                    {
+                        npcID = 3537,
+                        npcName = "Zixil",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 55.4,
+                        y = 34.7,
+                    },
+                    {
+                        npcID = 3683,
+                        npcName = "Kiknikle",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 41.8,
+                        y = 38.7,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4189,
+                        npcName = "Valdaron",
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 38.2,
+                        y = 40.6,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4577,
+                        npcName = "Millie Gregorian",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 70.6,
+                        y = 30.1,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 5944,
+                        npcName = "Yonada",
+                        uiMapID = 1413,
+                        zoneName = "The Barrens",
+                        x = 45,
+                        y = 59.3,
+                    },
+                    {
+                        npcID = 450,
+                        npcName = "Defias Renegade Mage",
+                        drop = true,
+                        uiMapID = 1436,
+                        zoneName = "Westfall",
+                        x = 37.1,
+                        y = 78.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 2264,
+                        npcName = "Hillsbrad Tailor",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 36.8,
+                        y = 44.4,
+                    },
+                },
             },
             [7643] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_24",
                 source = "Sold by Elynna (Darnassus), Rann Flamespinner (Loch Modan), Ranik (Barrens, Ratchet), Sheri Zipstitch (Duskwood), Jennabink Powerseam (Wetlands)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1454,
+                        npcName = "Jennabink Powerseam",
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 8.1,
+                        y = 55.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 1474,
+                        npcName = "Rann Flamespinner",
+                        uiMapID = 1432,
+                        zoneName = "Loch Modan",
+                        x = 36,
+                        y = 45.9,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 2669,
+                        npcName = "Sheri Zipstitch",
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 75.7,
+                        y = 45.6,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4168,
+                        npcName = "Elynna",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 64.6,
+                        y = 21.6,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4577,
+                        npcName = "Millie Gregorian",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 70.6,
+                        y = 30.1,
+                    },
+                },
             },
         },
         [120] = {
@@ -95,6 +448,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3869] = {
                 icon = "Interface\\Icons\\inv_shirt_yellow_01",
                 source = "Sold by Danielle Zipstitch (Duskwood, Darkshire) (Alliance only; Horde must use the neutral auction house or Alliance help)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2668,
+                        npcName = "Danielle Zipstitch",
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 75.9,
+                        y = 45.6,
+                    },
+                },
             },
         },
         [140] = {
@@ -107,6 +471,26 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3854] = {
                 icon = "Interface\\Icons\\inv_gauntlets_17",
                 source = "Sold by Kireena (Desolace, Ghost Walker Post, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2679,
+                        npcName = "Wenna Silkbeard",
+                        uiMapID = 1437,
+                        zoneName = "Wetlands",
+                        x = 25.6,
+                        y = 25.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 9636,
+                        npcName = "Kireena",
+                        uiMapID = 1443,
+                        zoneName = "Desolace",
+                        x = 51,
+                        y = 53.6,
+                    },
+                },
             },
             [8780] = {
                 icon = "Interface\\Icons\\inv_gauntlets_22",
@@ -117,6 +501,35 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [6692] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_29",
                 source = "Dropped by Defias Enchanter (Duskwood), Dark Strand Voidcaller (Darkshore)",
+                sourceLocations = {
+                    {
+                        npcID = 910,
+                        npcName = "Defias Enchanter",
+                        drop = true,
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 31.2,
+                        y = 74.2,
+                    },
+                    {
+                        npcID = 2337,
+                        npcName = "Dark Strand Voidcaller",
+                        drop = true,
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 56.2,
+                        y = 26,
+                    },
+                    {
+                        npcID = 10760,
+                        npcName = "Grimtotem Geomancer",
+                        drop = true,
+                        uiMapID = 1441,
+                        zoneName = "Thousand Needles",
+                        x = 35,
+                        y = 33.1,
+                    },
+                },
             },
             [8782] = {
                 icon = "Interface\\Icons\\inv_gauntlets_16",
@@ -127,12 +540,42 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3870] = {
                 icon = "Interface\\Icons\\inv_shirt_black_01",
                 source = "Sold by Sheri Zipstitch (Duskwood), Xizk Goodstitch (Booty Bay, Stranglethorn Vale), Mallen Swain (Hillsbrad Foothills, Tarren Mill)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 2394,
+                        npcName = "Mallen Swain",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 61.9,
+                        y = 21,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 2669,
+                        npcName = "Sheri Zipstitch",
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 75.7,
+                        y = 45.6,
+                    },
+                },
             },
         },
         [165] = {
             [3857] = {
                 icon = "Interface\\Icons\\inv_helmet_31",
                 source = "Sold by Xizk Goodstitch (Booty Bay, Stranglethorn Vale)",
+                sourceLocations = {
+                    {
+                        npcID = 2670,
+                        npcName = "Xizk Goodstitch",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.7,
+                        y = 76.9,
+                    },
+                },
             },
             [8784] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_06",
@@ -157,6 +600,26 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [8786] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_14",
                 source = "Sold by Brienna Starglow (Feralas), Jun'ha (Arathi Highlands, Hammerfall)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 6574,
+                        npcName = "Jun'ha",
+                        uiMapID = 1417,
+                        zoneName = "Arathi Highlands",
+                        x = 72.7,
+                        y = 36.4,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 6576,
+                        npcName = "Brienna Starglow",
+                        uiMapID = 1444,
+                        zoneName = "Feralas",
+                        x = 89,
+                        y = 46,
+                    },
+                },
             },
         },
         [180] = {
@@ -167,6 +630,16 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [8789] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_16",
                 source = "Sold by Xizk Goodstitch (Booty Bay, Stranglethorn Vale)",
+                sourceLocations = {
+                    {
+                        npcID = 2670,
+                        npcName = "Xizk Goodstitch",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.7,
+                        y = 76.9,
+                    },
+                },
             },
         },
         [185] = {
@@ -177,6 +650,36 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [6695] = {
                 icon = "Interface\\Icons\\inv_misc_bag_07_black",
                 source = "Dropped by Syndicate Spy (Alterac Mountains), Shadowy Assassin (Hillsbrad Foothills), Theramore Infiltrator (Dustwallow Marsh)",
+                sourceLocations = {
+                    {
+                        npcID = 2242,
+                        npcName = "Syndicate Spy",
+                        drop = true,
+                        uiMapID = 1416,
+                        zoneName = "Alterac Mountains",
+                        x = 60.9,
+                        y = 44.1,
+                    },
+                    {
+                        npcID = 2434,
+                        npcName = "Shadowy Assassin",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 50.1,
+                        y = 57.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4834,
+                        npcName = "Theramore Infiltrator",
+                        drop = true,
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 39.9,
+                        y = 27.6,
+                    },
+                },
             },
         },
         [190] = {
@@ -203,6 +706,26 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3862] = {
                 icon = "Interface\\Icons\\inv_misc_cape_04",
                 source = "Sold by Micha Yance (Hillsbrad Foothills, Southshore), Ghok'kah (Dustwallow Marsh, Brackenwall Village)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2381,
+                        npcName = "Micha Yance",
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 48.9,
+                        y = 55,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 6567,
+                        npcName = "Ghok'kah",
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 35.2,
+                        y = 30.8,
+                    },
+                },
             },
             [3864] = {
                 icon = "Interface\\Icons\\inv_belt_06",
@@ -211,12 +734,32 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [3873] = {
                 icon = "Interface\\Icons\\inv_shirt_black_01",
                 source = "Sold by Narkk (Stranglethorn Vale, Booty Bay)",
+                sourceLocations = {
+                    {
+                        npcID = 2663,
+                        npcName = "Narkk",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 28.1,
+                        y = 74.4,
+                    },
+                },
             },
         },
         [205] = {
             [8802] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_25",
                 source = "Sold by Vizzklick (Tanaris, Gadgetzan)",
+                sourceLocations = {
+                    {
+                        npcID = 6568,
+                        npcName = "Vizzklick",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 51,
+                        y = 27.4,
+                    },
+                },
             },
         },
         [215] = {
@@ -237,6 +780,26 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [12064] = {
                 icon = "Interface\\Icons\\inv_shirt_orange_01",
                 source = "Sold by Elynna (Darnassus), Mahu (Thunder Bluff)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3005,
+                        npcName = "Mahu",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 43.8,
+                        y = 45.1,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4168,
+                        npcName = "Elynna",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 64.6,
+                        y = 21.6,
+                    },
+                },
             },
         },
         [225] = {
@@ -247,12 +810,114 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [27658] = {
                 icon = "Interface\\Icons\\inv_misc_bag_enchantedmageweave",
                 source = "Sold by Tilli Thistlefuzz (Ironforge), Jessara Cordell (Stormwind), Kania (Silithus), Kithas (Orgrimmar), Nata Dawnstrider (Thunder Bluff), Thaddeus Webb (Undercity), Lilly (Silverpine Forest), Leo Sarn (Silverpine Forest)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1318,
+                        npcName = "Jessara Cordell",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 42.8,
+                        y = 64.4,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3012,
+                        npcName = "Nata Dawnstrider",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 45,
+                        y = 38.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3346,
+                        npcName = "Kithas",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 53.9,
+                        y = 38,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 4228,
+                        npcName = "Vaean",
+                        uiMapID = 1457,
+                        zoneName = "Darnassus",
+                        x = 58.6,
+                        y = 14.7,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4617,
+                        npcName = "Thaddeus Webb",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 62.4,
+                        y = 61,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 5158,
+                        npcName = "Tilli Thistlefuzz",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 61,
+                        y = 44,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 5757,
+                        npcName = "Lilly",
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 43,
+                        y = 50.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 5758,
+                        npcName = "Leo Sarn",
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 53.9,
+                        y = 82.2,
+                    },
+                    {
+                        npcID = 15419,
+                        npcName = "Kania",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 52,
+                        y = 39.7,
+                    },
+                },
             },
         },
         [230] = {
             [12075] = {
                 icon = "Interface\\Icons\\inv_shirt_purple_01",
                 source = "Sold by Outfitter Eric (Ironforge), Borya (Orgrimmar)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3364,
+                        npcName = "Borya",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 63.1,
+                        y = 51.4,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8681,
+                        npcName = "Outfitter Eric",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 43.4,
+                        y = 29.3,
+                    },
+                },
             },
         },
         [235] = {
@@ -263,12 +928,42 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [12080] = {
                 icon = "Interface\\Icons\\inv_shirt_red_01",
                 source = "Sold by Outfitter Eric (Ironforge), Borya (Orgrimmar)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 3364,
+                        npcName = "Borya",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 63.1,
+                        y = 51.4,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8681,
+                        npcName = "Outfitter Eric",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 43.4,
+                        y = 29.3,
+                    },
+                },
             },
         },
         [240] = {
             [12081] = {
                 icon = "Interface\\Icons\\inv_helmet_29",
                 source = "Sold by Cowardly Crosby (Stranglethorn Vale, Booty Bay)",
+                sourceLocations = {
+                    {
+                        npcID = 2672,
+                        npcName = "Cowardly Crosby",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 27,
+                        y = 82.5,
+                    },
+                },
             },
             [12084] = {
                 icon = "Interface\\Icons\\inv_misc_bandana_03",
@@ -277,30 +972,132 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [12085] = {
                 icon = "Interface\\Icons\\inv_shirt_08",
                 source = "Sold by Outfitter Eric (Ironforge), Millie Gregorian (Undercity)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 4577,
+                        npcName = "Millie Gregorian",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 70.6,
+                        y = 30.1,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8681,
+                        npcName = "Outfitter Eric",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 43.4,
+                        y = 29.3,
+                    },
+                },
             },
         },
         [245] = {
             [12086] = {
                 icon = "Interface\\Icons\\inv_helmet_27",
                 source = "Quest reward: \"The Undermarket\"",
+                sourceLocations = {
+                    {
+                        npcID = 8439,
+                        npcName = "Nilith Lokrav",
+                        questID = 3402,
+                        questName = "The Undermarket",
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 41,
+                        y = 75,
+                    },
+                },
             },
             [12089] = {
                 icon = "Interface\\Icons\\inv_pants_01",
                 source = "Sold by Outfitter Eric (Ironforge), Millie Gregorian (Undercity)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 4577,
+                        npcName = "Millie Gregorian",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 70.6,
+                        y = 30.1,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8681,
+                        npcName = "Outfitter Eric",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 43.4,
+                        y = 29.3,
+                    },
+                },
             },
         },
         [250] = {
             [12091] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_04",
                 source = "Sold by Alexandra Bolero (Stormwind), Mahu (Thunder Bluff)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 1347,
+                        npcName = "Alexandra Bolero",
+                        uiMapID = 1453,
+                        zoneName = "Stormwind City",
+                        x = 43.2,
+                        y = 74.1,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3005,
+                        npcName = "Mahu",
+                        uiMapID = 1456,
+                        zoneName = "Thunder Bluff",
+                        x = 43.8,
+                        y = 45.1,
+                    },
+                },
             },
             [12093] = {
                 icon = "Interface\\Icons\\inv_shirt_black_01",
                 source = "Sold by Outfitter Eric (Ironforge), Millie Gregorian (Undercity)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 4577,
+                        npcName = "Millie Gregorian",
+                        uiMapID = 1458,
+                        zoneName = "Undercity",
+                        x = 70.6,
+                        y = 30.1,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 8681,
+                        npcName = "Outfitter Eric",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 43.4,
+                        y = 29.3,
+                    },
+                },
             },
             [18560] = {
                 icon = "Interface\\Icons\\inv_fabric_moonrag_01",
                 source = "Sold by Qia (Winterspring, Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11189,
+                        npcName = "Qia",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 61.2,
+                        y = 37.2,
+                    },
+                },
             },
             [26403] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_56",
@@ -309,6 +1106,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [26407] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_55",
                 source = "Quest reward: \"Festive Recipes\" (Lunar Festival)",
+                sourceLocations = {
+                    {
+                        npcID = 15909,
+                        npcName = "Fariel Starsong",
+                        questID = 8878,
+                        questName = "Festive Recipes",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 53.8,
+                        y = 35.3,
+                    },
+                },
             },
         },
         [255] = {
@@ -325,10 +1134,30 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18405] = {
                 icon = "Interface\\Icons\\inv_misc_bag_19",
                 source = "Sold by Qia (Winterspring, Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11189,
+                        npcName = "Qia",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 61.2,
+                        y = 37.2,
+                    },
+                },
             },
             [18406] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_04",
                 source = "Sold by Darnall (Moonglade, Nighthaven)",
+                sourceLocations = {
+                    {
+                        npcID = 7940,
+                        npcName = "Darnall",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 51.5,
+                        y = 33.2,
+                    },
+                },
             },
             [18407] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_04",
@@ -337,20 +1166,62 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18408] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_07",
                 source = "Dropped by Twilight Fire Guard (Searing Gorge)",
+                sourceLocations = {
+                    {
+                        npcID = 5861,
+                        npcName = "Twilight Fire Guard",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 21.7,
+                        y = 34.9,
+                    },
+                },
             },
             [26085] = {
                 icon = "Interface\\Icons\\inv_misc_bag_soulbag",
                 source = "Sold by Vizzklick (Tanaris, Gadgetzan)",
+                sourceLocations = {
+                    {
+                        npcID = 6568,
+                        npcName = "Vizzklick",
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 51,
+                        y = 27.4,
+                    },
+                },
             },
         },
         [265] = {
             [18409] = {
                 icon = "Interface\\Icons\\inv_misc_cape_10",
                 source = "Sold by Darnall (Moonglade, Nighthaven)",
+                sourceLocations = {
+                    {
+                        npcID = 7940,
+                        npcName = "Darnall",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 51.5,
+                        y = 33.2,
+                    },
+                },
             },
             [18410] = {
                 icon = "Interface\\Icons\\inv_belt_16",
                 source = "Dropped by Lingering Highborne (Azshara)",
+                sourceLocations = {
+                    {
+                        npcID = 7864,
+                        npcName = "Lingering Highborne",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 38.2,
+                        y = 52,
+                    },
+                },
             },
             [18411] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
@@ -361,10 +1232,41 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18412] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
                 source = "Dropped by Twilight Fire Guard (Searing Gorge)",
+                sourceLocations = {
+                    {
+                        npcID = 5861,
+                        npcName = "Twilight Fire Guard",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 21.7,
+                        y = 34.9,
+                    },
+                },
             },
             [18413] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
                 source = "Dropped by Lingering Highborne (Azshara), Unseen Servant (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 7864,
+                        npcName = "Lingering Highborne",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 38.2,
+                        y = 52,
+                    },
+                    {
+                        npcID = 8538,
+                        npcName = "Unseen Servant",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 60.7,
+                        y = 67,
+                    },
+                },
             },
             [18414] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_26",
@@ -379,18 +1281,60 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18416] = {
                 icon = "Interface\\Icons\\inv_shirt_08",
                 source = "Dropped by Unseen Servant (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8538,
+                        npcName = "Unseen Servant",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 60.7,
+                        y = 67,
+                    },
+                },
             },
             [18417] = {
                 icon = "Interface\\Icons\\inv_gauntlets_25",
                 source = "Sold by Qia (Winterspring, Everlook)",
+                sourceLocations = {
+                    {
+                        npcID = 11189,
+                        npcName = "Qia",
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 61.2,
+                        y = 37.2,
+                    },
+                },
             },
             [18418] = {
                 icon = "Interface\\Icons\\inv_misc_cape_18",
                 source = "Dropped by Thaurissan Firewalker (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 7037,
+                        npcName = "Thaurissan Firewalker",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 62.6,
+                        y = 40.9,
+                    },
+                },
             },
             [18419] = {
                 icon = "Interface\\Icons\\inv_pants_06",
                 source = "Sold by Lorelae Wintersong (Moonglade)",
+                sourceLocations = {
+                    {
+                        npcID = 12022,
+                        npcName = "Lorelae Wintersong",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 48.2,
+                        y = 40.1,
+                    },
+                },
             },
             [18420] = {
                 icon = "Interface\\Icons\\inv_misc_cape_11",
@@ -399,24 +1343,76 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18421] = {
                 icon = "Interface\\Icons\\inv_pants_09",
                 source = "Dropped by Dark Summoner (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8551,
+                        npcName = "Dark Summoner",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 48.2,
+                        y = 50.6,
+                    },
+                },
             },
             [18422] = {
                 icon = "Interface\\Icons\\inv_misc_cape_18",
                 source = "Dropped by Overmaster Pyron (rare mob)",
+                sourceLocations = {
+                    {
+                        npcID = 9026,
+                        npcName = "Overmaster Pyron",
+                        drop = true,
+                        uiMapID = 1415,
+                        zoneName = "Eastern Kingdoms - the continent map",
+                        x = 46.8,
+                        y = 67.7,
+                    },
+                },
             },
             [27659] = {
                 icon = "Interface\\Icons\\inv_misc_bag_enchantedrunecloth",
                 source = "Sold by Kania (Silithus)",
+                sourceLocations = {
+                    {
+                        npcID = 15419,
+                        npcName = "Kania",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 52,
+                        y = 39.7,
+                    },
+                },
             },
             [27724] = {
                 icon = "Interface\\Icons\\inv_misc_bag_cenarionherbbag",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Friendly)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
         },
         [280] = {
             [18423] = {
                 icon = "Interface\\Icons\\inv_boots_05",
                 source = "Sold by Darnall (Moonglade, Nighthaven)",
+                sourceLocations = {
+                    {
+                        npcID = 7940,
+                        npcName = "Darnall",
+                        uiMapID = 1450,
+                        zoneName = "Moonglade",
+                        x = 51.5,
+                        y = 33.2,
+                    },
+                },
             },
             [18424] = {
                 icon = "Interface\\Icons\\inv_pants_08",
@@ -425,12 +1421,34 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18434] = {
                 icon = "Interface\\Icons\\inv_pants_06",
                 source = "Dropped by Thaurissan Firewalker (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 7037,
+                        npcName = "Thaurissan Firewalker",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 62.6,
+                        y = 40.9,
+                    },
+                },
             },
         },
         [285] = {
             [18436] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_49",
                 source = "Dropped by Cobalt Mageweaver (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7437,
+                        npcName = "Cobalt Mageweaver",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 57.2,
+                        y = 51.4,
+                    },
+                },
             },
             [18437] = {
                 icon = "Interface\\Icons\\inv_boots_05",
@@ -461,6 +1479,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18441] = {
                 icon = "Interface\\Icons\\inv_pants_01",
                 source = "Dropped by Spectral Citizen (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10384,
+                        npcName = "Spectral Citizen",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 31.3,
+                        y = 15.7,
+                    },
+                },
             },
             [18442] = {
                 icon = "Interface\\Icons\\inv_helmet_34",
@@ -473,10 +1502,46 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [23662] = {
                 icon = "Interface\\Icons\\inv_belt_09",
                 source = "Sold by Meilosh, Felwood (requires Timbermaw Hold - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 11557,
+                        npcName = "Meilosh",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 65.7,
+                        y = 2.8,
+                    },
+                },
             },
             [23664] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_03",
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Lightspark (Western Plaguelands) & Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 10856,
+                        npcName = "Argent Quartermaster Hasana",
+                        uiMapID = 1420,
+                        zoneName = "Tirisfal Glades",
+                        x = 83.3,
+                        y = 68.1,
+                    },
+                    {
+                        npcID = 10857,
+                        npcName = "Argent Quartermaster Lightspark",
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 42.8,
+                        y = 83.7,
+                    },
+                    {
+                        npcID = 11536,
+                        npcName = "Quartermaster Miranda Breechlock",
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 81.6,
+                        y = 60,
+                    },
+                },
             },
         },
         [295] = {
@@ -493,6 +1558,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18446] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_46",
                 source = "Dropped by Dark Caster (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8526,
+                        npcName = "Dark Caster",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 59.5,
+                        y = 68.3,
+                    },
+                },
             },
             [18447] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_08",
@@ -509,6 +1585,17 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18450] = {
                 icon = "Interface\\Icons\\inv_helmet_63",
                 source = "Dropped by Dark Caster (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8526,
+                        npcName = "Dark Caster",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 59.5,
+                        y = 68.3,
+                    },
+                },
             },
             [18451] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_09",
@@ -533,22 +1620,75 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [18456] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_31",
                 source = "Dropped by Grand Crusader Dathrohan / Balnazzar (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10813,
+                        npcName = "Balnazzar",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 31.3,
+                        y = 15.7,
+                    },
+                },
             },
             [18457] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_38",
                 source = "Dropped by Firebrand Pyromancer (Upper Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 9264,
+                        npcName = "Firebrand Pyromancer",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [18458] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_51",
                 source = "Dropped by Darkmaster Gandling (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 1853,
+                        npcName = "Darkmaster Gandling",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
             },
             [20848] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 12944,
+                        npcName = "Lokhtos Darkbargainer",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [20849] = {
                 icon = "Interface\\Icons\\inv_gauntlets_26",
                 source = "Sold by Lokhtos Darkbargainer, Blackrock Depths (requires Thorium Brotherhood - Friendly)",
+                sourceLocations = {
+                    {
+                        npcID = 12944,
+                        npcName = "Lokhtos Darkbargainer",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [22759] = {
                 icon = "Interface\\Icons\\inv_bracer_09",
@@ -557,58 +1697,274 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [22866] = {
                 icon = "Interface\\Icons\\inv_belt_31",
                 source = "Found in Knot Thimblejack's Cache (Dire Maul chest)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22867] = {
                 icon = "Interface\\Icons\\inv_gauntlets_19",
                 source = "Found in Knot Thimblejack's Cache (Dire Maul chest)",
+                sourceLocations = {
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22868] = {
                 icon = "Interface\\Icons\\inv_gauntlets_19",
                 source = "Found in Knot Thimblejack's Cache (Dire Maul chest)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22869] = {
                 icon = "Interface\\Icons\\inv_gauntlets_17",
                 source = "Found in Knot Thimblejack's Cache (Dire Maul chest)",
+                sourceLocations = {
+                    {
+                        npcID = 14351,
+                        npcName = "Gordok Bushwacker",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22870] = {
                 icon = "Interface\\Icons\\inv_misc_cape_06",
                 source = "Found in Knot Thimblejack's Cache (Dire Maul chest)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22902] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_04",
                 source = "Sold by Shen'dralar Provisioner (Dire Maul, Library)",
+                sourceLocations = {
+                    {
+                        npcID = 14371,
+                        npcName = "Shen'dralar Provisioner",
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 59.2,
+                        y = 45.1,
+                    },
+                },
             },
             [23663] = {
                 icon = "Interface\\Icons\\inv_shoulder_19",
                 source = "Sold by Meilosh, Felwood (requires Timbermaw Hold - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 11557,
+                        npcName = "Meilosh",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 65.7,
+                        y = 2.8,
+                    },
+                },
             },
             [23665] = {
                 icon = "Interface\\Icons\\inv_shoulder_13",
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Lightspark (Western Plaguelands) & Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 10856,
+                        npcName = "Argent Quartermaster Hasana",
+                        uiMapID = 1420,
+                        zoneName = "Tirisfal Glades",
+                        x = 83.3,
+                        y = 68.1,
+                    },
+                    {
+                        npcID = 10857,
+                        npcName = "Argent Quartermaster Lightspark",
+                        uiMapID = 1422,
+                        zoneName = "Western Plaguelands",
+                        x = 42.8,
+                        y = 83.7,
+                    },
+                    {
+                        npcID = 11536,
+                        npcName = "Quartermaster Miranda Breechlock",
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 81.6,
+                        y = 60,
+                    },
+                },
             },
             [23666] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_18",
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 12944,
+                        npcName = "Lokhtos Darkbargainer",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [23667] = {
                 icon = "Interface\\Icons\\inv_pants_06",
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 12944,
+                        npcName = "Lokhtos Darkbargainer",
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Depths",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [24091] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_07",
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, Zandalar Tribe rep, requires Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 15.1,
+                        y = 16,
+                    },
+                },
             },
             [24092] = {
                 icon = "Interface\\Icons\\inv_pants_cloth_14",
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 15.1,
+                        y = 16,
+                    },
+                },
             },
             [24093] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_02",
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Friendly)",
+                sourceLocations = {
+                    {
+                        npcID = 14921,
+                        npcName = "Rin'wosho the Trader",
+                        uiMapID = 1434,
+                        zoneName = "Stranglethorn Vale",
+                        x = 15.1,
+                        y = 16,
+                    },
+                },
             },
             [24901] = {
                 icon = "Interface\\Icons\\inv_pants_cloth_05",
                 source = "Found in Decoded True Believer Clippings (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 11881,
+                        npcName = "Twilight Geolord",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Silithus",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [24902] = {
                 icon = "Interface\\Icons\\inv_belt_14",
@@ -625,10 +1981,31 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [27660] = {
                 icon = "Interface\\Icons\\inv_misc_bag_bigbagofenchantments",
                 source = "Dropped by Magister Kalendris (Dire Maul)",
+                sourceLocations = {
+                    {
+                        npcID = 11487,
+                        npcName = "Magister Kalendris",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 60.3,
+                        y = 30.2,
+                    },
+                },
             },
             [27725] = {
                 icon = "Interface\\Icons\\inv_misc_bag_satchelofcenarius",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
             [28205] = {
                 icon = "Interface\\Icons\\inv_gauntlets_06",
@@ -649,18 +2026,58 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [28210] = {
                 icon = "Interface\\Icons\\inv_misc_cape_17",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
             [28480] = {
                 icon = "Interface\\Icons\\inv_chest_plate07",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Revered)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
             [28481] = {
                 icon = "Interface\\Icons\\inv_crown_01",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Honored)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
             [28482] = {
                 icon = "Interface\\Icons\\inv_shoulder_18",
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Friendly)",
+                sourceLocations = {
+                    {
+                        npcID = 15179,
+                        npcName = "Mishta",
+                        uiMapID = 1451,
+                        zoneName = "Silithus",
+                        x = 49.9,
+                        y = 36.3,
+                    },
+                },
             },
         },
     }

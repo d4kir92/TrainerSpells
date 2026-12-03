@@ -1,150 +1,617 @@
-TrainerSpellsBuiltin_AddProfessionRecipes("Cooking", {
-    [1] = {
-        [33276] = {
-            icon = "Interface\\Icons\\inv_misc_food_47",
-            source = "Sold by Landraelanis (Eversong Woods, Horde)",
+TrainerSpellsBuiltin_AddProfessionRecipes(
+    "Cooking",
+    {
+        [1] = {
+            [33276] = {
+                icon = "Interface\\Icons\\inv_misc_food_47",
+                source = "Sold by Landraelanis (Eversong Woods, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16262,
+                        npcName = "Landraelanis",
+                        uiMapID = 1941,
+                        zoneName = "Eversong Woods",
+                        x = 49,
+                        y = 47,
+                    },
+                },
+            },
+            [33277] = {
+                icon = "Interface\\Icons\\inv_misc_food_60",
+                source = "Quest reward: \"The Great Moongraze Hunt\"",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 17110,
+                        npcName = "Acteon",
+                        questID = 9454,
+                        questName = "The Great Moongraze Hunt",
+                        uiMapID = 1943,
+                        zoneName = "Azuremyst Isle",
+                        x = 49.8,
+                        y = 51.9,
+                    },
+                },
+            },
+            [43779] = {
+                icon = "Interface\\Icons\\inv_misc_celebrationcake_01",
+                source = "Found in Crate of Meat, Barrel of Fish",
+            },
         },
-        [33277] = {
-            icon = "Interface\\Icons\\inv_misc_food_60",
-            source = "Quest reward: \"The Great Moongraze Hunt\"",
+        [50] = {
+            [33278] = {
+                icon = "Interface\\Icons\\inv_misc_food_86_basilisk",
+                source = "Sold by Master Chef Mouldier (Ghostlands, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16253,
+                        npcName = "Master Chef Mouldier",
+                        uiMapID = 1942,
+                        zoneName = "Ghostlands",
+                        x = 48.4,
+                        y = 30.9,
+                    },
+                },
+            },
         },
-        [43779] = {
-            icon = "Interface\\Icons\\inv_misc_celebrationcake_01",
-            source = "Found in Crate of Meat, Barrel of Fish",
+        [60] = {
+            [28267] = {
+                icon = "Interface\\Icons\\inv_misc_food_88_ravagernuggets",
+                source = "Sold by Master Chef Mouldier (Ghostlands, Horde) / Fazu (Bloodmyst Isle, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16253,
+                        npcName = "Master Chef Mouldier",
+                        uiMapID = 1942,
+                        zoneName = "Ghostlands",
+                        x = 48.4,
+                        y = 30.9,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 18427,
+                        npcName = "Fazu",
+                        uiMapID = 1950,
+                        zoneName = "Bloodmyst Isle",
+                        x = 53.4,
+                        y = 56.4,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 16253,
+                        npcName = "Master Chef Mouldier",
+                        questID = 9171,
+                        questName = "Culinary Crunch",
+                        uiMapID = 1942,
+                        zoneName = "Ghostlands",
+                        x = 48.4,
+                        y = 30.9,
+                    },
+                },
+            },
         },
-    },
-    [50] = {
-        [33278] = {
-            icon = "Interface\\Icons\\inv_misc_food_86_basilisk",
-            source = "Sold by Master Chef Mouldier (Ghostlands, Horde)",
+        [100] = {
+            [45695] = {
+                icon = "Interface\\Icons\\inv_drink_03",
+                source = "Found in Bag of Fishing Treasures",
+            },
         },
-    },
-    [60] = {
-        [28267] = {
-            icon = "Interface\\Icons\\inv_misc_food_88_ravagernuggets",
-            source = "Sold by Master Chef Mouldier (Ghostlands, Horde) / Fazu (Bloodmyst Isle, Alliance)",
+        [250] = {
+            [46684] = {
+                icon = "Interface\\Icons\\inv_misc_food_68",
+                source = "Sold by Malygen / Bale (Felwood)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2803,
+                        npcName = "Malygen",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 62.3,
+                        y = 25.6,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 2806,
+                        npcName = "Bale",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 34.8,
+                        y = 53.2,
+                    },
+                },
+            },
+            [46688] = {
+                icon = "Interface\\Icons\\inv_misc_food_65",
+                source = "Sold by Malygen / Bale (Felwood)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 2803,
+                        npcName = "Malygen",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 62.3,
+                        y = 25.6,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 2806,
+                        npcName = "Bale",
+                        uiMapID = 1448,
+                        zoneName = "Felwood",
+                        x = 34.8,
+                        y = 53.2,
+                    },
+                },
+            },
         },
-    },
-    [100] = {
-        [45695] = {
-            icon = "Interface\\Icons\\inv_drink_03",
-            source = "Found in Bag of Fishing Treasures",
+        [300] = {
+            [33279] = {
+                icon = "Interface\\Icons\\inv_misc_food_85_stegadonbite",
+                source = "Quest reward: \"Smooth as Butter\"",
+                sourceLocations = {
+                    {
+                        npcID = 19344,
+                        npcName = "Legassi",
+                        questID = 9356,
+                        questName = "Smooth as Butter",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 49.2,
+                        y = 74.8,
+                    },
+                },
+            },
+            [33284] = {
+                icon = "Interface\\Icons\\inv_misc_food_53",
+                source = "Sold by Cookie One-Eye (Hellfire Peninsula, Horde) / Sid Limbardi (Hellfire Peninsula, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 16585,
+                        npcName = "Cookie One-Eye",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.6,
+                        y = 41.2,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 16826,
+                        npcName = "Sid Limbardi",
+                        uiMapID = 1944,
+                        zoneName = "Hellfire Peninsula",
+                        x = 54.2,
+                        y = 63.6,
+                    },
+                },
+            },
+            [33290] = {
+                icon = "Interface\\Icons\\inv_misc_food_77",
+                source = "Sold by Gambarinka (Zangarmarsh, Horde) / Doba (Zangarmarsh, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18015,
+                        npcName = "Gambarinka",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 31.6,
+                        y = 49.2,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 20028,
+                        npcName = "Doba",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 42.3,
+                        y = 27.9,
+                    },
+                },
+            },
+            [33291] = {
+                icon = "Interface\\Icons\\inv_misc_food_74",
+                source = "Sold by Zurai (Zangarmarsh, Horde) / Doba (Zangarmarsh, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18011,
+                        npcName = "Zurai",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 85.3,
+                        y = 54.8,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 20028,
+                        npcName = "Doba",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 42.3,
+                        y = 27.9,
+                    },
+                },
+            },
+            [36210] = {
+                icon = "Interface\\Icons\\inv_misc_food_27",
+                source = "Sold by Mycah (Zangarmarsh)",
+                sourceLocations = {
+                    {
+                        npcID = 18382,
+                        npcName = "Mycah",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 17.9,
+                        y = 51.1,
+                    },
+                },
+            },
+            [43758] = {
+                icon = "Interface\\Icons\\inv_misc_food_91",
+                source = "Found in Crate of Meat, Barrel of Fish",
+            },
+            [43761] = {
+                icon = "Interface\\Icons\\inv_misc_fish_29",
+                source = "Found in Barrel of Fish",
+            },
+            [43772] = {
+                icon = "Interface\\Icons\\inv_misc_food_49",
+                source = "Found in Crate of Meat, Barrel of Fish",
+            },
         },
-    },
-    [250] = {
-        [46684] = {
-            icon = "Interface\\Icons\\inv_misc_food_68",
-            source = "Sold by Malygen / Bale (Felwood)",
+        [310] = {
+            [33285] = {
+                icon = "Interface\\Icons\\inv_misc_food_87_sporelingsnack",
+                source = "Sold by Mycah (Zangarmarsh)",
+                sourceLocations = {
+                    {
+                        npcID = 18382,
+                        npcName = "Mycah",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 17.9,
+                        y = 51.1,
+                    },
+                },
+            },
+            [33292] = {
+                icon = "Interface\\Icons\\inv_misc_food_79",
+                source = "Sold by Juno Dufrain (Zangarmarsh)",
+                sourceLocations = {
+                    {
+                        npcID = 18911,
+                        npcName = "Juno Dufrain",
+                        uiMapID = 1946,
+                        zoneName = "Zangarmarsh",
+                        x = 78,
+                        y = 66.1,
+                    },
+                },
+            },
         },
-        [46688] = {
-            icon = "Interface\\Icons\\inv_misc_food_65",
-            source = "Sold by Malygen / Bale (Felwood)",
+        [315] = {
+            [33286] = {
+                icon = "Interface\\Icons\\inv_misc_food_86_basilisk",
+                source = "Sold by Innkeeper Grilka (Terokkar Forest, Horde) / Supply Officer Mills (Terokkar Forest, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18957,
+                        npcName = "Innkeeper Grilka",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 48.8,
+                        y = 45,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19038,
+                        npcName = "Supply Officer Mills",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 55.7,
+                        y = 53,
+                    },
+                },
+            },
         },
-    },
-    [300] = {
-        [33279] = {
-            icon = "Interface\\Icons\\inv_misc_food_85_stegadonbite",
-            source = "Quest reward: \"Smooth as Butter\"",
+        [320] = {
+            [33293] = {
+                icon = "Interface\\Icons\\inv_misc_food_78",
+                source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 20096,
+                        npcName = "Uriku",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 56.2,
+                        y = 73.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20097,
+                        npcName = "Nula the Butcher",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 58.1,
+                        y = 35.7,
+                    },
+                },
+            },
+            [33294] = {
+                icon = "Interface\\Icons\\inv_misc_food_76",
+                source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 20096,
+                        npcName = "Uriku",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 56.2,
+                        y = 73.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20097,
+                        npcName = "Nula the Butcher",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 58.1,
+                        y = 35.7,
+                    },
+                },
+            },
         },
-        [33284] = {
-            icon = "Interface\\Icons\\inv_misc_food_53",
-            source = "Sold by Cookie One-Eye (Hellfire Peninsula, Horde) / Sid Limbardi (Hellfire Peninsula, Alliance)",
+        [325] = {
+            [33287] = {
+                icon = "Interface\\Icons\\inv_misc_food_60",
+                source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 20096,
+                        npcName = "Uriku",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 56.2,
+                        y = 73.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20097,
+                        npcName = "Nula the Butcher",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 58.1,
+                        y = 35.7,
+                    },
+                },
+            },
+            [33288] = {
+                icon = "Interface\\Icons\\inv_misc_food_65",
+                source = "Sold by Innkeeper Grilka (Terokkar Forest, Horde) / Supply Officer Mills (Terokkar Forest, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18957,
+                        npcName = "Innkeeper Grilka",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 48.8,
+                        y = 45,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19038,
+                        npcName = "Supply Officer Mills",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 55.7,
+                        y = 53,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 20096,
+                        npcName = "Uriku",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 56.2,
+                        y = 73.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20097,
+                        npcName = "Nula the Butcher",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 58.1,
+                        y = 35.7,
+                    },
+                },
+            },
+            [33289] = {
+                icon = "Interface\\Icons\\inv_misc_food_84_roastclefthoof",
+                source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
+                sourceLocations = {
+                    {
+                        faction = "Alliance",
+                        npcID = 20096,
+                        npcName = "Uriku",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 56.2,
+                        y = 73.3,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 20097,
+                        npcName = "Nula the Butcher",
+                        uiMapID = 1951,
+                        zoneName = "Nagrand",
+                        x = 58.1,
+                        y = 35.7,
+                    },
+                },
+            },
+            [33295] = {
+                icon = "Interface\\Icons\\inv_misc_fish_18",
+                source = "Sold by Rungor (Terokkar Forest, Horde) / Innkeeper Biribi (Terokkar Forest, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18960,
+                        npcName = "Rungor",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 48.7,
+                        y = 46,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19296,
+                        npcName = "Innkeeper Biribi",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 56.7,
+                        y = 53.3,
+                    },
+                },
+            },
+            [43707] = {
+                icon = "Interface\\Icons\\inv_misc_food_63",
+                source = "Found in Barrel of Fish",
+            },
+            [43765] = {
+                icon = "Interface\\Icons\\inv_misc_food_84_roastclefthoof",
+                source = "Found in Crate of Meat",
+            },
+            [45022] = {
+                icon = "Interface\\Icons\\inv_drink_23",
+                source = "Sold by Penney Copperpinch (Orgrimmar, Horde) / Wulmort Jinglepocket (Ironforge, Alliance)",
+                sourceLocations = {
+                    {
+                        npcID = 13420,
+                        npcName = "Penney Copperpinch",
+                        uiMapID = 1454,
+                        zoneName = "Orgrimmar",
+                        x = 53.2,
+                        y = 65.9,
+                    },
+                    {
+                        npcID = 13433,
+                        npcName = "Wulmort Jinglepocket",
+                        uiMapID = 1455,
+                        zoneName = "Ironforge",
+                        x = 33.7,
+                        y = 67.2,
+                    },
+                },
+            },
         },
-        [33290] = {
-            icon = "Interface\\Icons\\inv_misc_food_77",
-            source = "Sold by Gambarinka (Zangarmarsh, Horde) / Doba (Zangarmarsh, Alliance)",
+        [335] = {
+            [38867] = {
+                icon = "Interface\\Icons\\inv_misc_food_48",
+                source = "Sold by Xerintha Ravenoak (Blade's Edge Mountains, Horde) / Sassa Weldwell (Blade's Edge Mountains, Alliance)",
+                sourceLocations = {
+                    {
+                        npcID = 20916,
+                        npcName = "Xerintha Ravenoak",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 62.5,
+                        y = 40.3,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 21113,
+                        npcName = "Sassa Weldwell",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 61.3,
+                        y = 68.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 21088,
+                        npcName = "Matron Varah",
+                        questID = 10860,
+                        questName = "Mok'Nathal Treats",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 76.1,
+                        y = 60.3,
+                    },
+                },
+            },
+            [38868] = {
+                icon = "Interface\\Icons\\inv_misc_food_88_ravagernuggets",
+                source = "Sold by Xerintha Ravenoak (Blade's Edge Mountains, Horde) / Sassa Weldwell (Blade's Edge Mountains, Alliance)",
+                sourceLocations = {
+                    {
+                        npcID = 20916,
+                        npcName = "Xerintha Ravenoak",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 62.5,
+                        y = 40.3,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 21113,
+                        npcName = "Sassa Weldwell",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 61.3,
+                        y = 68.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 21088,
+                        npcName = "Matron Varah",
+                        questID = 10860,
+                        questName = "Mok'Nathal Treats",
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 76.1,
+                        y = 60.3,
+                    },
+                },
+            },
         },
-        [33291] = {
-            icon = "Interface\\Icons\\inv_misc_food_74",
-            source = "Sold by Zurai (Zangarmarsh, Horde) / Doba (Zangarmarsh, Alliance)",
+        [350] = {
+            [33296] = {
+                icon = "Interface\\Icons\\inv_misc_fish_16",
+                source = "Sold by Rungor (Terokkar Forest, Horde) / Innkeeper Biribi (Terokkar Forest, Alliance)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 18960,
+                        npcName = "Rungor",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 48.7,
+                        y = 46,
+                    },
+                    {
+                        faction = "Alliance",
+                        npcID = 19296,
+                        npcName = "Innkeeper Biribi",
+                        uiMapID = 1952,
+                        zoneName = "Terokkar Forest",
+                        x = 56.7,
+                        y = 53.3,
+                    },
+                },
+            },
         },
-        [36210] = {
-            icon = "Interface\\Icons\\inv_misc_food_27",
-            source = "Sold by Mycah (Zangarmarsh)",
-        },
-        [43758] = {
-            icon = "Interface\\Icons\\inv_misc_food_91",
-            source = "Found in Crate of Meat, Barrel of Fish",
-        },
-        [43761] = {
-            icon = "Interface\\Icons\\inv_misc_fish_29",
-            source = "Found in Barrel of Fish",
-        },
-        [43772] = {
-            icon = "Interface\\Icons\\inv_misc_food_49",
-            source = "Found in Crate of Meat, Barrel of Fish",
-        },
-    },
-    [310] = {
-        [33285] = {
-            icon = "Interface\\Icons\\inv_misc_food_87_sporelingsnack",
-            source = "Sold by Mycah (Zangarmarsh)",
-        },
-        [33292] = {
-            icon = "Interface\\Icons\\inv_misc_food_79",
-            source = "Sold by Juno Dufrain (Zangarmarsh)",
-        },
-    },
-    [315] = {
-        [33286] = {
-            icon = "Interface\\Icons\\inv_misc_food_86_basilisk",
-            source = "Sold by Innkeeper Grilka (Terokkar Forest, Horde) / Supply Officer Mills (Terokkar Forest, Alliance)",
-        },
-    },
-    [320] = {
-        [33293] = {
-            icon = "Interface\\Icons\\inv_misc_food_78",
-            source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
-        },
-        [33294] = {
-            icon = "Interface\\Icons\\inv_misc_food_76",
-            source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
-        },
-    },
-    [325] = {
-        [33287] = {
-            icon = "Interface\\Icons\\inv_misc_food_60",
-            source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
-        },
-        [33288] = {
-            icon = "Interface\\Icons\\inv_misc_food_65",
-            source = "Sold by Innkeeper Grilka (Terokkar Forest, Horde) / Supply Officer Mills (Terokkar Forest, Alliance)",
-        },
-        [33289] = {
-            icon = "Interface\\Icons\\inv_misc_food_84_roastclefthoof",
-            source = "Sold by Uriku (Nagrand, Alliance) / Nula the Butcher (Nagrand, Horde)",
-        },
-        [33295] = {
-            icon = "Interface\\Icons\\inv_misc_fish_18",
-            source = "Sold by Rungor (Terokkar Forest, Horde) / Innkeeper Biribi (Terokkar Forest, Alliance)",
-        },
-        [43707] = {
-            icon = "Interface\\Icons\\inv_misc_food_63",
-            source = "Found in Barrel of Fish",
-        },
-        [43765] = {
-            icon = "Interface\\Icons\\inv_misc_food_84_roastclefthoof",
-            source = "Found in Crate of Meat",
-        },
-        [45022] = {
-            icon = "Interface\\Icons\\inv_drink_23",
-            source = "Sold by Penney Copperpinch (Orgrimmar, Horde) / Wulmort Jinglepocket (Ironforge, Alliance)",
-        },
-    },
-    [335] = {
-        [38867] = {
-            icon = "Interface\\Icons\\inv_misc_food_48",
-            source = "Sold by Xerintha Ravenoak (Blade's Edge Mountains, Horde) / Sassa Weldwell (Blade's Edge Mountains, Alliance)",
-        },
-        [38868] = {
-            icon = "Interface\\Icons\\inv_misc_food_88_ravagernuggets",
-            source = "Sold by Xerintha Ravenoak (Blade's Edge Mountains, Horde) / Sassa Weldwell (Blade's Edge Mountains, Alliance)",
-        },
-    },
-    [350] = {
-        [33296] = {
-            icon = "Interface\\Icons\\inv_misc_fish_16",
-            source = "Sold by Rungor (Terokkar Forest, Horde) / Innkeeper Biribi (Terokkar Forest, Alliance)",
-        },
-    },
-})
+    }
+)

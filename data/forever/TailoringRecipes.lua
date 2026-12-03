@@ -474,7 +474,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [50] = {
             [6686] = {
                 icon = "Interface\\Icons\\inv_misc_bag_02",
-                source = "Sold by Gina MacGregor (Westfall), Mahu (Thunder Bluff), Andrew Hilbert (Silverpine Forest), Valdaron (Darkshore) / World drop",
+                source = "Sold by Gina MacGregor (Westfall), Mahu (Thunder Bluff), Andrew Hilbert (Silverpine Forest), Valdaron (Darkshore) / Dropped by Defias Looter (Longshore -> Westfall), Pyrewood Tailor (Silverpine Forest), Moonrage Tailor (Silverpine Forest)",
                 sourceLocations = {
                     {
                         faction = "Alliance",
@@ -511,6 +511,34 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Darkshore",
                         x = 38,
                         y = 40.6,
+                    },
+                    {
+                        npcID = 590,
+                        npcName = "Defias Looter",
+                        drop = true,
+                        uiMapID = 1436,
+                        zoneName = "Longshore -> Westfall",
+                        x = 38.7,
+                        y = 59.8,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 3530,
+                        npcName = "Pyrewood Tailor",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 46.6,
+                        y = 72.4,
+                    },
+                    {
+                        npcID = 3531,
+                        npcName = "Moonrage Tailor",
+                        drop = true,
+                        uiMapID = 1421,
+                        zoneName = "Silverpine Forest",
+                        x = 46.7,
+                        y = 72.4,
                     },
                 },
             },
@@ -1384,7 +1412,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [90] = {
             [6688] = {
                 icon = "Interface\\Icons\\inv_misc_bag_10_red",
-                source = "Sold by Amy Davenport (Redridge Mountains), Jennabink Powerseam (Wetlands), Rann Flamespinner (Loch Modan), Mahu (Thunder Bluff), Borya (Orgrimmar), Wrahk (The Barrens), Zixil (Hillsbrad Foothills), Kiknikle (The Barrens), Valdaron (Darkshore), Millie Gregorian (Undercity), Yonada (The Barrens) / World drop",
+                source = "Sold by Amy Davenport (Redridge Mountains), Jennabink Powerseam (Wetlands), Rann Flamespinner (Loch Modan), Mahu (Thunder Bluff), Borya (Orgrimmar), Wrahk (The Barrens), Zixil (Hillsbrad Foothills), Kiknikle (The Barrens), Valdaron (Darkshore), Millie Gregorian (Undercity), Yonada (The Barrens) / Dropped by Defias Renegade Mage (Longshore -> Westfall), Hillsbrad Tailor (Hillsbrad Foothills)",
                 sourceLocations = {
                     {
                         faction = "Alliance",
@@ -1482,6 +1510,25 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "The Barrens",
                         x = 45,
                         y = 59.2,
+                    },
+                    {
+                        npcID = 450,
+                        npcName = "Defias Renegade Mage",
+                        drop = true,
+                        uiMapID = 1436,
+                        zoneName = "Longshore -> Westfall",
+                        x = 37.1,
+                        y = 78.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 2264,
+                        npcName = "Hillsbrad Tailor",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 36.8,
+                        y = 44.4,
                     },
                 },
             },
@@ -1945,7 +1992,36 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [125] = {
             [6692] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_29",
-                source = "World drop",
+                source = "Dropped by Defias Enchanter (Duskwood), Dark Strand Voidcaller (Darkshore), Grimtotem Geomancer (Thousand Needles)",
+                sourceLocations = {
+                    {
+                        npcID = 910,
+                        npcName = "Defias Enchanter",
+                        drop = true,
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 31.2,
+                        y = 74.2,
+                    },
+                    {
+                        npcID = 2337,
+                        npcName = "Dark Strand Voidcaller",
+                        drop = true,
+                        uiMapID = 1439,
+                        zoneName = "Darkshore",
+                        x = 56.2,
+                        y = 26,
+                    },
+                    {
+                        npcID = 10760,
+                        npcName = "Grimtotem Geomancer",
+                        drop = true,
+                        uiMapID = 1441,
+                        zoneName = "Thousand Needles",
+                        x = 35,
+                        y = 33.1,
+                    },
+                },
             },
             [8782] = {
                 icon = "Interface\\Icons\\inv_gauntlets_16",
@@ -2008,6 +2084,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Darnassus",
                         x = 59.2,
                         y = 56.6,
+                    },
+                    {
+                        npcID = 4663,
+                        npcName = "Burning Blade Augur",
+                        drop = true,
+                        uiMapID = 1443,
+                        zoneName = "Desolace",
+                        x = 55.3,
+                        y = 26.6,
                     },
                 },
             },
@@ -2363,7 +2448,37 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [6695] = {
                 icon = "Interface\\Icons\\inv_misc_bag_07_black",
-                source = "World drop",
+                source = "Dropped by Syndicate Spy (Alterac Mountains), Shadowy Assassin (Hillsbrad Foothills), Theramore Infiltrator (Dustwallow Marsh)",
+                sourceLocations = {
+                    {
+                        npcID = 2242,
+                        npcName = "Syndicate Spy",
+                        drop = true,
+                        uiMapID = 1416,
+                        zoneName = "Alterac Mountains",
+                        x = 60.9,
+                        y = 44.1,
+                    },
+                    {
+                        npcID = 2434,
+                        npcName = "Shadowy Assassin",
+                        drop = true,
+                        uiMapID = 1424,
+                        zoneName = "Hillsbrad Foothills",
+                        x = 50.1,
+                        y = 57.9,
+                    },
+                    {
+                        faction = "Horde",
+                        npcID = 4834,
+                        npcName = "Theramore Infiltrator",
+                        drop = true,
+                        uiMapID = 1445,
+                        zoneName = "Dustwallow Marsh",
+                        x = 39.9,
+                        y = 27.6,
+                    },
+                },
             },
             [435841] = {
                 icon = "Interface\\Icons\\inv_belt_03",
@@ -2386,6 +2501,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Darnassus",
                         x = 64.2,
                         y = 21.4,
+                    },
+                    {
+                        npcID = 531,
+                        npcName = "Skeletal Fiend",
+                        drop = true,
+                        uiMapID = 1431,
+                        zoneName = "Duskwood",
+                        x = 19.9,
+                        y = 44.2,
                     },
                 },
             },
@@ -2410,6 +2534,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Darnassus",
                         x = 64.2,
                         y = 21.4,
+                    },
+                    {
+                        npcID = 429,
+                        npcName = "Shadowhide Darkweaver",
+                        drop = true,
+                        uiMapID = 1433,
+                        zoneName = "Redridge Mountains",
+                        x = 75,
+                        y = 48.2,
                     },
                 },
             },
@@ -3357,7 +3490,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18408] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_07",
-                source = "World drop",
+                source = "Dropped by Twilight Fire Guard (Searing Gorge)",
+                sourceLocations = {
+                    {
+                        npcID = 5861,
+                        npcName = "Twilight Fire Guard",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 21.7,
+                        y = 34.9,
+                    },
+                },
             },
             [18411] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
@@ -3571,17 +3715,59 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18410] = {
                 icon = "Interface\\Icons\\inv_belt_16",
-                source = "World drop",
+                source = "Dropped by Lingering Highborne (Azshara)",
+                sourceLocations = {
+                    {
+                        npcID = 7864,
+                        npcName = "Lingering Highborne",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 38.2,
+                        y = 52,
+                    },
+                },
             },
         },
         [225] = {
             [18412] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
-                source = "World drop",
+                source = "Dropped by Twilight Fire Guard (Searing Gorge)",
+                sourceLocations = {
+                    {
+                        npcID = 5861,
+                        npcName = "Twilight Fire Guard",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Searing Gorge",
+                        x = 21.7,
+                        y = 34.9,
+                    },
+                },
             },
             [18413] = {
                 icon = "Interface\\Icons\\inv_gauntlets_05",
-                source = "World drop",
+                source = "Dropped by Lingering Highborne (Azshara), Unseen Servant (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 7864,
+                        npcName = "Lingering Highborne",
+                        drop = true,
+                        uiMapID = 1447,
+                        zoneName = "Azshara",
+                        x = 38.2,
+                        y = 52,
+                    },
+                    {
+                        npcID = 8538,
+                        npcName = "Unseen Servant",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 52.9,
+                        y = 56.5,
+                    },
+                },
             },
             [18414] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_26",
@@ -3593,7 +3779,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18416] = {
                 icon = "Interface\\Icons\\inv_shirt_08",
-                source = "World drop",
+                source = "Dropped by Unseen Servant (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8538,
+                        npcName = "Unseen Servant",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 52.9,
+                        y = 56.5,
+                    },
+                },
             },
             [435610] = {
                 icon = "Interface\\Icons\\temp",
@@ -3627,7 +3824,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18418] = {
                 icon = "Interface\\Icons\\inv_misc_cape_18",
-                source = "World drop",
+                source = "Dropped by Thaurissan Firewalker (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 7037,
+                        npcName = "Thaurissan Firewalker",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 62.6,
+                        y = 40.9,
+                    },
+                },
             },
             [18419] = {
                 icon = "Interface\\Icons\\inv_pants_06",
@@ -3649,7 +3857,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18421] = {
                 icon = "Interface\\Icons\\inv_pants_09",
-                source = "World drop",
+                source = "Dropped by Dark Summoner (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8551,
+                        npcName = "Dark Summoner",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 41.7,
+                        y = 41.8,
+                    },
+                },
             },
             [18560] = {
                 icon = "Interface\\Icons\\inv_fabric_moonrag_01",
@@ -3705,7 +3924,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [235] = {
             [18422] = {
                 icon = "Interface\\Icons\\inv_misc_cape_18",
-                source = "World drop",
+                source = "Dropped by Overmaster Pyron (Synthetic AreaID: Eastern Kingdoms continent map)",
+                sourceLocations = {
+                    {
+                        npcID = 9026,
+                        npcName = "Overmaster Pyron",
+                        drop = true,
+                        uiMapID = 1415,
+                        zoneName = "Synthetic AreaID: Eastern Kingdoms continent map",
+                        x = 46.8,
+                        y = 67.7,
+                    },
+                },
             },
             [18423] = {
                 icon = "Interface\\Icons\\inv_boots_05",
@@ -3727,7 +3957,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18434] = {
                 icon = "Interface\\Icons\\inv_pants_06",
-                source = "World drop",
+                source = "Dropped by Thaurissan Firewalker (Burning Steppes)",
+                sourceLocations = {
+                    {
+                        npcID = 7037,
+                        npcName = "Thaurissan Firewalker",
+                        drop = true,
+                        uiMapID = 1428,
+                        zoneName = "Burning Steppes",
+                        x = 62.6,
+                        y = 40.9,
+                    },
+                },
             },
             [1257479] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_06",
@@ -3887,7 +4128,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [245] = {
             [18436] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_49",
-                source = "World drop",
+                source = "Dropped by Cobalt Mageweaver (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 7437,
+                        npcName = "Cobalt Mageweaver",
+                        drop = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 57.2,
+                        y = 51.4,
+                    },
+                },
             },
             [18439] = {
                 icon = "Interface\\Icons\\inv_pants_09",
@@ -3899,7 +4151,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18441] = {
                 icon = "Interface\\Icons\\inv_pants_01",
-                source = "World drop",
+                source = "Dropped by Spectral Citizen (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10384,
+                        npcName = "Spectral Citizen",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 26.5,
+                        y = 10.4,
+                    },
+                },
             },
             [18442] = {
                 icon = "Interface\\Icons\\inv_helmet_34",
@@ -3941,7 +4204,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18446] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_46",
-                source = "World drop",
+                source = "Dropped by Dark Caster (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8526,
+                        npcName = "Dark Caster",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 51.9,
+                        y = 57.7,
+                    },
+                },
             },
             [23662] = {
                 icon = "Interface\\Icons\\inv_belt_09",
@@ -3991,7 +4265,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27660] = {
                 icon = "Interface\\Icons\\inv_misc_bag_bigbagofenchantments",
-                source = "World drop",
+                source = "Dropped by Magister Kalendris (Dire Maul)",
+                sourceLocations = {
+                    {
+                        npcID = 11487,
+                        npcName = "Magister Kalendris",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 60.3,
+                        y = 30.2,
+                    },
+                },
             },
             [27725] = {
                 icon = "Interface\\Icons\\inv_misc_bag_satchelofcenarius",
@@ -4015,7 +4300,18 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18450] = {
                 icon = "Interface\\Icons\\inv_helmet_63",
-                source = "World drop",
+                source = "Dropped by Dark Caster (Eastern Plaguelands)",
+                sourceLocations = {
+                    {
+                        npcID = 8526,
+                        npcName = "Dark Caster",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Eastern Plaguelands",
+                        x = 51.9,
+                        y = 57.7,
+                    },
+                },
             },
             [18451] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_09",
@@ -4073,37 +4369,179 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [22867] = {
                 icon = "Interface\\Icons\\inv_gauntlets_19",
-                source = "World drop",
+                source = "Dropped by Gordok Reaver (Dire Maul)",
+                sourceLocations = {
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22868] = {
                 icon = "Interface\\Icons\\inv_gauntlets_19",
-                source = "World drop",
+                source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22869] = {
                 icon = "Interface\\Icons\\inv_gauntlets_17",
-                source = "World drop",
+                source = "Dropped by Gordok Bushwacker (Dire Maul)",
+                sourceLocations = {
+                    {
+                        npcID = 14351,
+                        npcName = "Gordok Bushwacker",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [22870] = {
                 icon = "Interface\\Icons\\inv_misc_cape_06",
-                source = "World drop",
+                source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
             [1224607] = {
                 icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
+                source = "Dropped by Grand Crusader Caldoran (Scarlet Enclave)",
+                sourceLocations = {
+                    {
+                        npcID = 241006,
+                        npcName = "Grand Crusader Caldoran",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Scarlet Enclave",
+                        x = 60.1,
+                        y = 75.3,
+                    },
+                },
             },
             [1224608] = {
                 icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
+                source = "Dropped by Alexei the Beastlord (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
+                sourceLocations = {
+                    {
+                        npcID = 240794,
+                        npcName = "Alexei the Beastlord",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Scarlet Enclave",
+                        x = 60.1,
+                        y = 75.3,
+                    },
+                    {
+                        npcID = 241006,
+                        npcName = "Grand Crusader Caldoran",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Scarlet Enclave",
+                        x = 60.1,
+                        y = 75.3,
+                    },
+                },
             },
             [1224609] = {
                 icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
+                source = "Dropped by High Commander Beatrix (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
+                sourceLocations = {
+                    {
+                        npcID = 240812,
+                        npcName = "High Commander Beatrix",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Scarlet Enclave",
+                        x = 60.1,
+                        y = 75.3,
+                    },
+                    {
+                        npcID = 241006,
+                        npcName = "Grand Crusader Caldoran",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Scarlet Enclave",
+                        x = 60.1,
+                        y = 75.3,
+                    },
+                },
             },
         },
         [285] = {
             [24901] = {
                 icon = "Interface\\Icons\\inv_pants_cloth_05",
-                source = "World drop",
+                source = "Dropped by Twilight Geolord (Silithus)",
+                sourceLocations = {
+                    {
+                        npcID = 11881,
+                        npcName = "Twilight Geolord",
+                        drop = true,
+                        uiMapID = 0,
+                        zoneName = "Silithus",
+                        x = 0,
+                        y = 0,
+                    },
+                },
             },
             [24902] = {
                 icon = "Interface\\Icons\\inv_belt_14",
@@ -4173,19 +4611,81 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [18456] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_31",
-                source = "World drop",
+                source = "Dropped by Balnazzar (Stratholme)",
+                sourceLocations = {
+                    {
+                        npcID = 10813,
+                        npcName = "Balnazzar",
+                        drop = true,
+                        uiMapID = 1423,
+                        zoneName = "Stratholme",
+                        x = 26.5,
+                        y = 10.4,
+                    },
+                },
             },
             [18457] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_38",
-                source = "World drop",
+                source = "Dropped by Firebrand Pyromancer (Blackrock Spire)",
+                sourceLocations = {
+                    {
+                        npcID = 9264,
+                        npcName = "Firebrand Pyromancer",
+                        drop = true,
+                        uiMapID = 1427,
+                        zoneName = "Blackrock Spire",
+                        x = 34.8,
+                        y = 85.3,
+                    },
+                },
             },
             [18458] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_51",
-                source = "World drop",
+                source = "Dropped by Darkmaster Gandling (Scholomance)",
+                sourceLocations = {
+                    {
+                        npcID = 1853,
+                        npcName = "Darkmaster Gandling",
+                        drop = true,
+                        uiMapID = 1422,
+                        zoneName = "Scholomance",
+                        x = 69.7,
+                        y = 73.2,
+                    },
+                },
             },
             [22866] = {
                 icon = "Interface\\Icons\\inv_belt_31",
-                source = "World drop",
+                source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
+                sourceLocations = {
+                    {
+                        faction = "Horde",
+                        npcID = 417,
+                        npcName = "Felhunter",
+                        drop = true,
+                        uiMapID = 0,
+                        x = 0,
+                        y = 0,
+                    },
+                    {
+                        npcID = 11448,
+                        npcName = "Gordok Warlock",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                    {
+                        npcID = 11450,
+                        npcName = "Gordok Reaver",
+                        drop = true,
+                        uiMapID = 1444,
+                        zoneName = "Dire Maul",
+                        x = 62.5,
+                        y = 24.9,
+                    },
+                },
             },
         },
         [300] = {
