@@ -80,7 +80,7 @@ end
 
 local function GetTrainerNPCID()
     local guid = UnitGUID and UnitGUID("npc")
-    if type(guid) ~= "string" then return nil end
+    if type(guid) ~= "string" or TrainerSpells:IsSecret(guid) then return nil end
     return tonumber(guid:match("^[^-]+%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)"))
 end
 

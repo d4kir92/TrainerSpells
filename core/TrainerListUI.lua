@@ -384,7 +384,9 @@ local function InstallTrainerSelectionList(trainer)
         if IsTradeskillTrainer and IsTradeskillTrainer() then return nil end
         local petType = Enum and Enum.TrainerType and Enum.TrainerType.Pet
         if petType ~= nil and C_Trainer and C_Trainer.GetTrainerType and C_Trainer.GetTrainerType() == petType then return nil end
-        return UnitGUID("npc")
+        local guid = UnitGUID("npc")
+        if TrainerSpells:IsSecret(guid) then return nil end
+        return guid
     end
 
     local function RefreshList(retainScrollPosition)
