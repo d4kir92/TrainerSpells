@@ -159,7 +159,7 @@ end
 local function HasUnlearnedQuestRequirement(entry, questSpells)
     if not questSpells or not entry.requires then return false end
     for _, spellID in ipairs(entry.requires) do
-        if questSpells[spellID] and not (IsPlayerSpell and IsPlayerSpell(spellID)) then return true end
+        if questSpells[spellID] and not TrainerSpells:IsPlayerSpellKnown(spellID) then return true end
     end
     return false
 end

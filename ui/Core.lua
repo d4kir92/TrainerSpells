@@ -530,17 +530,11 @@ function TrainerSpells:GetPlayerRace()
     return englishRace
 end
 
-local function IsReqSpellKnown(spellID)
-    if not IsPlayerSpell or type(spellID) ~= "number" then return false end
-    local ok, known = pcall(IsPlayerSpell, spellID)
-    return ok and known or false
-end
-
 function TrainerSpells:RequiresUnknownTalent(entry, talentNames, learnedTalents)
     if not entry.requires then return false end
     for _, reqSpellID in ipairs(entry.requires) do
         local reqName = TrainerSpells:GetSpellInfo(reqSpellID)
-        if reqName and talentNames[reqName] and not learnedTalents[reqName] and not IsReqSpellKnown(reqSpellID) then return true end
+        if reqName and talentNames[reqName] and not learnedTalents[reqName] and not TrainerSpells:IsPlayerSpellKnown(reqSpellID) then return true end
     end
     return false
 end

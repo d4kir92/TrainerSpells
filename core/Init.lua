@@ -88,6 +88,35 @@ local WEAPON_SKILL_SPELL_IDS = {
     [15590] = true,
 }
 
+local SUPERSEDED_BY_SPELLS = {
+    [5487] = {9634},
+    [33943] = {40120},
+}
+
+local function IsDirectPlayerSpellKnown(spellID)
+    if type(spellID) ~= "number" or not IsPlayerSpell then return false end
+    local ok, known = pcall(IsPlayerSpell, spellID)
+    return ok and known and true or false
+end
+
+function TrainerSpells:IsSpellSuperseded(spellID, bookRanks)
+    local replacements = SUPERSEDED_BY_SPELLS[spellID]
+    if not replacements then return false end
+    for _, replacementID in ipairs(replacements) do
+        if IsDirectPlayerSpellKnown(replacementID) then return true end
+        if bookRanks then
+            local name = self:GetSpellInfo(replacementID)
+            if name and bookRanks[name] then return true end
+        end
+    end
+    return false
+end
+
+function TrainerSpells:IsPlayerSpellKnown(spellID, bookRanks)
+    if IsDirectPlayerSpellKnown(spellID) then return true end
+    return self:IsSpellSuperseded(spellID, bookRanks)
+end
+
 for key, spellID in pairs(PROFESSION_SPELLS) do
     local spellInfo = C_Spell.GetSpellInfo(spellID)
     if spellInfo and spellInfo.name then

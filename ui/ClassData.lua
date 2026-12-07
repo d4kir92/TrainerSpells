@@ -295,7 +295,7 @@ local function AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
         local rankNum = (type(rank) == "number" and rank) or (type(rank) == "string" and tonumber(rank:match("%d+"))) or 1
         local beasts = ctx.beasts
         local isLearnedPetSpell = spellID and (TrainerSpells:IsPetSpellKnown(spellID) or (beasts and beasts.IsKnown and beasts.rankBySpell and beasts.rankBySpell[spellID] and beasts.IsKnown(spellID)))
-        local directlyKnown = (spellID and IsPlayerSpell and IsPlayerSpell(spellID)) or isLearnedPetSpell or status == "used"
+        local directlyKnown = (spellID and TrainerSpells:IsPlayerSpellKnown(spellID, ctx.bookRanks)) or isLearnedPetSpell or status == "used"
         if not directlyKnown and type(key) == "number" then
             local bookRank = ctx.bookRanks and ctx.bookRanks[name]
             if bookRank and rankNum <= math.max(bookRank, 1) then directlyKnown = true end
