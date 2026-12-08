@@ -591,17 +591,10 @@ local function PositionPlayerSpellsFrame()
         bar:ClearAllPoints()
         bar:SetPoint("BOTTOMLEFT", panel, "TOPLEFT", 33, 3)
         local sliderScale = slider:GetScale()
-        local barWidth, panelWidth, sliderWidth = 0, panel:GetWidth() or 0, 168
-        if not tabsLayout then
-            for index in ipairs(playerSpellsSubTabs.allViews or {}) do
-                local tab = bar:GetTabButton(index)
-                if tab and tab:IsShown() then barWidth = barWidth + tab:GetWidth() end
-            end
-        end
-        local titleLeft = 33 + (tabsLayout and 0 or barWidth + 12)
-        if panelWidth > 0 then sliderWidth = math.max(40, math.min(168, panelWidth - 98 - titleLeft - 120)) end
+        local panelWidth = panel:GetWidth() or 0
+        local sliderWidth = panelWidth > 0 and math.max(40, math.min(168, panelWidth - 119)) or 168
         slider:ClearAllPoints()
-        slider:SetPoint("RIGHT", panel, "TOPRIGHT", -86 / sliderScale, 16 / sliderScale)
+        slider:SetPoint("RIGHT", panel, "TOPRIGHT", -86 / sliderScale, 50 / sliderScale)
         slider:SetWidth(sliderWidth / sliderScale)
         local spoilerFree = playerSpellsSubTabs.spoilerFree
         spoilerFree:ClearAllPoints()
@@ -610,7 +603,7 @@ local function PositionPlayerSpellsFrame()
         spoilerFree:SetShown(showSpoilerFree)
         playerSpellsSubTabs.title:ClearAllPoints()
         playerSpellsSubTabs.title:SetPoint("TOPLEFT", bar, tabsLayout and "TOPLEFT" or "TOPRIGHT", tabsLayout and 0 or 12, 0)
-        playerSpellsSubTabs.title:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -(98 + sliderWidth), 35)
+        playerSpellsSubTabs.title:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -60, 35)
         playerSpellsSubTabs.desc:ClearAllPoints()
         playerSpellsSubTabs.desc:SetPoint("TOPLEFT", playerSpellsSubTabs.title, "BOTTOMLEFT", 0, -3)
         playerSpellsSubTabs.desc:SetPoint("TOPRIGHT", playerSpellsSubTabs.title, "BOTTOMRIGHT", 0, -3)
