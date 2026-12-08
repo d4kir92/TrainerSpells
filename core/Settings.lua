@@ -123,7 +123,7 @@ function TrainerSpells:AddLanguageButton(win)
 end
 
 TrainerSpells.TabSettings = {}
-TrainerSpells.TabSettingKeys = {"spellbook", "class", "pet", "beasts", "trainers", "weapons","professions", "profession_skill", "profession_recipes", "profession_trainers", "compendium_class", "compendium_professions"}
+TrainerSpells.TabSettingKeys = {"spellbook", "class", "pet", "beasts", "trainers", "weapons", "mounts", "professions", "profession_skill", "profession_recipes", "profession_trainers", "compendium_class", "compendium_professions"}
 TrainerSpells.SharedTabSettings = {
     TRAINERSPELLS_COMPENDIUM_CLASS = "compendium_class",
     TRAINERSPELLS_COMPENDIUM_PROFESSIONS = "compendium_professions"
@@ -180,7 +180,7 @@ end
 
 function TrainerSpells:HasSpellbookTabs()
     local _, classToken = UnitClass("player")
-    return self:IsTabEnabled("class") or self:IsTabEnabled("trainers") and self.BuildClassTrainerItems ~= nil or self:IsTabEnabled("weapons") and self.BuildWeaponSkillItems ~= nil or self:IsTabEnabled("pet") and self:HasPetClassData(classToken) or self:IsTabEnabled("beasts") and self.BuildBeastItems ~= nil
+    return self:IsTabEnabled("class") or self:IsTabEnabled("trainers") and self.BuildClassTrainerItems ~= nil or self:IsTabEnabled("weapons") and self.BuildWeaponSkillItems ~= nil or self:IsTabEnabled("mounts") and self.BuildMountItems ~= nil or self:IsTabEnabled("pet") and self:HasPetClassData(classToken) or self:IsTabEnabled("beasts") and self.BuildBeastItems ~= nil
 end
 
 function TrainerSpells:GetTabLayout(key)
@@ -326,7 +326,7 @@ function TrainerSpells:GetSettingsWindow()
                 layout = "spellbookLayout",
                 compendium = "compendium_class",
                 compendiumLabel = "LID_SETTINGS_COMPENDIUM_CLASS",
-                options = {{"class", "LID_CLASSTRAINER"}, {"pet", "LID_PETTRAINING"}, {"beasts", "LID_BEASTS"}, {"trainers","LID_CLASSTRAINERS"}, {"weapons", "LID_SETTINGS_WEAPONS"}}
+                options = {{"class", "LID_CLASSTRAINER"}, {"pet", "LID_PETTRAINING"}, {"beasts", "LID_BEASTS"}, {"trainers","LID_CLASSTRAINERS"}, {"weapons", "LID_SETTINGS_WEAPONS"}, {"mounts", "LID_SETTINGS_MOUNTS", "2026-12-08"}}
             },
             {
                 label = "LID_PROFESSIONS",
@@ -387,7 +387,7 @@ function TrainerSpells:GetSettingsWindow()
                 local key = option[1]
                 local checkbox = win:AddCheckbox({
                     label = option[2],
-                    added = "2026-10-07",
+                    added = option[3] or "2026-10-07",
                     value = TrainerSpells_Character[key] ~= false,
                     func = function(value)
                         TrainerSpells_Character[key] = value

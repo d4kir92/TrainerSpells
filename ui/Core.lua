@@ -800,6 +800,7 @@ local function AddSpellTooltipExtra(tooltip, spellID)
         if start and start.uiMapID then tooltip:AddLine(TrainerSpells:Trans("LID_LEFTCLICK_SETWAYPOINT"), 0.2, 1, 0.2) end
     end
     if extra.source then tooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. extra.source, 0.9, 0.9, 0.9, true) end
+    if extra.mountEntry and TrainerSpells.AddMountTooltip then TrainerSpells:AddMountTooltip(tooltip, extra.mountEntry) end
     return true
 end
 
@@ -1417,6 +1418,97 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
         end)
 
         rowFrame:SetScript("OnLeave", GameTooltip_Hide)
+    elseif elementData.isMount then
+        local entry = elementData.entry
+        if elementData.rowDepth and elementData.rowDepth > 0 then
+            icon:ClearAllPoints()
+            icon:SetPoint("LEFT", rowFrame, "LEFT", 4 + (elementData.rowDepth * 16), 0)
+        end
+
+        icon:SetTexture(entry.icon)
+        local prefix = entry.isQuest and "|TInterface\\GossipFrame\\AvailableQuestIcon:0|t " or ""
+        nameFS:SetText(prefix .. elementData.color .. entry.name .. "|r")
+        local levelText = entry.level and entry.level > 1 and (elementData.color .. TrainerSpells:Trans("LID_LVL") .. " " .. entry.level .. "|r  ") or ""
+        if entry.isQuest then
+            if entry.known then
+                levelFS:SetText(levelText .. elementData.color .. TrainerSpells:Trans("LID_MOUNT_COMPLETED") .. "|r")
+            else
+                levelFS:SetText(levelText .. "|cff00ff00" .. TrainerSpells:Trans("LID_MOUNT_FREE") .. "|r")
+            end
+        elseif entry.baseCost and entry.baseCost > 0 then
+            local priceText = TrainerSpells.Pricing and TrainerSpells.Pricing.Text(entry.baseCost, entry.cost, false, entry.known and elementData.color or nil) or GetMoneyString(entry.cost or entry.baseCost, true)
+            levelFS:SetText(levelText .. priceText)
+        else
+            levelFS:SetText(levelText)
+        end
+
+        nameFS:ClearAllPoints()
+        nameFS:SetPoint("LEFT", icon, "RIGHT", 6, 0)
+        local locations = entry.locations or {}
+        local shown = math.min(#locations, 3)
+        if shown > 0 then
+            local locationSize = math.max(12, math.min(20, (rowFrame:GetHeight() or TrainerSpells.RowHeight) - 4))
+            for index = 1, shown do
+                local locationInfo = locations[index]
+                local button = GetRowLocationButton(rowFrame, index)
+                button:ClearAllPoints()
+                button:SetPoint("RIGHT", levelFS, "LEFT", -6 - ((index - 1) * (locationSize + 3)), 0)
+                button:SetSize(locationSize, locationSize)
+                if locationInfo.questID then
+                    button.icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon")
+                    button.icon:SetTexCoord(0, 1, 0, 1)
+                else
+                    button.icon:SetTexture("Interface\\Icons\\INV_Misc_Map_01")
+                    button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+                end
+
+                button.tsWaypointLocation = locationInfo
+                button:SetScript("OnEnter", function(sel)
+                    TrainerSpells.SecureMapClick.Attach(sel)
+                    GameTooltip:SetOwner(sel, "ANCHOR_RIGHT")
+                    GameTooltip:SetText(locationInfo.npcName or locationInfo.questName or TrainerSpells:Trans("LID_SOURCE"))
+                    if locationInfo.questName and locationInfo.npcName then GameTooltip:AddLine(locationInfo.questName, 1, 0.82, 0) end
+                    GameTooltip:AddLine(locationInfo.zoneName or tostring(locationInfo.uiMapID), 1, 1, 1)
+                    if locationInfo.x and locationInfo.y then
+                        GameTooltip:AddLine(("%s: %.1f, %.1f"):format(TrainerSpells:Trans("LID_COORDINATES"), locationInfo.x, locationInfo.y), 1, 0.82, 0)
+                        GameTooltip:AddLine(TrainerSpells:Trans("LID_LEFTCLICK_SETWAYPOINT"), 0.2, 1, 0.2)
+                    end
+                    GameTooltip:Show()
+                end)
+                button:SetScript("OnLeave", GameTooltip_Hide)
+                button:SetScript("OnClick", function() TrainerSpells:SetMapWaypoint(locationInfo) end)
+                button:Show()
+            end
+
+            nameFS:SetPoint("RIGHT", rowFrame.locationButtons[shown], "LEFT", -6, 0)
+        else
+            nameFS:SetPoint("RIGHT", levelFS, "LEFT", -6, 0)
+        end
+
+        rowFrame:EnableMouse(true)
+        rowFrame:SetScript("OnEnter", function(sel)
+            GameTooltip:SetOwner(sel, "ANCHOR_RIGHT")
+            if entry.isQuest or not entry.spellID then
+                pendingSpellTooltipExtra = nil
+                if TrainerSpells.AddMountTooltip then TrainerSpells:AddMountTooltip(GameTooltip, entry) end
+                GameTooltip:Show()
+            else
+                pendingSpellTooltipExtra = {spellID = entry.spellID, mountEntry = entry}
+                GameTooltip:SetSpellByID(entry.spellID)
+                GameTooltip:Show()
+            end
+        end)
+
+        rowFrame:SetScript("OnLeave", function(sel)
+            pendingSpellTooltipExtra = nil
+            GameTooltip_Hide(sel)
+        end)
+
+        rowFrame:SetScript("OnMouseUp", function(_, button)
+            if button ~= "LeftButton" then return end
+            if entry.spellID and TrainerSpells:TryInsertSpellLink(entry.spellID) then return true end
+            if locations[1] then TrainerSpells:SetMapWaypoint(locations[1]) end
+        end)
     else
         local entry = elementData.entry
         local leftInset = 4 + ((elementData.rowDepth or 0) * 16)

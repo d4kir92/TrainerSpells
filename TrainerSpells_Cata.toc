@@ -137,5 +137,7 @@ ui\ClassData.lua
 ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
+data\cata\Mounts.lua
+ui\Mounts.lua
 ui\Spellbook.lua
 ui\RowHeightSync.lua

@@ -126,5 +126,7 @@ ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
 ui\WeaponSkills.lua
+data\wrath\Mounts.lua
+ui\Mounts.lua
 ui\Spellbook.lua
 ui\RowHeightSync.lua

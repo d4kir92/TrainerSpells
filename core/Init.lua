@@ -28,7 +28,10 @@ TrainerSpells_Character.rowHeight = TrainerSpells_Character.rowHeight or 32
 TrainerSpells_Character.weaponGrouping = TrainerSpells_Character.weaponGrouping or "weapon"
 TrainerSpells_Character.recipeGrouping = TrainerSpells_Character.recipeGrouping or "skill"
 if TrainerSpells_Character.hideLearnedRecipes == nil then TrainerSpells_Character.hideLearnedRecipes = true end
+if TrainerSpells_Character.hideLowerProfessionTrainers == nil then TrainerSpells_Character.hideLowerProfessionTrainers = true end
 if TrainerSpells_Character.hideLearnedWeaponSkills == nil then TrainerSpells_Character.hideLearnedWeaponSkills = true end
+if TrainerSpells_Character.hideLearnedMounts == nil then TrainerSpells_Character.hideLearnedMounts = true end
+if TrainerSpells_Character.mountsOwnRaceOnly == nil then TrainerSpells_Character.mountsOwnRaceOnly = true end
 if TrainerSpells_Character.beastHideLearned == nil then TrainerSpells_Character.beastHideLearned = true end
 if TrainerSpells_Character.hideStarterClassTrainers == nil then TrainerSpells_Character.hideStarterClassTrainers = false end
 TrainerSpells_PetData = TrainerSpells_PetData or {}
@@ -62,6 +65,14 @@ local PROFESSION_SPELLS = {
 }
 
 local RIDING_SPELL_IDS = {
+    [824] = true,
+    [825] = true,
+    [826] = true,
+    [828] = true,
+    [10861] = true,
+    [10906] = true,
+    [10907] = true,
+    [18995] = true,
     [33388] = true,
     [33391] = true,
     [34090] = true,
@@ -70,6 +81,7 @@ local RIDING_SPELL_IDS = {
     [90265] = true,
     [90266] = true,
     [90267] = true,
+    [115913] = true,
 }
 
 local WEAPON_SKILL_SPELL_IDS = {

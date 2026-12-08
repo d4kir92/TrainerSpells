@@ -78,12 +78,20 @@ local function PositionFrame()
     local barOffset = classicViewBar.Update and classicViewBar.Update() or 0
     local controlsTop = -4 + barOffset
     local showWeaponControls = TrainerSpells.ClassView == "weapons" and TrainerSpells.WeaponControls
+    local showMountControls = TrainerSpells.ClassView == "mounts" and TrainerSpells.MountControls
     local showClassTrainerControls = TrainerSpells.ClassView == "trainers" and TrainerSpells.ClassTrainerControls
     if TrainerSpells.WeaponControls then
         TrainerSpells.WeaponControls:ClearAllPoints()
         TrainerSpells.WeaponControls:SetPoint("TOPLEFT", classFrame, "TOPLEFT", 4, controlsTop)
         TrainerSpells.WeaponControls:SetPoint("TOPRIGHT", classFrame, "TOPRIGHT", -4, controlsTop)
         TrainerSpells.WeaponControls:SetShown(showWeaponControls and true or false)
+    end
+
+    if TrainerSpells.MountControls then
+        TrainerSpells.MountControls:ClearAllPoints()
+        TrainerSpells.MountControls:SetPoint("TOPLEFT", classFrame, "TOPLEFT", 4, controlsTop)
+        TrainerSpells.MountControls:SetPoint("TOPRIGHT", classFrame, "TOPRIGHT", -4, controlsTop)
+        TrainerSpells.MountControls:SetShown(showMountControls and true or false)
     end
 
     if TrainerSpells.ClassTrainerControls then
@@ -104,7 +112,7 @@ local function PositionFrame()
 
     if TrainerSpells.ClassScrollBox then
         TrainerSpells.ClassScrollBox:ClearAllPoints()
-        local controlsOffset = showBeastControls and -96 or showClassTrainerControls and -44 or showWeaponControls and -36 or -4
+        local controlsOffset = showBeastControls and -96 or showClassTrainerControls and -44 or (showWeaponControls or showMountControls) and -36 or -4
         TrainerSpells.ClassScrollBox:SetPoint("TOPLEFT", classFrame, "TOPLEFT", 6, controlsOffset + barOffset)
         TrainerSpells.ClassScrollBox:SetPoint("BOTTOMRIGHT", classFrame, "BOTTOMRIGHT", -24, 13)
     end
@@ -270,6 +278,7 @@ if SpellBookFrame and TrainerSpells:HasClassTrainers() then
     if TrainerSpells.BuildBeastItems then CreateClassicModeTab("TrainerSpellsBeastSpellbookTab", "beasts", "Interface\\Icons\\Ability_Hunter_BeastTaming", TrainerSpells:Trans("LID_BEASTS")) end
     if TrainerSpells.BuildClassTrainerItems then CreateClassicModeTab("TrainerSpellsClassTrainerMapTab", "trainers", 134269, TrainerSpells:Trans("LID_CLASSTRAINERS")) end
     if TrainerSpells.BuildWeaponSkillItems then CreateClassicModeTab("TrainerSpellsWeaponSpellbookTab", "weapons", "Interface\\Icons\\INV_Sword_04", TrainerSpells:Trans("LID_WEAPONSKILLS")) end
+    if TrainerSpells.BuildMountItems then CreateClassicModeTab("TrainerSpellsMountSpellbookTab", "mounts", "Interface\\Icons\\Ability_Mount_RidingHorse", TrainerSpells:Trans("LID_MOUNTS")) end
     local function IsClassicModeTabEnabled(view)
         return TrainerSpells:IsTabEnabled("spellbook") and TrainerSpells:IsTabEnabled(view)
     end
@@ -507,7 +516,7 @@ function TrainerSpells:ApplyClassPanelTextTheme()
     classFrame.tsLightBackground = light
     local spoilerFree = playerSpellsSubTabs.spoilerFree
     self:ApplyPanelTextTheme(classFrame, {spoilerFree and spoilerFree.text or false})
-    for _, controls in ipairs({self.WeaponControls or false, self.ClassTrainerControls or false, self.BeastControls or false}) do
+    for _, controls in ipairs({self.WeaponControls or false, self.MountControls or false, self.ClassTrainerControls or false, self.BeastControls or false}) do
         if controls then self:ApplyPanelTextTheme(controls) end
     end
     if (previous or false) ~= light then
@@ -567,6 +576,7 @@ local function PositionPlayerSpellsFrame()
     listBg:ClearAllPoints()
     listBg:Hide()
     local showWeaponControls = TrainerSpells.ClassView == "weapons" and TrainerSpells.WeaponControls
+    local showMountControls = TrainerSpells.ClassView == "mounts" and TrainerSpells.MountControls
     local showClassTrainerControls = TrainerSpells.ClassView == "trainers" and TrainerSpells.ClassTrainerControls
     local panel = playerSpellsSubTabs.panel
     local showSpoilerFree = panel and TrainerSpells.ClassView == "class"
@@ -609,7 +619,7 @@ local function PositionPlayerSpellsFrame()
         playerSpellsSubTabs.desc:SetPoint("TOPRIGHT", playerSpellsSubTabs.title, "BOTTOMRIGHT", 0, -3)
     end
 
-    for _, controls in ipairs({TrainerSpells.WeaponControls or false, TrainerSpells.ClassTrainerControls or false, TrainerSpells.BeastControls or false}) do
+    for _, controls in ipairs({TrainerSpells.WeaponControls or false, TrainerSpells.MountControls or false, TrainerSpells.ClassTrainerControls or false, TrainerSpells.BeastControls or false}) do
         if controls then
             controls:ClearAllPoints()
             controls:SetPoint("TOPLEFT", anchor, "TOPLEFT", left, top)
@@ -619,11 +629,12 @@ local function PositionPlayerSpellsFrame()
 
     local showBeastControls = TrainerSpells.ClassView == "beasts" and TrainerSpells.BeastControls
     if TrainerSpells.WeaponControls then TrainerSpells.WeaponControls:SetShown(showWeaponControls and true or false) end
+    if TrainerSpells.MountControls then TrainerSpells.MountControls:SetShown(showMountControls and true or false) end
     if TrainerSpells.ClassTrainerControls then TrainerSpells.ClassTrainerControls:SetShown(showClassTrainerControls and true or false) end
     if TrainerSpells.BeastControls then TrainerSpells.BeastControls:SetShown(showBeastControls and true or false) end
     local flowControls = showClassTrainerControls or showBeastControls
     local flowHeight = flowControls and TrainerSpells:FlowControls(flowControls, (anchor:GetWidth() or 0) - left + right, 36)
-    local dividerOffset = top + 1 + (flowControls and -((flowHeight or 36) + 6) or showWeaponControls and -34 or showSpoilerFree and -26 or 0)
+    local dividerOffset = top + 1 + (flowControls and -((flowHeight or 36) + 6) or (showWeaponControls or showMountControls) and -34 or showSpoilerFree and -26 or 0)
     if playerSpellsModeDivider then
         playerSpellsModeDivider:ClearAllPoints()
         if panel then
@@ -895,6 +906,15 @@ function playerSpellsSubTabs.BuildViews()
         title = TrainerSpells:Trans("LID_WEAPONSKILLS"),
         desc = "LID_WEAPONVIEW_DESC"
     })
+
+    if TrainerSpells.BuildMountItems then
+        table.insert(views, {
+            view = "mounts",
+            icon = "Interface\\Icons\\Ability_Mount_RidingHorse",
+            title = TrainerSpells:Trans("LID_MOUNTS"),
+            desc = "LID_MOUNTSVIEW_DESC"
+        })
+    end
 
     playerSpellsSubTabs.allViews = views
     playerSpellsSubTabs.views = TrainerSpells:FilterTabViews(views)
@@ -1383,7 +1403,7 @@ function TrainerSpells:PositionCompendiumClass()
     searchBox:Hide()
     AzerothCompendiumAPI.PositionHeaderSlider(TrainerSpells.RowHeightSlider)
     local offset = -4
-    for _, entry in ipairs({{TrainerSpells.ClassTrainerControls, "trainers", -48}, {TrainerSpells.BeastControls, "beasts", -48}, {TrainerSpells.WeaponControls, "weapons", -40}}) do
+    for _, entry in ipairs({{TrainerSpells.ClassTrainerControls, "trainers", -48}, {TrainerSpells.BeastControls, "beasts", -48}, {TrainerSpells.WeaponControls, "weapons", -40}, {TrainerSpells.MountControls, "mounts", -40}}) do
         local controls = entry[1]
         if controls then
             controls:ClearAllPoints()
@@ -1593,7 +1613,7 @@ function TrainerSpells:CreateCompendiumClass(host)
     view.BuildItemsAsync = function(current, callbacks) TrainerSpells:BuildClassViewItemsAsync(current.mode, host.searchText, callbacks) end
     view:AddSpoilerFreeCheckbox("spoilerFree", "LID_SPOILERFREE_DESC", "class")
     view.controls = {}
-    for _, entry in ipairs({{self.CreateClassTrainerControls, "trainers", 48}, {self.CreateBeastControls, "beasts", 48}, {self.CreateWeaponControls, "weapons", 40}}) do
+    for _, entry in ipairs({{self.CreateClassTrainerControls, "trainers", 48}, {self.CreateBeastControls, "beasts", 48}, {self.CreateWeaponControls, "weapons", 40}, {self.CreateMountControls, "mounts", 40}}) do
         if entry[1] then
             local controls = entry[1](self, host)
             local top = -(entry[3] - controls:GetHeight()) / 2 - 4

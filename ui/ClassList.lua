@@ -81,6 +81,10 @@ function TrainerSpells:BuildClassViewItems(viewMode, searchText)
         TrainerSpells:BuildWeaponSkillItems(items, searchText, selectedLevel)
     end
 
+    if viewMode == "mounts" and TrainerSpells.BuildMountItems then
+        TrainerSpells:BuildMountItems(items, searchText, selectedLevel)
+    end
+
     if viewMode == "trainers" and TrainerSpells.BuildClassTrainerItems then
         TrainerSpells:BuildClassTrainerItems(items, searchText)
     end
@@ -90,7 +94,7 @@ function TrainerSpells:BuildClassViewItems(viewMode, searchText)
     end
 
     if #items == 0 then
-        if viewMode == "weapons" or viewMode == "trainers" or viewMode == "beasts" then
+        if viewMode == "weapons" or viewMode == "mounts" or viewMode == "trainers" or viewMode == "beasts" then
             TrainerSpells:AddHeaderItem(items, TrainerSpells:Trans("LID_NOENTRIES"), "|cffaaaaaa")
         elseif not classData and not questSpells then
             TrainerSpells:AddHeaderItem(items, TrainerSpells:Trans("LID_NODATAFORCLASS"):format(tostring(selectedClass)), "|cffff5555")

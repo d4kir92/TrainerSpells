@@ -389,15 +389,17 @@ function professionPicker.GetNearestTrainer(trainers, rank)
     return TrainerSpells.TrainerLocations.FindNearest(TrainerSpells:GetTrainerLocationEntries(professionPicker.GetRankTrainers(trainers, rank), "", true))
 end
 
-function professionPicker.AddTrainerItems(items, professionKey, trainers, searchText)
+function professionPicker.AddTrainerItems(items, professionKey, trainers, searchText, currentSkill)
     local maxRank = 0
     for _, trainer in ipairs(trainers) do maxRank = math.max(maxRank, trainer.rank or 1) end
     local professionIcon = TrainerSpells:GetProfessionIcon(professionKey)
+    local hideLower = TrainerSpells:ShouldHideLowerProfessionTrainers()
+    local skill = tonumber(currentSkill) or 0
     for rank = 1, maxRank do
-        local entries = TrainerSpells:GetTrainerLocationEntries(professionPicker.GetRankTrainers(trainers, rank, rank), searchText)
-        if #entries > 0 then
+        local minSkill, maxSkill = professionPicker.GetRankRange(rank)
+        local entries = (not hideLower or skill <= maxSkill) and TrainerSpells:GetTrainerLocationEntries(professionPicker.GetRankTrainers(trainers, rank, rank), searchText) or nil
+        if entries and #entries > 0 then
             local rankName = TrainerSpells:Trans("LID_PROFRANK_" .. rank)
-            local minSkill, maxSkill = professionPicker.GetRankRange(rank)
             local groupPrefix = "profession_trainer_" .. professionKey .. "_rank" .. rank .. "_"
             TrainerSpells:AddHeaderItem(items, TrainerSpells:Trans("LID_PROFTRAINER_RANKHEADER"):format(rankName, minSkill, maxSkill), "|cffffd100", nil, groupPrefix .. "group")
             if not TrainerSpells:IsGroupCollapsed(groupPrefix .. "group") then
@@ -574,6 +576,10 @@ function TrainerSpells:ShouldHideLearnedRecipes()
     return not TrainerSpells_Character or TrainerSpells_Character.hideLearnedRecipes ~= false
 end
 
+function TrainerSpells:ShouldHideLowerProfessionTrainers()
+    return not TrainerSpells_Character or TrainerSpells_Character.hideLowerProfessionTrainers ~= false
+end
+
 function recipeGrouping.SyncControls()
     for _, update in ipairs(recipeGrouping.updaters) do
         update()
@@ -665,6 +671,40 @@ function TrainerSpells:CreateRecipeControls(parent, onChange, includeGrouping)
             end)
         end
     end
+    table.insert(recipeGrouping.updaters, UpdateControls)
+    controls:SetScript("OnShow", UpdateControls)
+    UpdateControls()
+    return controls
+end
+
+function TrainerSpells:CreateProfessionTrainerControls(parent, onChange)
+    local controls = CreateFrame("Frame", nil, parent)
+    controls:SetHeight(28)
+    controls:Hide()
+    local relevantOnly = CreateFrame("CheckButton", nil, controls, "UICheckButtonTemplate")
+    relevantOnly:SetSize(24, 24)
+    relevantOnly:SetPoint("LEFT", controls, "LEFT", 0, 0)
+    local label = controls:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    label:SetPoint("LEFT", relevantOnly, "RIGHT", 2, 0)
+    label:SetText(TrainerSpells:Trans("LID_PROFTRAINER_RELEVANTONLY"))
+    controls.flowOrder = {relevantOnly}
+    local function ShowTooltip(button)
+        GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+        GameTooltip:SetText(TrainerSpells:Trans("LID_PROFTRAINER_RELEVANTONLY"))
+        GameTooltip:AddLine(TrainerSpells:Trans("LID_PROFTRAINER_RELEVANTONLY_DESC"), 1, 1, 1, true)
+        GameTooltip:Show()
+    end
+    relevantOnly:SetScript("OnEnter", ShowTooltip)
+    relevantOnly:SetScript("OnLeave", GameTooltip_Hide)
+    local function UpdateControls()
+        relevantOnly:SetChecked(TrainerSpells:ShouldHideLowerProfessionTrainers())
+    end
+    relevantOnly:SetScript("OnClick", function(button)
+        if TrainerSpells_Character then TrainerSpells_Character.hideLowerProfessionTrainers = button:GetChecked() and true or false end
+        recipeGrouping.SyncControls()
+        if onChange then onChange() end
+        if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
+    end)
     table.insert(recipeGrouping.updaters, UpdateControls)
     controls:SetScript("OnShow", UpdateControls)
     UpdateControls()
@@ -941,7 +981,7 @@ function TrainerSpells:BuildProfessionViewItems(viewMode, searchText, profession
         end
     elseif viewMode == PROFESSION_VIEW_TRAINERS then
         local trainers = professionKey and TrainerSpellsProfessionTrainers and TrainerSpellsProfessionTrainers[professionKey]
-        if trainers then professionPicker.AddTrainerItems(items, professionKey, trainers, searchText) end
+        if trainers then professionPicker.AddTrainerItems(items, professionKey, trainers, searchText, currentSkill) end
         if #items == 0 then TrainerSpells:AddHeaderItem(items, skillLineName and TrainerSpells:Trans("LID_NOTRAINERDATAFOR"):format(skillLineName) or TrainerSpells:Trans("LID_NOPROFESSIONDETECTED"), "|cffaaaaaa") end
     else
         local hadLearned = false
@@ -1098,14 +1138,23 @@ function professionSubTabs.EnsureSkillControls()
     return professionSubTabs.skillControls
 end
 
+function professionSubTabs.EnsureTrainerControls()
+    if not professionSubTabs.trainerControls then
+        professionSubTabs.trainerControls = TrainerSpells:CreateProfessionTrainerControls(professionFrame)
+    end
+    return professionSubTabs.trainerControls
+end
+
 function professionSubTabs.HideListControls()
     if professionSubTabs.recipeControls then professionSubTabs.recipeControls:Hide() end
     if professionSubTabs.skillControls then professionSubTabs.skillControls:Hide() end
+    if professionSubTabs.trainerControls then professionSubTabs.trainerControls:Hide() end
 end
 
 function professionSubTabs.GetActiveListControls()
     if professionViewMode == PROFESSION_VIEW_RECIPES then return professionSubTabs.EnsureRecipeControls() end
     if professionViewMode == PROFESSION_VIEW_SKILL then return professionSubTabs.EnsureSkillControls() end
+    if professionViewMode == PROFESSION_VIEW_TRAINERS then return professionSubTabs.EnsureTrainerControls() end
     return nil
 end
 
@@ -2540,9 +2589,13 @@ function TrainerSpells:CreateCompendiumProfessions(host)
     local recipeControls = self:CreateRecipeControls(host, function() view:Refresh() end, true)
     recipeControls:SetPoint("TOPLEFT", host, "TOPLEFT", 4, -6)
     recipeControls:SetPoint("TOPRIGHT", host, "TOPRIGHT", -4, -6)
+    local trainerControls = self:CreateProfessionTrainerControls(host, function() view:Refresh() end)
+    trainerControls:SetPoint("TOPLEFT", host, "TOPLEFT", 4, -6)
+    trainerControls:SetPoint("TOPRIGHT", host, "TOPRIGHT", -4, -6)
     view.controls = {
         {frame = skillControls, mode = PROFESSION_VIEW_SKILL, height = 38},
         {frame = recipeControls, mode = PROFESSION_VIEW_RECIPES, height = 38},
+        {frame = trainerControls, mode = PROFESSION_VIEW_TRAINERS, height = 38},
     }
     local function PrepareCompendiumProfession(current)
         if not current.professionKey then

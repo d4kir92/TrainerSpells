@@ -106,6 +106,8 @@ ui\ClassData.lua
 ui\ClassList.lua
 ui\WeaponSkills.lua
 ui\TrainerLocations.lua
+data\forever\Mounts.lua
+ui\Mounts.lua
 ui\ClassTrainers.lua
 ui\Profession.lua
 ui\HunterBeasts.lua
