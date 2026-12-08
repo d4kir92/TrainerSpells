@@ -129,26 +129,11 @@ function RN.RefreshOwnedProfessions()
 end
 
 function RN.GetSavedProfessions()
-    if not TrainerSpells.GetPlayerCharacterKey or type(TrainerSpells_Global) ~= "table" or type(TrainerSpells_Global.characters) ~= "table" then return nil end
-    local key = TrainerSpells:GetPlayerCharacterKey()
-    local record = key and TrainerSpells_Global.characters[key]
-
-    return record and record.professions or nil
+    return TrainerSpells.GetSavedCharacterProfessions and TrainerSpells:GetSavedCharacterProfessions() or nil
 end
 
 function RN.IsRecipeKnown(spellID, professionKey, savedProfessions)
-    if C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo then
-        local ok, info = pcall(C_TradeSkillUI.GetRecipeInfo, spellID)
-        if ok and type(info) == "table" and info.learned == true then return true end
-    end
-
-    if IsPlayerSpell and IsPlayerSpell(spellID) then return true end
-    if C_SpellBook and C_SpellBook.IsSpellKnown and C_SpellBook.IsSpellKnown(spellID) then return true end
-    if IsSpellKnown and IsSpellKnown(spellID) then return true end
-    local savedProf = savedProfessions and savedProfessions[professionKey]
-    if savedProf and savedProf.recipes and savedProf.recipes[spellID] then return true end
-
-    return false
+    return TrainerSpells.IsRecipeKnown and TrainerSpells:IsRecipeKnown(spellID, professionKey, savedProfessions) or false
 end
 
 function RN.ResolveIcon(npcID)

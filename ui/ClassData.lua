@@ -100,7 +100,7 @@ local function GetSourceLocations(locations, playerFaction)
     return #result > 0 and result or nil
 end
 
-local function FormatSourceLocationsText(locations)
+function TrainerSpells:FormatSourceLocationsText(locations)
     local vendors, seenVendors = {}, {}
     local teachers, seenTeachers = {}, {}
     local drops, seenDrops = {}, {}
@@ -167,7 +167,7 @@ local function ResolveRecipeSource(rawSource, rawLocations, playerFaction)
         return true, table.concat(extraParts, " / "), nil
     end
     if #filtered < #rawLocations then
-        local parts = FormatSourceLocationsText(filtered)
+        local parts = TrainerSpells:FormatSourceLocationsText(filtered)
         for _, part in ipairs(extraParts) do
             table.insert(parts, part)
         end
@@ -212,7 +212,7 @@ local function CollectSpellbookRanks()
     return ranks
 end
 
-local function PrepareBuildContext(dataTable, questSpells)
+local function PrepareBuildContext(dataTable, questSpells, professionKey)
     local playerFaction = TrainerSpells:GetPlayerFaction()
     local playerRace = TrainerSpells:GetPlayerRace()
     local discount, factionName = TrainerSpells.Pricing.GetBestDiscount()
@@ -258,6 +258,8 @@ local function PrepareBuildContext(dataTable, questSpells)
         priceEligible = priceEligible,
         beasts = TrainerSpells.HunterBeasts,
         bookRanks = CollectSpellbookRanks(),
+        professionKey = professionKey,
+        savedProfessions = professionKey and TrainerSpells.GetSavedCharacterProfessions and TrainerSpells:GetSavedCharacterProfessions() or nil,
     }
 end
 
@@ -295,7 +297,8 @@ local function AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
         local rankNum = (type(rank) == "number" and rank) or (type(rank) == "string" and tonumber(rank:match("%d+"))) or 1
         local beasts = ctx.beasts
         local isLearnedPetSpell = spellID and (TrainerSpells:IsPetSpellKnown(spellID) or (beasts and beasts.IsKnown and beasts.rankBySpell and beasts.rankBySpell[spellID] and beasts.IsKnown(spellID)))
-        local directlyKnown = (spellID and TrainerSpells:IsPlayerSpellKnown(spellID, ctx.bookRanks)) or isLearnedPetSpell or status == "used"
+        local isLearnedRecipe = ctx.professionKey and spellID and TrainerSpells.IsRecipeKnown and TrainerSpells:IsRecipeKnown(spellID, ctx.professionKey, ctx.savedProfessions)
+        local directlyKnown = isLearnedRecipe or (spellID and TrainerSpells:IsPlayerSpellKnown(spellID, ctx.bookRanks)) or isLearnedPetSpell or status == "used"
         if not directlyKnown and type(key) == "number" then
             local bookRank = ctx.bookRanks and ctx.bookRanks[name]
             if bookRank and rankNum <= math.max(bookRank, 1) then directlyKnown = true end
@@ -326,10 +329,10 @@ local function AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
     end
 end
 
-function TrainerSpells:BuildEntriesFromData(dataTable, questSpells)
+function TrainerSpells:BuildEntriesFromData(dataTable, questSpells, professionKey)
     local allEntries = {}
     local knownMaxRank = {}
-    local resolvedTable, ctx = PrepareBuildContext(dataTable, questSpells)
+    local resolvedTable, ctx = PrepareBuildContext(dataTable, questSpells, professionKey)
     for lvl, spells in pairs(resolvedTable) do
         for key, data in pairs(spells) do
             AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
@@ -457,14 +460,14 @@ local function FinalizeGroups(allEntries, knownMaxRank, searchText, selectedLeve
 end
 
 function TrainerSpells:ClassifyEntries(dataTable, searchText, selectedLevel, skipTalentCheck, professionKey, questSpells)
-    local allEntries, knownMaxRank = TrainerSpells:BuildEntriesFromData(dataTable, questSpells)
+    local allEntries, knownMaxRank = TrainerSpells:BuildEntriesFromData(dataTable, questSpells, professionKey)
     local talentNames, learnedTalents
     if not skipTalentCheck then talentNames, learnedTalents = TrainerSpells:GetTalentNameSet() end
     return FinalizeGroups(allEntries, knownMaxRank, searchText, selectedLevel, talentNames, learnedTalents, professionKey)
 end
 
 function TrainerSpells:ClassifyEntriesAsync(dataTable, searchText, selectedLevel, skipTalentCheck, professionKey, questSpells, callbacks)
-    local resolvedTable, ctx = PrepareBuildContext(dataTable, questSpells)
+    local resolvedTable, ctx = PrepareBuildContext(dataTable, questSpells, professionKey)
     local levels = {}
     for lvl in pairs(resolvedTable) do levels[#levels + 1] = lvl end
     table.sort(levels)
