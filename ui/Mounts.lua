@@ -516,7 +516,7 @@ if mountEvents.RegisterEvent then
     pcall(mountEvents.RegisterEvent, mountEvents, "GET_ITEM_INFO_RECEIVED")
     mountEvents:SetScript("OnEvent", function(_, event, arg1)
         if (event == "ITEM_DATA_LOAD_RESULT" or event == "GET_ITEM_INFO_RECEIVED") and not itemRequested[arg1] then return end
-        if TrainerSpells.ClassView == "mounts" and TrainerSpells_Refresh then
+        if (TrainerSpells.IsClassViewVisible and TrainerSpells:IsClassViewVisible("mounts") or TrainerSpells.ClassView == "mounts") and TrainerSpells_Refresh then
             if TrainerSpells.ScheduleClassRefresh then
                 TrainerSpells:ScheduleClassRefresh()
             else
@@ -528,7 +528,7 @@ end
 
 if TrainerSpells.TrainerLocations and TrainerSpells.TrainerLocations.AddResolveListener then
     TrainerSpells.TrainerLocations.AddResolveListener(function()
-        if TrainerSpells.ClassView == "mounts" and TrainerSpells_Refresh then
+        if (TrainerSpells.IsClassViewVisible and TrainerSpells:IsClassViewVisible("mounts") or TrainerSpells.ClassView == "mounts") and TrainerSpells_Refresh then
             if TrainerSpells.ScheduleClassRefresh then
                 TrainerSpells:ScheduleClassRefresh()
             else

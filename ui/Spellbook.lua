@@ -509,6 +509,7 @@ local playerSpellsModeDivider
 local playerSpellsModeLastTab
 local playerSpellsContentHidden = false
 local playerSpellsSubTabs = {}
+local PositionPlayerSpellsFrame
 function TrainerSpells:ApplyClassPanelTextTheme()
     local previous = classFrame.tsLightBackground
     classFrame.tsLightBackground = nil
@@ -516,6 +517,7 @@ function TrainerSpells:ApplyClassPanelTextTheme()
     classFrame.tsLightBackground = light
     local spoilerFree = playerSpellsSubTabs.spoilerFree
     self:ApplyPanelTextTheme(classFrame, {spoilerFree and spoilerFree.text or false})
+    if playerSpellsSubTabs.rightPanel then self:ApplyPanelTextTheme(playerSpellsSubTabs.rightPanel) end
     for _, controls in ipairs({self.WeaponControls or false, self.MountControls or false, self.ClassTrainerControls or false, self.BeastControls or false}) do
         if controls then self:ApplyPanelTextTheme(controls) end
     end
@@ -536,19 +538,97 @@ function playerSpellsSubTabs.GetSavedView()
     return playerSpellsSubTabs.views and playerSpellsSubTabs.views[1] and playerSpellsSubTabs.views[1].view or "class"
 end
 
+function playerSpellsSubTabs.GetSecondaryViews()
+    local result = {}
+    for _, entry in ipairs(playerSpellsSubTabs.views or {}) do
+        if entry.view ~= "class" then table.insert(result, entry) end
+    end
+    return result
+end
+
+function playerSpellsSubTabs.ResolveSecondaryView()
+    local secondaryViews = playerSpellsSubTabs.GetSecondaryViews()
+    if #secondaryViews == 0 then return nil end
+    local candidates = {
+        TrainerSpells.SecondaryClassView,
+        TrainerSpells.ClassView ~= "class" and TrainerSpells.ClassView or nil,
+        TrainerSpells_Character and TrainerSpells_Character.secondaryClassView or nil,
+    }
+    for _, candidate in ipairs(candidates) do
+        if candidate and candidate ~= "class" then
+            for _, entry in ipairs(secondaryViews) do
+                if entry.view == candidate then return candidate end
+            end
+        end
+    end
+
+    return secondaryViews[1].view
+end
+
+function TrainerSpells:GetSecondaryClassView()
+    local view = playerSpellsSubTabs.ResolveSecondaryView()
+    if view then TrainerSpells.SecondaryClassView = view end
+    return view
+end
+
+function TrainerSpells:SetSecondaryClassView(view)
+    if not view or view == "class" then return end
+    if view == "pet" then
+        local classToken = select(2, UnitClass("player"))
+        if not TrainerSpells:HasPetClassData(classToken) then return end
+    end
+
+    if view == "beasts" and not TrainerSpells.BuildBeastItems then return end
+    if not TrainerSpells:IsTabEnabled(view) then return end
+    TrainerSpells.SecondaryClassView = view
+    if TrainerSpells_Character then TrainerSpells_Character.secondaryClassView = view end
+    if classFrame:IsShown() and not classFrame.compendiumHost then
+        PositionPlayerSpellsFrame()
+        TrainerSpells:UpdateClassViewTabs()
+        if TrainerSpells_Refresh then TrainerSpells_Refresh() end
+    end
+end
+
 function playerSpellsSubTabs.Update()
     if not playerSpellsSubTabs.bar then return end
+    local twoPage = playerSpellsSubTabs.twoPageActive and not classFrame.compendiumHost
+    local leftView = twoPage and "class" or TrainerSpells.ClassView
     for index, entry in ipairs(playerSpellsSubTabs.allViews) do
-        if entry.view == TrainerSpells.ClassView then
+        if entry.view == leftView then
             playerSpellsSubTabs.bar:SetTabVisuallySelected(index)
             playerSpellsSubTabs.title:SetText(entry.title)
             playerSpellsSubTabs.desc:SetText(TrainerSpells:Trans(entry.desc))
+        end
+    end
+
+    if twoPage and playerSpellsSubTabs.rightBar then
+        local rightView = TrainerSpells:GetSecondaryClassView()
+        for index, entry in ipairs(playerSpellsSubTabs.secondaryAllViews or {}) do
+            if entry.view == rightView then
+                playerSpellsSubTabs.rightBar:SetTabVisuallySelected(index)
+                playerSpellsSubTabs.rightTitle:SetText(entry.title)
+                playerSpellsSubTabs.rightDesc:SetText(TrainerSpells:Trans(entry.desc))
+            end
         end
     end
 end
 
 local function GetPlayerSpellsBook()
     return PlayerSpellsFrame and PlayerSpellsFrame.SpellBookFrame
+end
+
+function TrainerSpells:IsPlayerSpellsTwoPage(book)
+    if classFrame.compendiumHost then return false end
+    book = book or GetPlayerSpellsBook()
+    if not book then return false end
+    local content = book.PagedSpellsFrame
+    if not content or not content.View1 or not content.View2 then return false end
+    local maxMin = PlayerSpellsFrame and PlayerSpellsFrame.MaximizeMinimizeButton
+    if maxMin and maxMin.IsMinimized and maxMin:IsMinimized() then return false end
+    if not content.View2:IsShown() then return false end
+    if (content.View2:GetWidth() or 0) <= 100 then return false end
+    if not TrainerSpells:IsTabEnabled("class") then return false end
+    return #playerSpellsSubTabs.GetSecondaryViews() > 0
 end
 
 local function GetMaxDescendantFrameLevel(frame)
@@ -559,7 +639,7 @@ local function GetMaxDescendantFrameLevel(frame)
     return level
 end
 
-local function PositionPlayerSpellsFrame()
+PositionPlayerSpellsFrame = function()
     if classFrame.compendiumHost then TrainerSpells:PositionCompendiumClass(); return end
     local book = GetPlayerSpellsBook()
     if not book then return end
@@ -575,19 +655,28 @@ local function PositionPlayerSpellsFrame()
     classFrame:SetPoint("BOTTOMRIGHT", content, "BOTTOMRIGHT", 0, -8)
     listBg:ClearAllPoints()
     listBg:Hide()
-    local showWeaponControls = TrainerSpells.ClassView == "weapons" and TrainerSpells.WeaponControls
-    local showMountControls = TrainerSpells.ClassView == "mounts" and TrainerSpells.MountControls
-    local showClassTrainerControls = TrainerSpells.ClassView == "trainers" and TrainerSpells.ClassTrainerControls
     local panel = playerSpellsSubTabs.panel
-    local showSpoilerFree = panel and TrainerSpells.ClassView == "class"
+    local rightPanel = playerSpellsSubTabs.rightPanel
+    local twoPage = panel and rightPanel and TrainerSpells:IsPlayerSpellsTwoPage(book) and true or false
+    playerSpellsSubTabs.twoPageActive = twoPage
+    local rightView = twoPage and TrainerSpells:GetSecondaryClassView() or nil
+    local controlsView = twoPage and rightView or TrainerSpells.ClassView
+    local showWeaponControls = controlsView == "weapons" and TrainerSpells.WeaponControls
+    local showMountControls = controlsView == "mounts" and TrainerSpells.MountControls
+    local showClassTrainerControls = controlsView == "trainers" and TrainerSpells.ClassTrainerControls
+    local showBeastControls = controlsView == "beasts" and TrainerSpells.BeastControls
+    local showSpoilerFree = panel and (twoPage or TrainerSpells.ClassView == "class")
     local anchor, left, right, top = classFrame, 48, -100, -2
+    local controlsAnchor = anchor
     if panel then
         local tabsLayout = playerSpellsSubTabs.IsTabsLayout()
         panel:Show()
-        playerSpellsSubTabs.bar:SetShown(not tabsLayout)
+        playerSpellsSubTabs.bar:SetShown(not tabsLayout and not twoPage)
+        if playerSpellsSubTabs.classIcon then playerSpellsSubTabs.classIcon:SetShown(twoPage) end
         playerSpellsSubTabs.title:Show()
         playerSpellsSubTabs.desc:Show()
         anchor, left, right, top = panel, 8, -90, -8
+        controlsAnchor = twoPage and rightPanel or panel
         panel:ClearAllPoints()
         if content.View1 then
             panel:SetPoint("TOPLEFT", content.View1, "TOPLEFT", -37, -46)
@@ -600,6 +689,11 @@ local function PositionPlayerSpellsFrame()
         local bar, slider = playerSpellsSubTabs.bar, TrainerSpells.RowHeightSlider
         bar:ClearAllPoints()
         bar:SetPoint("BOTTOMLEFT", panel, "TOPLEFT", 33, 3)
+        if playerSpellsSubTabs.classIcon then
+            playerSpellsSubTabs.classIcon:ClearAllPoints()
+            playerSpellsSubTabs.classIcon:SetPoint("BOTTOMLEFT", panel, "TOPLEFT", 33, 3)
+        end
+
         local sliderScale = slider:GetScale()
         local panelWidth = panel:GetWidth() or 0
         local sliderWidth = panelWidth > 0 and math.max(40, math.min(168, panelWidth - 119)) or 168
@@ -612,29 +706,60 @@ local function PositionPlayerSpellsFrame()
         spoilerFree:SetChecked(TrainerSpells_Character.spoilerFree and true or false)
         spoilerFree:SetShown(showSpoilerFree)
         playerSpellsSubTabs.title:ClearAllPoints()
-        playerSpellsSubTabs.title:SetPoint("TOPLEFT", bar, tabsLayout and "TOPLEFT" or "TOPRIGHT", tabsLayout and 0 or 12, 0)
+        if twoPage and playerSpellsSubTabs.classIcon then
+            playerSpellsSubTabs.title:SetPoint("TOPLEFT", playerSpellsSubTabs.classIcon, "TOPRIGHT", 12, 0)
+        else
+            playerSpellsSubTabs.title:SetPoint("TOPLEFT", bar, tabsLayout and "TOPLEFT" or "TOPRIGHT", tabsLayout and 0 or 12, 0)
+        end
         playerSpellsSubTabs.title:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -60, 35)
         playerSpellsSubTabs.desc:ClearAllPoints()
         playerSpellsSubTabs.desc:SetPoint("TOPLEFT", playerSpellsSubTabs.title, "BOTTOMLEFT", 0, -3)
         playerSpellsSubTabs.desc:SetPoint("TOPRIGHT", playerSpellsSubTabs.title, "BOTTOMRIGHT", 0, -3)
+
+        if rightPanel then
+            rightPanel:SetShown(twoPage)
+            if twoPage then
+                rightPanel:ClearAllPoints()
+                rightPanel:SetPoint("TOPLEFT", content.View2, "TOPLEFT", -37, -46)
+                rightPanel:SetPoint("BOTTOMRIGHT", content.View2, "BOTTOMRIGHT", 0, 4)
+                local rightBar = playerSpellsSubTabs.rightBar
+                rightBar:SetShown(not tabsLayout)
+                rightBar:ClearAllPoints()
+                rightBar:SetPoint("BOTTOMLEFT", rightPanel, "TOPLEFT", 33, 3)
+                playerSpellsSubTabs.rightTitle:ClearAllPoints()
+                playerSpellsSubTabs.rightTitle:SetPoint("TOPLEFT", rightBar, tabsLayout and "TOPLEFT" or "TOPRIGHT", tabsLayout and 0 or 12, 0)
+                playerSpellsSubTabs.rightTitle:SetPoint("TOPRIGHT", rightPanel, "TOPRIGHT", -60, 35)
+                playerSpellsSubTabs.rightDesc:ClearAllPoints()
+                playerSpellsSubTabs.rightDesc:SetPoint("TOPLEFT", playerSpellsSubTabs.rightTitle, "BOTTOMLEFT", 0, -3)
+                playerSpellsSubTabs.rightDesc:SetPoint("TOPRIGHT", playerSpellsSubTabs.rightTitle, "BOTTOMRIGHT", 0, -3)
+                local rightDivider = playerSpellsSubTabs.rightDivider
+                if rightDivider then
+                    rightDivider:GetParent():SetFrameLevel(rightBar:GetFrameLevel() + 10)
+                    rightDivider:ClearAllPoints()
+                    rightDivider:SetPoint("TOPLEFT", rightPanel, "TOPLEFT", 5, 6)
+                    rightDivider:SetPoint("TOPRIGHT", rightPanel, "TOPRIGHT", -60, 6)
+                    rightDivider:Show()
+                end
+            end
+        end
     end
 
     for _, controls in ipairs({TrainerSpells.WeaponControls or false, TrainerSpells.MountControls or false, TrainerSpells.ClassTrainerControls or false, TrainerSpells.BeastControls or false}) do
         if controls then
             controls:ClearAllPoints()
-            controls:SetPoint("TOPLEFT", anchor, "TOPLEFT", left, top)
-            controls:SetPoint("TOPRIGHT", anchor, "TOPRIGHT", right, top)
+            controls:SetPoint("TOPLEFT", controlsAnchor, "TOPLEFT", left, top)
+            controls:SetPoint("TOPRIGHT", controlsAnchor, "TOPRIGHT", right, top)
         end
     end
 
-    local showBeastControls = TrainerSpells.ClassView == "beasts" and TrainerSpells.BeastControls
     if TrainerSpells.WeaponControls then TrainerSpells.WeaponControls:SetShown(showWeaponControls and true or false) end
     if TrainerSpells.MountControls then TrainerSpells.MountControls:SetShown(showMountControls and true or false) end
     if TrainerSpells.ClassTrainerControls then TrainerSpells.ClassTrainerControls:SetShown(showClassTrainerControls and true or false) end
     if TrainerSpells.BeastControls then TrainerSpells.BeastControls:SetShown(showBeastControls and true or false) end
     local flowControls = showClassTrainerControls or showBeastControls
-    local flowHeight = flowControls and TrainerSpells:FlowControls(flowControls, (anchor:GetWidth() or 0) - left + right, 36)
-    local dividerOffset = top + 1 + (flowControls and -((flowHeight or 36) + 6) or (showWeaponControls or showMountControls) and -34 or showSpoilerFree and -26 or 0)
+    local flowHeight = flowControls and TrainerSpells:FlowControls(flowControls, (controlsAnchor:GetWidth() or 0) - left + right, 36)
+    local controlsOffset = top + 1 + (flowControls and -((flowHeight or 36) + 6) or (showWeaponControls or showMountControls) and -34 or 0)
+    local dividerOffset = twoPage and (top + 1 + (showSpoilerFree and -26 or 0)) or (top + 1 + (flowControls and -((flowHeight or 36) + 6) or (showWeaponControls or showMountControls) and -34 or showSpoilerFree and -26 or 0))
     if playerSpellsModeDivider then
         playerSpellsModeDivider:ClearAllPoints()
         if panel then
@@ -663,6 +788,18 @@ local function PositionPlayerSpellsFrame()
         else
             TrainerSpells.ClassScrollBox:SetPoint("TOPLEFT", playerSpellsModeDivider, "BOTTOMLEFT", 0, -2)
             TrainerSpells.ClassScrollBox:SetPoint("BOTTOMRIGHT", classFrame, "BOTTOMRIGHT", -84, 30)
+        end
+    end
+
+    if twoPage and rightPanel and TrainerSpells.SecondaryClassScrollBox then
+        TrainerSpells.SecondaryClassScrollBox:ClearAllPoints()
+        TrainerSpells.SecondaryClassScrollBox:SetPoint("TOPLEFT", rightPanel, "TOPLEFT", 0, controlsOffset - 13)
+        TrainerSpells.SecondaryClassScrollBox:SetPoint("BOTTOMRIGHT", rightPanel, "BOTTOMRIGHT", -22, 0)
+        local rightScrollBar = playerSpellsSubTabs.rightScrollBar
+        if rightScrollBar then
+            rightScrollBar:ClearAllPoints()
+            rightScrollBar:SetPoint("TOPLEFT", TrainerSpells.SecondaryClassScrollBox, "TOPRIGHT", 4, -2)
+            rightScrollBar:SetPoint("BOTTOMLEFT", rightPanel, "BOTTOMRIGHT", -18, 8)
         end
     end
 
@@ -844,8 +981,11 @@ function TrainerSpells:UpdateClassViewTabs()
     end
 
     if playerSpellsModeTabs.addon then playerSpellsModeTabs.addon:SetTabSelected(classFrame:IsShown()) end
+    local twoPage = playerSpellsSubTabs.twoPageActive and not classFrame.compendiumHost
+    local rightView = twoPage and TrainerSpells:GetSecondaryClassView() or nil
     for _, tab in ipairs(playerSpellsSubTabs.viewTabs or {}) do
-        tab:SetTabSelected(classFrame:IsShown() and TrainerSpells.ClassView == tab.view)
+        local selected = classFrame:IsShown() and (twoPage and (tab.view == "class" or tab.view == rightView) or TrainerSpells.ClassView == tab.view)
+        tab:SetTabSelected(selected)
     end
 
     playerSpellsSubTabs.Update()
@@ -966,6 +1106,91 @@ function playerSpellsSubTabs.Create()
     playerSpellsSubTabs.title = title
     playerSpellsSubTabs.desc = desc
     playerSpellsSubTabs.bar = bar
+
+    local classIconFrame = CreateFrame("Frame", nil, classFrame)
+    classIconFrame:SetSize(32, 32)
+    local classIconTex = classIconFrame:CreateTexture(nil, "ARTWORK")
+    classIconTex:SetAllPoints()
+    local _, classToken = UnitClass("player")
+    if classToken then playerSpellsSubTabs.SetClassIcon(classIconTex, classToken) end
+    classIconFrame:Hide()
+    playerSpellsSubTabs.classIcon = classIconFrame
+
+    local rightPanel = CreateFrame("Frame", nil, classFrame)
+    rightPanel:Hide()
+    playerSpellsSubTabs.rightPanel = rightPanel
+
+    local secondaryAllViews = {}
+    for _, entry in ipairs(views) do
+        if entry.view ~= "class" then table.insert(secondaryAllViews, entry) end
+    end
+    playerSpellsSubTabs.secondaryAllViews = secondaryAllViews
+
+    local rightBar = TrainerSpells:CreateIconTabBar("TrainerSpellsPlayerSpellsRightSubTabs", rightPanel)
+    rightBar:SetTabSelectedCallback(function(tabID)
+        local entry = secondaryAllViews[tabID]
+        if entry then TrainerSpells:SetSecondaryClassView(entry.view) end
+        return true
+    end)
+
+    for index, entry in ipairs(secondaryAllViews) do
+        rightBar:AddTab(nil, entry.icon)
+        local button = rightBar:GetTabButton(index)
+        button:SetTooltipText(entry.title .. "\n|cffffffff" .. TrainerSpells:Trans(entry.desc) .. "|r")
+    end
+
+    rightBar:Layout()
+    playerSpellsSubTabs.rightBar = rightBar
+
+    local rightTitle = rightPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    rightTitle:SetJustifyH("LEFT")
+    rightTitle:SetWordWrap(false)
+    local rightDesc = rightPanel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    rightDesc:SetJustifyH("LEFT")
+    rightDesc:SetWordWrap(false)
+    rightDesc:SetTextColor(0.75, 0.75, 0.75)
+    local rightTitleButton = TrainerSpells.CreateDetachedFrame("Button", rightPanel)
+    rightTitleButton:SetPoint("TOPLEFT", rightTitle, "TOPLEFT", 0, 0)
+    rightTitleButton:SetPoint("BOTTOMRIGHT", rightDesc, "BOTTOMRIGHT", 0, 0)
+    rightTitleButton:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT", 0, self:GetHeight())
+        GameTooltip:SetText(rightTitle:GetText() or "")
+        GameTooltip:AddLine(rightDesc:GetText() or "", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    rightTitleButton:SetScript("OnLeave", GameTooltip_Hide)
+    playerSpellsSubTabs.rightTitle = rightTitle
+    playerSpellsSubTabs.rightDesc = rightDesc
+
+    local rightDividerFrame = CreateFrame("Frame", nil, rightPanel)
+    rightDividerFrame:SetAllPoints(rightPanel)
+    local rightDivider = rightDividerFrame:CreateTexture(nil, "OVERLAY")
+    rightDivider:SetAtlas("spellbook-divider")
+    rightDivider:SetHeight(11)
+    playerSpellsSubTabs.rightDivider = rightDivider
+
+    local rightScrollBox = CreateFrame("Frame", "TrainerSpellsSecondaryScrollBox", rightPanel, "WowScrollBoxList")
+    TrainerSpells.SecondaryClassScrollBox = rightScrollBox
+    TrainerSpells.SecondaryClassScrollTarget = rightScrollBox.ScrollTarget
+    rightScrollBox.ScrollTarget = nil
+    function rightScrollBox:GetScrollTarget() return TrainerSpells.SecondaryClassScrollTarget end
+    local rightScrollBar = CreateFrame("EventFrame", "TrainerSpellsSecondaryScrollBar", rightPanel, "MinimalScrollBar")
+    playerSpellsSubTabs.rightScrollBar = rightScrollBar
+    local rightScrollView = CreateScrollBoxListLinearView()
+    function rightScrollView:RefreshSmartNav() end
+    rightScrollView:SetElementExtentCalculator(function(_, elementData)
+        if elementData.isHeader then return TrainerSpells.HeaderHeight + TrainerSpells.HeaderExtraGap end
+        return TrainerSpells.RowHeight
+    end)
+    rightScrollView:SetPadding(0, 0, 0, 0, TrainerSpells.RowSpacing)
+    rightScrollView:SetElementInitializer("Frame", function(rowFrame, elementData)
+        TrainerSpells:InitScrollRow(rowFrame, elementData, TrainerSpells.RowHeight)
+        TrainerSpells:ApplyRowStripe(rowFrame, elementData)
+        TrainerSpells:ApplyRowInteraction(rowFrame)
+        TrainerSpells:PrepareGamepadNavigation(rowFrame)
+    end)
+    ScrollUtil.InitScrollBoxListWithScrollBar(rightScrollBox, rightScrollBar, rightScrollView)
+
     playerSpellsSubTabs.ApplySettings()
 end
 
@@ -989,6 +1214,12 @@ function playerSpellsSubTabs.ApplySettings()
     if playerSpellsSubTabs.bar then
         for index, entry in ipairs(playerSpellsSubTabs.allViews) do
             playerSpellsSubTabs.bar:SetTabShown(index, TrainerSpells:IsTabEnabled(entry.view))
+        end
+    end
+
+    if playerSpellsSubTabs.rightBar then
+        for index, entry in ipairs(playerSpellsSubTabs.secondaryAllViews or {}) do
+            playerSpellsSubTabs.rightBar:SetTabShown(index, TrainerSpells:IsTabEnabled(entry.view))
         end
     end
 
@@ -1183,8 +1414,12 @@ function playerSpellsSubTabs.InstallGamepadCycling(book)
         if current ~= scrolledTo then
             scrolledTo = current
             local row = current and current.tsRow
-            if row and row.GetElementData and row:GetParent() == TrainerSpells.ClassScrollTarget then
-                TrainerSpells.ClassScrollBox:ScrollToElementData(row:GetElementData(), ScrollBoxConstants.AlignNearest)
+            if row and row.GetElementData then
+                if row:GetParent() == TrainerSpells.ClassScrollTarget then
+                    TrainerSpells.ClassScrollBox:ScrollToElementData(row:GetElementData(), ScrollBoxConstants.AlignNearest)
+                elseif TrainerSpells.SecondaryClassScrollBox and row:GetParent() == TrainerSpells.SecondaryClassScrollTarget then
+                    TrainerSpells.SecondaryClassScrollBox:ScrollToElementData(row:GetElementData(), ScrollBoxConstants.AlignNearest)
+                end
             end
         end
 
@@ -1305,10 +1540,38 @@ local function InstallPlayerSpellsIntegration()
     local function QueueClose()
         if playerSpellsContentHidden then C_Timer.After(0, ClosePlayerSpellsPanel) end
     end
+    local function QueueRelayout()
+        if not classFrame:IsShown() or classFrame.compendiumHost then return end
+        C_Timer.After(0, function()
+            if not classFrame:IsShown() or classFrame.compendiumHost then return end
+            local wasTwoPage = playerSpellsSubTabs.twoPageActive
+            PositionPlayerSpellsFrame()
+            TrainerSpells:UpdateClassViewTabs()
+            if wasTwoPage ~= playerSpellsSubTabs.twoPageActive and TrainerSpells_Refresh then
+                TrainerSpells_Refresh()
+            end
+        end)
+    end
     book:HookScript("OnHide", QueueClose)
     hooksecurefunc(tabSystem, "SetTab", QueueClose)
     book:HookScript("OnShow", QueueFitNativeSearchBox)
-    book:HookScript("OnSizeChanged", QueueFitNativeSearchBox)
+    book:HookScript("OnSizeChanged", function()
+        QueueFitNativeSearchBox()
+        QueueRelayout()
+    end)
+    if book.PagedSpellsFrame then
+        if book.PagedSpellsFrame.ApplyLayout then hooksecurefunc(book.PagedSpellsFrame, "ApplyLayout", QueueRelayout) end
+        if book.PagedSpellsFrame.View2 then
+            book.PagedSpellsFrame.View2:HookScript("OnShow", QueueRelayout)
+            book.PagedSpellsFrame.View2:HookScript("OnHide", QueueRelayout)
+        end
+    end
+    local maxMin = PlayerSpellsFrame and PlayerSpellsFrame.MaximizeMinimizeButton
+    if maxMin then
+        if maxMin.Maximize then hooksecurefunc(maxMin, "Maximize", QueueRelayout) end
+        if maxMin.Minimize then hooksecurefunc(maxMin, "Minimize", QueueRelayout) end
+        if maxMin.SetMinimized then hooksecurefunc(maxMin, "SetMinimized", QueueRelayout) end
+    end
     playerSpellsSubTabs.InstallGamepadCycling(book)
     playerSpellsSubTabs.ApplySettings()
     if book:IsShown() then QueueFitNativeSearchBox() end
@@ -1423,6 +1686,9 @@ function TrainerSpells:PositionCompendiumClass()
     listBg:Hide()
     if playerSpellsModeDivider then playerSpellsModeDivider:Hide() end
     panel:Show()
+    if playerSpellsSubTabs.classIcon then playerSpellsSubTabs.classIcon:Hide() end
+    if playerSpellsSubTabs.rightPanel then playerSpellsSubTabs.rightPanel:Hide() end
+    playerSpellsSubTabs.twoPageActive = false
     playerSpellsSubTabs.bar:Hide()
     playerSpellsSubTabs.spoilerFree:Hide()
     playerSpellsSubTabs.title:ClearAllPoints()

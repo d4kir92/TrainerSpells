@@ -139,9 +139,20 @@ function TrainerSpells:BuildClassViewItemsAsync(viewMode, searchText, callbacks)
     })
 end
 
+function TrainerSpells:IsClassViewVisible(view)
+    if self.ClassView == view then return true end
+    if self.IsPlayerSpellsTwoPage and self:IsPlayerSpellsTwoPage() then
+        if view == "class" then return true end
+        if self.GetSecondaryClassView and self:GetSecondaryClassView() == view then return true end
+    end
+    return false
+end
+
 function TrainerSpells_Refresh()
     classFrame.tsRefreshQueued = nil
     if classFrame:IsShown() and not classFrame.prewarmingRows then
+        local twoPage = TrainerSpells.IsPlayerSpellsTwoPage and TrainerSpells:IsPlayerSpellsTwoPage() or false
+        local leftView = twoPage and "class" or TrainerSpells.ClassView
         local token = (scrollBox.tsBuildToken or 0) + 1
         scrollBox.tsBuildToken = token
         TrainerSpells:CancelScrollBoxLoad(scrollBox)
@@ -150,7 +161,7 @@ function TrainerSpells_Refresh()
             detached = true,
             rowHeight = TrainerSpells.RowHeight,
         }
-        TrainerSpells:BuildClassViewItemsAsync(TrainerSpells.ClassView, TrainerSpells_SearchText, {
+        TrainerSpells:BuildClassViewItemsAsync(leftView, TrainerSpells_SearchText, {
             isCancelled = function()
                 return scrollBox.tsBuildToken ~= token or not classFrame:IsShown() or classFrame.prewarmingRows
             end,
@@ -158,6 +169,27 @@ function TrainerSpells_Refresh()
                 TrainerSpells:SetScrollBoxItems(scrollBox, items, opts)
             end,
         })
+
+        local secondaryBox = TrainerSpells.SecondaryClassScrollBox
+        if twoPage and secondaryBox and secondaryBox:IsShown() then
+            local rightView = TrainerSpells.GetSecondaryClassView and TrainerSpells:GetSecondaryClassView()
+            if rightView then
+                local rightToken = (secondaryBox.tsBuildToken or 0) + 1
+                secondaryBox.tsBuildToken = rightToken
+                TrainerSpells:CancelScrollBoxLoad(secondaryBox)
+                TrainerSpells:BuildClassViewItemsAsync(rightView, TrainerSpells_SearchText, {
+                    isCancelled = function()
+                        return secondaryBox.tsBuildToken ~= rightToken or not classFrame:IsShown() or classFrame.prewarmingRows or not secondaryBox:IsShown()
+                    end,
+                    onComplete = function(items)
+                        TrainerSpells:SetScrollBoxItems(secondaryBox, items, opts)
+                    end,
+                })
+            end
+        elseif secondaryBox then
+            secondaryBox.tsBuildToken = (secondaryBox.tsBuildToken or 0) + 1
+            TrainerSpells:CancelScrollBoxLoad(secondaryBox)
+        end
     end
 
     if TrainerSpells.CompendiumClassView and TrainerSpells.CompendiumClassView.host and TrainerSpells.CompendiumClassView.host:IsShown() then
@@ -220,6 +252,10 @@ function TrainerSpells:SetClassView(view)
 
     TrainerSpells.ClassView = view
     if TrainerSpells_Character then TrainerSpells_Character.classView = view end
+    if view ~= "class" then
+        TrainerSpells.SecondaryClassView = view
+        if TrainerSpells_Character then TrainerSpells_Character.secondaryClassView = view end
+    end
     if TrainerSpells.UpdateClassViewTabs then TrainerSpells:UpdateClassViewTabs() end
     if classFrame:IsShown() and TrainerSpells_Refresh then TrainerSpells_Refresh() end
 end
@@ -234,6 +270,11 @@ classFrame:SetScript("OnHide", function(self)
     if self.prewarmingRows then return end
     scrollBox.tsBuildToken = (scrollBox.tsBuildToken or 0) + 1
     TrainerSpells:CancelScrollBoxLoad(scrollBox)
+    local secondaryBox = TrainerSpells.SecondaryClassScrollBox
+    if secondaryBox then
+        secondaryBox.tsBuildToken = (secondaryBox.tsBuildToken or 0) + 1
+        TrainerSpells:CancelScrollBoxLoad(secondaryBox)
+    end
 end)
 
 classFrame:RegisterEvent("PLAYER_LEVEL_UP")
