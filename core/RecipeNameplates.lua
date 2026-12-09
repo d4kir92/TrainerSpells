@@ -24,7 +24,7 @@ function RN.Plain(func, unit)
 end
 
 function RN.IsEnabled()
-    return TrainerSpells_Character == nil or TrainerSpells_Character.recipeNameplates ~= false
+    return TrainerSpells_Character ~= nil and TrainerSpells_Character.recipeNameplates == true
 end
 
 function RN.GetAnchorMode()

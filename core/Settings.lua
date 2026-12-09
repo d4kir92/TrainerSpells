@@ -422,7 +422,7 @@ function TrainerSpells:GetSettingsWindow()
                 label = "LID_RECIPE_NAMEPLATES",
                 tooltip = "LID_RECIPE_NAMEPLATES_DESC",
                 added = "2026-12-03",
-                value = TrainerSpells_Character.recipeNameplates ~= false,
+                value = TrainerSpells_Character.recipeNameplates == true,
                 func = function(value)
                     TrainerSpells_Character.recipeNameplates = value
                     win:UpdateDependencies()
@@ -494,7 +494,7 @@ function TrainerSpells:GetSettingsWindow()
             })
 
             local function IsNameplatesEnabled()
-                return TrainerSpells_Character.recipeNameplates ~= false
+                return TrainerSpells_Character.recipeNameplates == true
             end
 
             for _, control in ipairs({anchorDropdown, offsetXSlider, offsetYSlider, sizeSlider}) do
