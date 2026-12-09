@@ -55,6 +55,7 @@ function TrainerSpells:RefreshLanguage()
     end
 
     if self.WhatsNew then self.WhatsNew:RefreshLanguage() end
+    if self.UpdateRecipeMapPinsLanguage then self:UpdateRecipeMapPinsLanguage() end
     if TrainerSpells_Refresh then TrainerSpells_Refresh() end
     if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
 end
@@ -258,6 +259,14 @@ function TrainerSpells:GetSettingsWindow()
                 func = function(value) TrainerSpells_Character.showBeastTooltips = value end
             })
         end
+
+        win:AddCheckbox({
+            label = "LID_RECIPE_TOOLTIPS",
+            tooltip = "LID_RECIPE_TOOLTIPS_DESC",
+            added = "2026-12-09",
+            value = TrainerSpells_Character.recipeTooltips ~= false,
+            func = function(value) TrainerSpells_Character.recipeTooltips = value end
+        })
 
         if self.AutoRanks then
             local autoRanks = self.AutoRanks.Settings()

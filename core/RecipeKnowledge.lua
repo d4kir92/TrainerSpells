@@ -137,6 +137,7 @@ function TrainerSpells:SyncOpenProfessionRecipes()
     profession.recipesScanned = true
     profession.updatedAt = time and time() or nil
     if TrainerSpells.RefreshRecipeNameplates then TrainerSpells:RefreshRecipeNameplates() end
+    if TrainerSpells.RefreshRecipeMapPins then TrainerSpells:RefreshRecipeMapPins() end
     if TrainerSpells.ScheduleProfessionRefresh then TrainerSpells:ScheduleProfessionRefresh() end
 end
 
