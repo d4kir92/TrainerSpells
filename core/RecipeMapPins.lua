@@ -187,10 +187,11 @@ function RMP.CompareRecipes(a, b)
 	return a.spellID < b.spellID
 end
 
-function RMP.CollectMissing(recipes, savedProfessions)
+function RMP.CollectMissing(recipes, savedProfessions, learnableOnly)
 	local missing = {}
 	for _, recipe in ipairs(recipes) do
-		if RMP.owned[recipe.profession] ~= nil and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
+		local skill = RMP.owned[recipe.profession]
+		if skill ~= nil and (not learnableOnly or skill >= (recipe.requiredSkill or 0)) and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
 	end
 
 	if #missing > 1 then table.sort(missing, RMP.CompareRecipes) end
@@ -239,7 +240,7 @@ function RMP.GetMapPins(mapID)
 	local savedProfessions = RMP.GetSavedProfessions()
 	local pins = {}
 	for _, group in ipairs(mapGroups.list) do
-		local missing = RMP.CollectMissing(group.recipes, savedProfessions)
+		local missing = RMP.CollectMissing(group.recipes, savedProfessions, true)
 		if #missing > 0 then
 			local icon = DEFAULT_RECIPE_ICON
 			if #missing == 1 then
