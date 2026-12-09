@@ -5,6 +5,7 @@ if not mountData then return end
 local classFrame = TrainerSpells.ClassFrame
 local localeAliases = {enGB = "enUS", esMX = "esES"}
 local questRequested = {}
+local itemRequested = {}
 local supersededBy = {
     [33388] = {33391, 34090, 34091, 90265},
     [33391] = {34090, 34091, 90265},
@@ -40,6 +41,40 @@ local function IsQuestCompleted(questID)
     if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then return C_QuestLog.IsQuestFlaggedCompleted(questID) and true or false end
     if IsQuestFlaggedCompleted then return IsQuestFlaggedCompleted(questID) and true or false end
     return false
+end
+
+local function IsFreeQuestCompleted(quest)
+    if not quest then return false end
+    if IsQuestCompleted(quest.questID) then return true end
+    for _, otherID in ipairs(quest.exclusive or {}) do
+        if IsQuestCompleted(otherID) then return true end
+    end
+
+    return false
+end
+
+local function RequestRewardItem(itemID)
+    if not itemID or itemRequested[itemID] then return end
+    itemRequested[itemID] = true
+    if C_Item and C_Item.RequestLoadItemDataByID then
+        C_Item.RequestLoadItemDataByID(itemID)
+    elseif GetItemInfo then
+        GetItemInfo(itemID)
+    end
+end
+
+local function GetRewardItemInfo(itemID)
+    if not itemID then return "", 134400 end
+    RequestRewardItem(itemID)
+    local name
+    if C_Item and C_Item.GetItemNameByID then name = C_Item.GetItemNameByID(itemID) end
+    if not name or name == "" then
+        local getItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+        if getItemInfo then name = select(1, getItemInfo(itemID)) end
+    end
+
+    local icon = (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)) or (GetItemIcon and GetItemIcon(itemID)) or 134400
+    return (name and name ~= "" and name) or tostring(itemID), icon
 end
 
 local function GetQuestTitle(quest)
@@ -148,11 +183,16 @@ local function BuildCostInfo(skill, factionID)
     return baseCost, cost, discount, factionName, standing
 end
 
-local function EntryMatchesSearch(searchText, name, raceName, locations)
+local function EntryMatchesSearch(searchText, name, raceName, locations, rewards)
     if searchText == "" then return true end
     local text = (name or "") .. " " .. (raceName or "")
     for _, location in ipairs(locations or {}) do
         text = text .. " " .. (location.npcName or "") .. " " .. (location.zoneName or "")
+    end
+
+    for _, itemID in ipairs(rewards or {}) do
+        local itemName = GetRewardItemInfo(itemID)
+        text = text .. " " .. itemName
     end
 
     return text:lower():find(searchText, 1, true) ~= nil
@@ -185,6 +225,20 @@ function TrainerSpells:AddMountTooltip(tooltip, entry)
         tooltip:AddLine(TrainerSpells:Trans("LID_LVL") .. " " .. (entry.level or 1), 1, 1, 1)
         tooltip:AddLine(TrainerSpells:Trans("LID_COSTS") .. ": |cff00ff00" .. TrainerSpells:Trans("LID_MOUNT_FREE") .. "|r", 1, 1, 1)
         tooltip:AddLine(TrainerSpells:Trans("LID_MOUNT_FREEQUEST_DESC"), 0.85, 0.85, 0.85, true)
+        if entry.extraChoice then
+            tooltip:AddLine(TrainerSpells:Trans("LID_MOUNT_EXTRA_CHOICE"), 0.2, 1, 0.2, true)
+        end
+
+        if entry.rewards and #entry.rewards > 0 then
+            tooltip:AddLine(" ")
+            tooltip:AddLine(TrainerSpells:Trans("LID_MOUNT_REWARDS") .. " (" .. #entry.rewards .. "):", 1, 0.82, 0)
+            for _, itemID in ipairs(entry.rewards) do
+                local itemName, itemIcon = GetRewardItemInfo(itemID)
+                local iconMarkup = itemIcon and ("|T" .. itemIcon .. ":14:14:0:0:64:64:4:60:4:60|t ") or ""
+                tooltip:AddLine(iconMarkup .. itemName, 1, 1, 1)
+            end
+        end
+
         if entry.known then
             tooltip:AddLine(TrainerSpells:Trans("LID_MOUNT_COMPLETED"), 0.6, 0.6, 0.6)
         elseif entry.level and entry.level <= (UnitLevel("player") or 1) then
@@ -240,35 +294,53 @@ function TrainerSpells:BuildMountItems(items, searchText, selectedLevel)
     local freeQuests = FindRaceFreeQuests(playerRaceID, playerRaceFile, faction)
     if freeQuests and #freeQuests > 0 then
         local questEntries = {}
-        for _, quest in ipairs(freeQuests) do
-            local completed = IsQuestCompleted(quest.questID)
+        for index, quest in ipairs(freeQuests) do
+            local completed = IsFreeQuestCompleted(quest)
             if not (hideLearned and completed) then
+                for _, itemID in ipairs(quest.rewards or {}) do
+                    RequestRewardItem(itemID)
+                end
+
                 local title = GetQuestTitle(quest)
                 local uiMapID = ResolveMapID(quest.uiMapID, quest.fallbackMapID)
+                local zoneName = GetZoneName(quest.areaID, uiMapID)
                 local location = {
                     questID = quest.questID,
                     questName = title,
                     npcID = quest.npcID,
                     npcName = GetNpcName(quest.npcID, nil, quest.npcName),
-                    zoneName = GetZoneName(quest.areaID, uiMapID),
+                    zoneName = zoneName,
                     uiMapID = uiMapID,
                     x = quest.x,
                     y = quest.y,
                 }
 
-                if EntryMatchesSearch(searchText, title, playerRaceName, {location}) then
+                if EntryMatchesSearch(searchText, title, playerRaceName, {location}, quest.rewards) then
                     table.insert(questEntries, {
                         isQuest = true,
                         questID = quest.questID,
                         name = title,
+                        zoneName = zoneName,
                         icon = quest.icon or 132261,
                         level = quest.level or 40,
                         known = completed,
+                        extraChoice = quest.extraChoice and true or false,
+                        rewards = quest.rewards,
+                        order = index,
                         locations = {location},
                     })
                 end
             end
         end
+
+        table.sort(questEntries, function(a, b)
+            if (a.level or 40) ~= (b.level or 40) then return (a.level or 40) < (b.level or 40) end
+            local aRewards = a.rewards and #a.rewards or 0
+            local bRewards = b.rewards and #b.rewards or 0
+            if aRewards ~= bRewards then return aRewards > bRewards end
+            if a.extraChoice ~= b.extraChoice then return a.extraChoice end
+            return (a.order or 0) < (b.order or 0)
+        end)
 
         if #questEntries > 0 then
             local groupKey = "mounts_free_quests"
@@ -440,7 +512,10 @@ local mountEvents = CreateFrame("Frame")
 if mountEvents.RegisterEvent then
     pcall(mountEvents.RegisterEvent, mountEvents, "QUEST_DATA_LOAD_RESULT")
     pcall(mountEvents.RegisterEvent, mountEvents, "QUEST_TURNED_IN")
-    mountEvents:SetScript("OnEvent", function()
+    pcall(mountEvents.RegisterEvent, mountEvents, "ITEM_DATA_LOAD_RESULT")
+    pcall(mountEvents.RegisterEvent, mountEvents, "GET_ITEM_INFO_RECEIVED")
+    mountEvents:SetScript("OnEvent", function(_, event, arg1)
+        if (event == "ITEM_DATA_LOAD_RESULT" or event == "GET_ITEM_INFO_RECEIVED") and not itemRequested[arg1] then return end
         if TrainerSpells.ClassView == "mounts" and TrainerSpells_Refresh then
             if TrainerSpells.ScheduleClassRefresh then
                 TrainerSpells:ScheduleClassRefresh()

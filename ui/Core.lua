@@ -411,6 +411,38 @@ local function GetRowRecipeItemButton(rowFrame)
     return button
 end
 
+local function GetRowRewardButton(rowFrame, index)
+    rowFrame.rewardButtons = rowFrame.rewardButtons or {}
+    for i = #rowFrame.rewardButtons + 1, index do
+        local button = TrainerSpells.CreateDetachedFrame("Button", rowFrame)
+        button:RegisterForClicks("LeftButtonUp")
+        button.icon = button:CreateTexture(nil, "ARTWORK")
+        button.icon:SetAllPoints()
+        button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+        button.tsRow = rowFrame
+        button:Hide()
+        rowFrame.rewardButtons[i] = button
+    end
+    return rowFrame.rewardButtons[index]
+end
+
+function TrainerSpells:PreviewMountItem(itemID)
+    if not itemID then return end
+    local getItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local itemLink = getItemInfo and select(2, getItemInfo(itemID))
+    local fallbackLink = itemLink or ("item:" .. itemID)
+    if self:TryInsertChatLink(fallbackLink) then return end
+    if C_MountJournal and C_MountJournal.GetMountFromItem and DressUpMount then
+        local mountID = C_MountJournal.GetMountFromItem(itemID)
+        if mountID and DressUpMount(mountID) then return end
+    end
+
+    if DressUpMountLink and DressUpMountLink(fallbackLink, "item") then return end
+    if DressUpLink and DressUpLink(fallbackLink) then return end
+    if DressUpItemLink then DressUpItemLink(fallbackLink) end
+end
+
 local function UpdateCollapseButton(rowFrame, elementData, anchor)
     if not elementData.groupKey then
         if rowFrame.collapseButton then rowFrame.collapseButton:Hide() end
@@ -804,14 +836,47 @@ local function AddSpellTooltipExtra(tooltip, spellID)
     return true
 end
 
+local pendingItemTooltipExtra
+local function AddItemTooltipExtra(tooltip, itemID)
+    local extra = pendingItemTooltipExtra
+    if not extra or tooltip ~= GameTooltip then return false end
+    if TrainerSpells:IsSecret(itemID) then return false end
+    if itemID ~= extra.itemID then return false end
+    if extra.previewHint then
+        tooltip:AddLine(" ")
+        tooltip:AddLine(TrainerSpells:Trans("LID_MOUNT_CLICK_PREVIEW"), 0.2, 1, 0.2)
+    end
+    return true
+end
+
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip, tooltipData)
         if not pendingSpellTooltipExtra then return end
         AddSpellTooltipExtra(tooltip, tooltipData and tooltipData.id or TrainerSpells:GetTooltipSpellID(tooltip))
     end)
+    if Enum.TooltipDataType.Item then
+        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, tooltipData)
+            if not pendingItemTooltipExtra then return end
+            local itemID = tooltipData and tooltipData.id
+            if not itemID and tooltip.GetItem then
+                local _, link = tooltip:GetItem()
+                itemID = link and tonumber(link:match("item:(%d+)"))
+            end
+            AddItemTooltipExtra(tooltip, itemID)
+        end)
+    end
 elseif GameTooltip:HasScript("OnTooltipSetSpell") then
     GameTooltip:HookScript("OnTooltipSetSpell", function(tooltip)
         if AddSpellTooltipExtra(tooltip, TrainerSpells:GetTooltipSpellID(tooltip)) then tooltip:Show() end
+    end)
+end
+
+if not (TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item) and GameTooltip:HasScript("OnTooltipSetItem") then
+    GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
+        if not pendingItemTooltipExtra then return end
+        local _, link = tooltip:GetItem()
+        local itemID = link and tonumber(link:match("item:(%d+)"))
+        if AddItemTooltipExtra(tooltip, itemID) then tooltip:Show() end
     end)
 end
 function TrainerSpells.CreateDetachedFrame(frameType, parent, template)
@@ -1169,6 +1234,7 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
         GetRowHitButton(rowFrame)
         GetRowCollapseButton(rowFrame)
         GetRowLocationButton(rowFrame, 3)
+        GetRowRewardButton(rowFrame, 4)
         GetRowRecipeItemButton(rowFrame)
         local icon = rowFrame:CreateTexture(nil, "ARTWORK")
         icon:SetPoint("LEFT", rowFrame, "LEFT", 4, 0)
@@ -1214,6 +1280,12 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
     if rowFrame.recipeItemButton then rowFrame.recipeItemButton:Hide() end
     if rowFrame.locationButtons then
         for _, button in ipairs(rowFrame.locationButtons) do
+            button:Hide()
+        end
+    end
+
+    if rowFrame.rewardButtons then
+        for _, button in ipairs(rowFrame.rewardButtons) do
             button:Hide()
         end
     end
@@ -1427,7 +1499,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
 
         icon:SetTexture(entry.icon)
         local prefix = entry.isQuest and "|TInterface\\GossipFrame\\AvailableQuestIcon:0|t " or ""
-        nameFS:SetText(prefix .. elementData.color .. entry.name .. "|r")
+        local zoneText = entry.isQuest and entry.zoneName and entry.zoneName ~= "" and (" |cff9d9d9d(" .. entry.zoneName .. ")|r") or ""
+        nameFS:SetText(prefix .. elementData.color .. entry.name .. "|r" .. zoneText)
         local levelText = entry.level and entry.level > 1 and (elementData.color .. TrainerSpells:Trans("LID_LVL") .. " " .. entry.level .. "|r  ") or ""
         if entry.isQuest then
             if entry.known then
@@ -1446,11 +1519,13 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
         nameFS:SetPoint("LEFT", icon, "RIGHT", 6, 0)
         local locations = entry.locations or {}
         local shown = math.min(#locations, 3)
+        local rightAnchor = levelFS
         if shown > 0 then
             local locationSize = math.max(12, math.min(20, (rowFrame:GetHeight() or TrainerSpells.RowHeight) - 4))
             for index = 1, shown do
                 local locationInfo = locations[index]
                 local button = GetRowLocationButton(rowFrame, index)
+                button:SetFrameLevel(rowFrame:GetFrameLevel() + 1)
                 button:ClearAllPoints()
                 button:SetPoint("RIGHT", levelFS, "LEFT", -6 - ((index - 1) * (locationSize + 3)), 0)
                 button:SetSize(locationSize, locationSize)
@@ -1480,13 +1555,45 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 button:Show()
             end
 
-            nameFS:SetPoint("RIGHT", rowFrame.locationButtons[shown], "LEFT", -6, 0)
-        else
-            nameFS:SetPoint("RIGHT", levelFS, "LEFT", -6, 0)
+            rightAnchor = rowFrame.locationButtons[shown]
         end
+
+        local rewards = entry.rewards or {}
+        local rewardCount = math.min(#rewards, 6)
+        if rewardCount > 0 then
+            local rewardSize = math.max(12, math.min(20, (rowFrame:GetHeight() or TrainerSpells.RowHeight) - 4))
+            for index = 1, rewardCount do
+                local itemID = rewards[index]
+                local button = GetRowRewardButton(rowFrame, index)
+                local rewardIcon = (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)) or (GetItemIcon and GetItemIcon(itemID)) or 134400
+                button:SetFrameLevel(rowFrame:GetFrameLevel() + 1)
+                button:ClearAllPoints()
+                button:SetPoint("RIGHT", rightAnchor, "LEFT", -6 - ((rewardCount - index) * (rewardSize + 2)), 0)
+                button:SetSize(rewardSize, rewardSize)
+                button.icon:SetTexture(rewardIcon)
+                button:SetScript("OnEnter", function(sel)
+                    pendingSpellTooltipExtra = nil
+                    pendingItemTooltipExtra = {itemID = itemID, previewHint = true}
+                    GameTooltip:SetOwner(sel, "ANCHOR_RIGHT")
+                    GameTooltip:SetItemByID(itemID)
+                    GameTooltip:Show()
+                end)
+                button:SetScript("OnLeave", function(sel)
+                    pendingItemTooltipExtra = nil
+                    GameTooltip_Hide(sel)
+                end)
+                button:SetScript("OnClick", function() TrainerSpells:PreviewMountItem(itemID) end)
+                button:Show()
+            end
+
+            rightAnchor = rowFrame.rewardButtons[1]
+        end
+
+        nameFS:SetPoint("RIGHT", rightAnchor, "LEFT", -6, 0)
 
         rowFrame:EnableMouse(true)
         rowFrame:SetScript("OnEnter", function(sel)
+            pendingItemTooltipExtra = nil
             GameTooltip:SetOwner(sel, "ANCHOR_RIGHT")
             if entry.isQuest or not entry.spellID then
                 pendingSpellTooltipExtra = nil
