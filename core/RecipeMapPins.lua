@@ -48,7 +48,7 @@ function RMP.GetLocationKind(loc)
 	return "vendor"
 end
 
-function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon)
+function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon, eventKey)
 	if loc.drop or loc.worldDrop then return end
 	local mapID = tonumber(loc.uiMapID)
 	local x, y = tonumber(loc.x), tonumber(loc.y)
@@ -69,6 +69,7 @@ function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon
 			x = x / 100,
 			y = y / 100,
 			kind = RMP.GetLocationKind(loc),
+			eventKey = TrainerSpells.GetLocationEventKey and TrainerSpells:GetLocationEventKey(loc) or nil,
 			recipes = {},
 			seenSpell = {},
 		}
@@ -83,11 +84,12 @@ function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon
 			profession = professionKey,
 			requiredSkill = tonumber(requiredSkill) or 0,
 			icon = icon,
+			eventKey = eventKey,
 		})
 	end
 end
 
-function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon)
+function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon, eventKey)
 	if loc.worldDrop then return end
 	local npcID = tonumber(loc.npcID)
 	if not npcID then return end
@@ -104,6 +106,7 @@ function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon
 			profession = professionKey,
 			requiredSkill = tonumber(requiredSkill) or 0,
 			icon = icon,
+			eventKey = eventKey,
 		})
 	end
 end
@@ -111,10 +114,11 @@ end
 function RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerRace)
 	if type(data) ~= "table" or type(data.sourceLocations) ~= "table" then return end
 	if not RMP.FactionMatches(data.faction, playerFaction) or not RMP.RaceMatches(data.race, playerRace) then return end
+	local eventKey = TrainerSpells.GetRecipeEventKey and TrainerSpells:GetRecipeEventKey(data) or nil
 	for _, loc in ipairs(data.sourceLocations) do
 		if type(loc) == "table" and RMP.FactionMatches(loc.faction, playerFaction) then
-			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon)
-			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon)
+			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon, eventKey)
+			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon, eventKey)
 		end
 	end
 end
@@ -187,11 +191,19 @@ function RMP.CompareRecipes(a, b)
 	return a.spellID < b.spellID
 end
 
+function RMP.IsEventHidden(eventKey)
+	return eventKey ~= nil and TrainerSpells.IsRecipeEventHidden ~= nil and TrainerSpells:IsRecipeEventHidden(eventKey)
+end
+
+function RMP.IsLocationAbsent(eventKey)
+	return eventKey ~= nil and TrainerSpells.IsRecipeEventActive ~= nil and not TrainerSpells:IsRecipeEventActive(eventKey)
+end
+
 function RMP.CollectMissing(recipes, savedProfessions)
 	local missing = {}
 	for _, recipe in ipairs(recipes) do
 		local skill = RMP.owned[recipe.profession]
-		if skill ~= nil and skill >= (recipe.requiredSkill or 0) and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
+		if skill ~= nil and skill >= (recipe.requiredSkill or 0) and not RMP.IsEventHidden(recipe.eventKey) and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
 	end
 
 	if #missing > 1 then table.sort(missing, RMP.CompareRecipes) end
@@ -240,7 +252,7 @@ function RMP.GetMapPins(mapID)
 	local savedProfessions = RMP.GetSavedProfessions()
 	local pins = {}
 	for _, group in ipairs(mapGroups.list) do
-		local missing = RMP.CollectMissing(group.recipes, savedProfessions)
+		local missing = RMP.IsLocationAbsent(group.eventKey) and {} or RMP.CollectMissing(group.recipes, savedProfessions)
 		if #missing > 0 then
 			local icon = DEFAULT_RECIPE_ICON
 			if #missing == 1 then
@@ -256,6 +268,7 @@ function RMP.GetMapPins(mapID)
 				icon = icon,
 				data = {
 					kind = group.kind,
+					eventKey = group.eventKey,
 					missing = missing,
 				},
 			})
@@ -272,6 +285,8 @@ function RMP.PopulatePinTooltip(tooltip, entry)
 	local data = entry.data
 	if type(data) ~= "table" or type(data.missing) ~= "table" then return end
 	tooltip:AddLine(RMP.GetSubtitle(data.kind), 0.6, 0.6, 0.6)
+	local eventHint = data.eventKey and TrainerSpells.GetRecipeEventHint and TrainerSpells:GetRecipeEventHint(data.eventKey)
+	if eventHint then tooltip:AddLine(eventHint, 1, 1, 1, true) end
 	local total = #data.missing
 	local shown = math.min(total, MAX_PIN_RECIPES)
 	for index = 1, shown do

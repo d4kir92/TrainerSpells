@@ -90,6 +90,7 @@ core\Settings.lua
 core\PetNames.lua
 core\BuiltinMerge.lua
 core\RecipeKnowledge.lua
+core\RecipeEvents.lua
 core\RecipeNameplates.lua
 core\RecipeMapPins.lua
 core\TrainerCapture.lua
@@ -105,6 +106,8 @@ ui\ClassData.lua
 ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
+data\classicera\SkillColors.lua
+ui\SkillBar.lua
 ui\WeaponSkills.lua
 data\classicera\Mounts.lua
 ui\Mounts.lua

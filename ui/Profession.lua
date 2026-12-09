@@ -617,8 +617,26 @@ function TrainerSpells:CreateRecipeControls(parent, onChange, includeGrouping)
     hideLearnedText:SetPoint("LEFT", hideLearned, "RIGHT", 2, 0)
     hideLearnedText:SetText(TrainerSpells:Trans("LID_HIDELEARNED"))
     controls.flowOrder = dropdown and {dropdown, hideLearned} or {hideLearned}
+    local hideEvents
+    if includeGrouping then
+        hideEvents = CreateFrame("CheckButton", nil, controls, "UICheckButtonTemplate")
+        hideEvents:SetSize(24, 24)
+        hideEvents:SetPoint("LEFT", hideLearnedText, "RIGHT", 12, 0)
+        local hideEventsText = controls:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+        hideEventsText:SetPoint("LEFT", hideEvents, "RIGHT", 2, 0)
+        hideEventsText:SetText(TrainerSpells:Trans("LID_HIDEINACTIVEEVENTS"))
+        table.insert(controls.flowOrder, hideEvents)
+        hideEvents:SetScript("OnEnter", function(button)
+            GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+            GameTooltip:SetText(TrainerSpells:Trans("LID_HIDEINACTIVEEVENTS"))
+            GameTooltip:AddLine(TrainerSpells:Trans("LID_HIDEINACTIVEEVENTS_DESC"), 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        hideEvents:SetScript("OnLeave", GameTooltip_Hide)
+    end
     local function UpdateControls()
         hideLearned:SetChecked(TrainerSpells:ShouldHideLearnedRecipes())
+        if hideEvents then hideEvents:SetChecked(TrainerSpells:ShouldHideInactiveEventRecipes()) end
         if not dropdown then return end
         local text = TrainerSpells:GetRecipeGroupingLabel(TrainerSpells:GetRecipeGrouping())
         if modernDropdown then
@@ -642,6 +660,13 @@ function TrainerSpells:CreateRecipeControls(parent, onChange, includeGrouping)
         if TrainerSpells_Character then TrainerSpells_Character.hideLearnedRecipes = button:GetChecked() and true or false end
         NotifyChange()
     end)
+    if hideEvents then
+        hideEvents:SetScript("OnClick", function(button)
+            if TrainerSpells_Character then TrainerSpells_Character.hideInactiveEventRecipes = button:GetChecked() and true or false end
+            if TrainerSpells.RefreshRecipeMapPins then TrainerSpells:RefreshRecipeMapPins() end
+            NotifyChange()
+        end)
+    end
     if dropdown then
         local function SelectGrouping(mode)
             if TrainerSpells_Character then TrainerSpells_Character.recipeGrouping = mode end
@@ -951,6 +976,21 @@ function recipeGrouping.FilterHiddenLearned(groups)
     return hadLearned
 end
 
+function recipeGrouping.ApplyEventFilter(groups)
+    if not TrainerSpells.GetRecipeEventKey then return end
+    for _, name in ipairs({"available", "soon", "higher", "missingTalents", "ignored", "known"}) do
+        local list = groups[name]
+        if type(list) == "table" then
+            local kept = {}
+            for _, entry in ipairs(list) do
+                entry.eventKey = TrainerSpells:GetRecipeEventKey(entry)
+                if name == "known" or not TrainerSpells:IsRecipeEventHidden(entry.eventKey) then table.insert(kept, entry) end
+            end
+            groups[name] = kept
+        end
+    end
+end
+
 function TrainerSpells:BuildProfessionViewItems(viewMode, searchText, professionKey, skillLineName, currentSkill)
     searchText = (searchText or ""):lower()
     local items = {}
@@ -963,6 +1003,7 @@ function TrainerSpells:BuildProfessionViewItems(viewMode, searchText, profession
         if data and next(data) then
             local groups = TrainerSpells:ClassifyEntries(data, searchText, currentSkill, true, professionKey)
             MarkProfessionEntries(groups, professionKey, true)
+            recipeGrouping.ApplyEventFilter(groups)
             hadLearned = recipeGrouping.FilterHiddenLearned(groups)
             local grouping = TrainerSpells:GetRecipeGrouping()
             if grouping ~= "skill" then
@@ -1030,6 +1071,7 @@ function TrainerSpells:BuildProfessionViewItemsAsync(viewMode, searchText, profe
         end
         MarkProfessionEntries(groups, professionKey, isRecipes)
         if professionKey and not isRecipes then professionPicker.MoveLearnedRanks(groups, professionKey) end
+        if isRecipes then recipeGrouping.ApplyEventFilter(groups) end
         local hadLearned = recipeGrouping.FilterHiddenLearned(groups)
         if isRecipes then
             if grouping ~= "skill" then

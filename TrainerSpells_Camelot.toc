@@ -90,6 +90,7 @@ core\Settings.lua
 core\PetNames.lua
 core\BuiltinMerge.lua
 core\RecipeKnowledge.lua
+core\RecipeEvents.lua
 core\RecipeNameplates.lua
 core\RecipeMapPins.lua
 core\TrainerCapture.lua
@@ -111,6 +112,8 @@ data\forever\Mounts.lua
 ui\Mounts.lua
 ui\ClassTrainers.lua
 ui\Profession.lua
+data\forever\SkillColors.lua
+ui\SkillBar.lua
 ui\HunterBeasts.lua
 ui\HunterBeastsExtras.lua
 ui\Spellbook.lua

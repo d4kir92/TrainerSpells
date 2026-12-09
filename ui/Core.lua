@@ -1698,7 +1698,9 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
             sourceFS:ClearAllPoints()
             sourceFS:SetPoint("RIGHT", levelFS, "LEFT", -8, 0)
             sourceFS:SetWidth(math.max(80, math.min(150, (rowFrame:GetWidth() or 420) * 0.32)))
-            sourceFS:SetText("|cffaaaaaa" .. entry.source .. "|r")
+            local eventName = entry.eventKey and TrainerSpells.GetRecipeEventName and TrainerSpells:GetRecipeEventName(entry.eventKey)
+            local eventColor = eventName and TrainerSpells:IsRecipeEventKnownActive(entry.eventKey) and "|cff40ff40" or "|cffff8040"
+            sourceFS:SetText((eventName and (eventColor .. "[" .. eventName .. "]|r ") or "") .. "|cffaaaaaa" .. entry.source .. "|r")
             sourceFS:Show()
             nameFS:ClearAllPoints()
             nameFS:SetPoint("LEFT", icon, "RIGHT", 6, 0)
@@ -1788,6 +1790,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 if entry.source then GameTooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. entry.source, 0.9, 0.9, 0.9, true) end
             end
 
+            local eventHint = entry.eventKey and TrainerSpells.GetRecipeEventHint and TrainerSpells:GetRecipeEventHint(entry.eventKey)
+            if eventHint then GameTooltip:AddLine(eventHint, 1, 1, 1, true) end
             if entry.details then GameTooltip:AddLine(entry.details, 1, 1, 1, true) end
             GameTooltip:Show()
         end)

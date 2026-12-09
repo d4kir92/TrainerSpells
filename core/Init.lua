@@ -28,6 +28,7 @@ TrainerSpells_Character.rowHeight = TrainerSpells_Character.rowHeight or 32
 TrainerSpells_Character.weaponGrouping = TrainerSpells_Character.weaponGrouping or "weapon"
 TrainerSpells_Character.recipeGrouping = TrainerSpells_Character.recipeGrouping or "skill"
 if TrainerSpells_Character.hideLearnedRecipes == nil then TrainerSpells_Character.hideLearnedRecipes = true end
+if TrainerSpells_Character.hideInactiveEventRecipes == nil then TrainerSpells_Character.hideInactiveEventRecipes = true end
 if TrainerSpells_Character.hideLowerProfessionTrainers == nil then TrainerSpells_Character.hideLowerProfessionTrainers = true end
 if TrainerSpells_Character.hideLearnedWeaponSkills == nil then TrainerSpells_Character.hideLearnedWeaponSkills = true end
 if TrainerSpells_Character.hideLearnedMounts == nil then TrainerSpells_Character.hideLearnedMounts = true end
