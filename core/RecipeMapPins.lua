@@ -13,6 +13,7 @@ local RMP = {
 	pending = false,
 	registered = false,
 	shownTooltips = setmetatable({}, {__mode = "k"}),
+	nameColors = {},
 }
 
 function RMP.IsSecret(value)
@@ -225,8 +226,30 @@ function RMP.ResolveRecipeDisplay(recipe)
 	return name, icon
 end
 
+function RMP.GetRecipeNameColor(spellID, name)
+	local cached = RMP.nameColors[spellID]
+	if cached then return cached end
+	if not C_TooltipInfo or not C_TooltipInfo.GetSpellByID or type(spellID) ~= "number" then return nil end
+	local ok, data = pcall(C_TooltipInfo.GetSpellByID, spellID)
+	if not ok or type(data) ~= "table" or type(data.lines) ~= "table" then return nil end
+	for index = 2, #data.lines do
+		local line = data.lines[index]
+		local color = line and line.leftText == name and line.leftColor
+		if type(color) == "table" and type(color.r) == "number" and type(color.g) == "number" and type(color.b) == "number" then
+			cached = string.format("|cff%02x%02x%02x", math.floor(color.r * 255 + 0.5), math.floor(color.g * 255 + 0.5), math.floor(color.b * 255 + 0.5))
+			RMP.nameColors[spellID] = cached
+
+			return cached
+		end
+	end
+
+	return nil
+end
+
 function RMP.FormatRecipeLine(recipe)
 	local name, icon = RMP.ResolveRecipeDisplay(recipe)
+	local nameColor = RMP.GetRecipeNameColor(recipe.spellID, name)
+	if nameColor then name = nameColor .. name .. "|r" end
 	local profName = TrainerSpells.GetProfessionName and TrainerSpells:GetProfessionName(recipe.profession) or recipe.profession
 	local reqSkill = recipe.requiredSkill or 0
 	local skill = RMP.owned[recipe.profession] or 0

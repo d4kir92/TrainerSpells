@@ -148,8 +148,23 @@ function TrainerSpells:GetSavedCharacterProfessions()
     return record and record.professions or nil
 end
 
-function TrainerSpells:IsRecipeKnown(spellID, professionKey, savedProfessions)
-    if type(spellID) ~= "number" then return false end
+local recipeTwinsByName
+local function GetRecipeTwins(name)
+    if not recipeTwinsByName then
+        recipeTwinsByName = {}
+        for recipeID in pairs(TrainerSpells.SkillColorData or {}) do
+            local recipeName = TrainerSpells:GetSpellInfo(recipeID)
+            if recipeName and recipeName ~= "" then
+                local list = recipeTwinsByName[recipeName] or {}
+                recipeTwinsByName[recipeName] = list
+                table.insert(list, recipeID)
+            end
+        end
+    end
+    return recipeTwinsByName[name]
+end
+
+local function IsRecipeIDKnown(spellID, savedRecipes)
     if C_TradeSkillUI and C_TradeSkillUI.GetRecipeInfo then
         local ok, info = pcall(C_TradeSkillUI.GetRecipeInfo, spellID)
         if ok and type(info) == "table" and info.learned == true then return true end
@@ -157,9 +172,20 @@ function TrainerSpells:IsRecipeKnown(spellID, professionKey, savedProfessions)
     if IsPlayerSpell and IsPlayerSpell(spellID) then return true end
     if C_SpellBook and C_SpellBook.IsSpellKnown and C_SpellBook.IsSpellKnown(spellID) then return true end
     if IsSpellKnown and IsSpellKnown(spellID) then return true end
+    return savedRecipes ~= nil and savedRecipes[spellID] ~= nil
+end
+
+function TrainerSpells:IsRecipeKnown(spellID, professionKey, savedProfessions)
+    if type(spellID) ~= "number" then return false end
     savedProfessions = savedProfessions or self:GetSavedCharacterProfessions()
     local savedProf = professionKey and savedProfessions and savedProfessions[professionKey]
-    if savedProf and savedProf.recipes and savedProf.recipes[spellID] then return true end
+    local savedRecipes = savedProf and type(savedProf.recipes) == "table" and savedProf.recipes or nil
+    if IsRecipeIDKnown(spellID, savedRecipes) then return true end
+    local name = self:GetSpellInfo(spellID)
+    if not name or name == "" then return false end
+    for _, twinID in ipairs(GetRecipeTwins(name) or {}) do
+        if twinID ~= spellID and IsRecipeIDKnown(twinID, savedRecipes) then return true end
+    end
     return false
 end
 
