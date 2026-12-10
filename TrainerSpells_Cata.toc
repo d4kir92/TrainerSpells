@@ -140,6 +140,7 @@ ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
 data\cata\SkillColors.lua
+data\cata\RecipeQuality.lua
 ui\SkillBar.lua
 data\cata\Mounts.lua
 ui\Mounts.lua

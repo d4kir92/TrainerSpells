@@ -113,6 +113,7 @@ ui\Mounts.lua
 ui\ClassTrainers.lua
 ui\Profession.lua
 data\forever\SkillColors.lua
+data\forever\RecipeQuality.lua
 ui\SkillBar.lua
 ui\HunterBeasts.lua
 ui\HunterBeastsExtras.lua

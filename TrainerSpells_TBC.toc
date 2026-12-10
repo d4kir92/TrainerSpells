@@ -117,6 +117,7 @@ ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
 data\tbc\SkillColors.lua
+data\tbc\RecipeQuality.lua
 ui\SkillBar.lua
 ui\WeaponSkills.lua
 data\tbc\Mounts.lua

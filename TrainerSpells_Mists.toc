@@ -139,6 +139,7 @@ ui\ClassList.lua
 ui\TrainerLocations.lua
 ui\Profession.lua
 data\mists\SkillColors.lua
+data\mists\RecipeQuality.lua
 ui\SkillBar.lua
 data\mists\Mounts.lua
 ui\Mounts.lua

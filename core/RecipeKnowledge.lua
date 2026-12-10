@@ -148,6 +148,17 @@ function TrainerSpells:GetSavedCharacterProfessions()
     return record and record.professions or nil
 end
 
+function TrainerSpells:GetRecipeQualityColor(spellID)
+    local quality = self.RecipeQualityData and self.RecipeQualityData[spellID]
+    if quality == nil then return nil end
+    local color = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
+    if color and color.hex then return color.hex end
+    local getColor = C_Item and C_Item.GetItemQualityColor or GetItemQualityColor
+    local _, _, _, hex = getColor and getColor(quality)
+    if type(hex) == "string" and hex ~= "" then return "|c" .. hex end
+    return nil
+end
+
 local recipeTwinsByName
 local function GetRecipeTwins(name)
     if not recipeTwinsByName then
