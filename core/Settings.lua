@@ -56,6 +56,7 @@ function TrainerSpells:RefreshLanguage()
 
     if self.WhatsNew then self.WhatsNew:RefreshLanguage() end
     if self.UpdateRecipeMapPinsLanguage then self:UpdateRecipeMapPinsLanguage() end
+    if self.SkillBar and self.SkillBar.Refresh then self.SkillBar.Refresh() end
     if TrainerSpells_Refresh then TrainerSpells_Refresh() end
     if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
 end
@@ -413,6 +414,89 @@ function TrainerSpells:GetSettingsWindow()
             for _, checkbox in ipairs(children) do
                 win:AddRequirement(checkbox, addonTab)
                 win:AddRequirement(checkbox, compendiumTab)
+            end
+
+            if category.key == "professions" and self.CraftPricing then
+                local pricing = self.CraftPricing
+                local blocked = pricing.IsSkillUpForeverLoaded()
+                local skillHeader = win:AddCategory({
+                    label = "LID_SETTINGS_SKILLUP",
+                    key = "professions_skillup",
+                    sub = true,
+                    desc = blocked and "LID_SKILLUP_FOREVER_CONFLICT" or nil,
+                    added = "2026-12-10"
+                })
+                if blocked and skillHeader and skillHeader.Desc then skillHeader.Desc:SetTextColor(1, 0.65, 0.2) end
+
+                local function RefreshSkillUI()
+                    win:UpdateDependencies()
+                    if self.SkillBar and self.SkillBar.Refresh then self.SkillBar.Refresh() end
+                end
+
+                local listBox = win:AddCheckbox({
+                    label = "LID_SETTINGS_SKILLUP_LIST",
+                    tooltip = blocked and "LID_SKILLUP_FOREVER_CONFLICT" or "LID_SETTINGS_SKILLUP_LIST_DESC",
+                    added = "2026-12-10",
+                    value = not blocked and TrainerSpells_Character.skillUpList ~= false,
+                    func = function(value)
+                        TrainerSpells_Character.skillUpList = value
+                        RefreshSkillUI()
+                    end
+                })
+
+                local detailBox = win:AddCheckbox({
+                    label = "LID_SETTINGS_SKILLUP_DETAIL",
+                    tooltip = blocked and "LID_SKILLUP_FOREVER_CONFLICT" or "LID_SETTINGS_SKILLUP_DETAIL_DESC",
+                    added = "2026-12-10",
+                    value = not blocked and TrainerSpells_Character.skillUpDetail ~= false,
+                    func = function(value)
+                        TrainerSpells_Character.skillUpDetail = value
+                        RefreshSkillUI()
+                    end
+                })
+
+                if listBox.SetMotionScriptsWhileDisabled then listBox:SetMotionScriptsWhileDisabled(true) end
+                if detailBox.SetMotionScriptsWhileDisabled then detailBox:SetMotionScriptsWhileDisabled(true) end
+
+                local priceSourceDropdown = win:AddDropdown({
+                    label = "LID_SETTINGS_CRAFT_PRICESOURCE",
+                    added = "2026-12-10",
+                    value = pricing.GetPriceSourceMode(),
+                    choices = {
+                        {
+                            value = "auto",
+                            label = "LID_SETTINGS_PRICESOURCE_AUTO"
+                        },
+                        {
+                            value = "tsm",
+                            label = "LID_SETTINGS_PRICESOURCE_TSM"
+                        },
+                        {
+                            value = "auctionator",
+                            label = "LID_SETTINGS_PRICESOURCE_AUCTIONATOR"
+                        }
+                    },
+                    func = function(value)
+                        TrainerSpells_Character.craftPriceSource = value
+                        if self.SkillBar and self.SkillBar.Refresh then self.SkillBar.Refresh() end
+                    end
+                })
+
+                win:AddDependency(listBox, function()
+                    local isBlocked = pricing.IsSkillUpForeverLoaded()
+                    if isBlocked then listBox:SetChecked(false) end
+                    return not isBlocked
+                end, 0)
+
+                win:AddDependency(detailBox, function()
+                    local isBlocked = pricing.IsSkillUpForeverLoaded()
+                    if isBlocked then detailBox:SetChecked(false) end
+                    return not isBlocked
+                end, 0)
+
+                win:AddDependency(priceSourceDropdown, function()
+                    return not pricing.IsSkillUpForeverLoaded() and (TrainerSpells_Character.skillUpList ~= false or TrainerSpells_Character.skillUpDetail ~= false)
+                end, 0)
             end
         end
 

@@ -24,7 +24,7 @@
 ## Category-ruRU: Интерфейс пользователя
 ## Category-zhCN: 用户界面
 ## Category-zhTW: 使用者介面
-## OptionalDeps: AzerothCompendium, MapUtils
+## OptionalDeps: AzerothCompendium, MapUtils, Auctionator, TradeSkillMaster, SkillUpForever
 ## DefaultState: enabled
 ## SavedVariables: TrainerSpells_Global, TrainerSpells_Data, TrainerSpells_PetData, TrainerSpells_PetTrainerData, TrainerSpells_ProfessionData, TrainerSpells_IgnoredProfessions
 ## SavedVariablesPerCharacter: TrainerSpells_Character, TrainerSpells_Ignored, TrainerSpells_IgnoredNames
@@ -119,6 +119,7 @@ data\mists\CookingRecipes.lua
 
 core\Init.lua
 core\Pricing.lua
+core\CraftPricing.lua
 core\Settings.lua
 core\PetNames.lua
 core\BuiltinMerge.lua

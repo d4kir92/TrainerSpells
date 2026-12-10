@@ -316,9 +316,13 @@ local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
     local classHint = classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(classReq) or nil
     local missing = {}
     local professionKey = recipeID and GetRecipeProfession(recipeID, itemSubclassID) or nil
+    local playerSkill
     if recipeID and professionKey then
         local currentKey, _, currentRealm = TrainerSpells:GetPlayerCharacterKey()
         local isForever = TrainerSpells:IsForever()
+        local currentChar = currentKey and TrainerSpells_Global.characters[currentKey]
+        local currentProf = currentChar and currentChar.professions and currentChar.professions[professionKey]
+        if currentProf and tonumber(currentProf.skillLevel) then playerSkill = tonumber(currentProf.skillLevel) end
         for characterKey, character in pairs(TrainerSpells_Global.characters) do
             if not isForever or character.name and character.name:find(" ", 1, true) then
                 local profession = character.professions and character.professions[professionKey]
@@ -330,12 +334,17 @@ local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
         end
     end
 
-    if not classHint and #missing == 0 then return end
-    tooltip:AddLine(" ")
-    if classHint then tooltip:AddLine(classHint, 1, 1, 1, true) end
-    if #missing > 0 then
-        table.sort(missing)
-        tooltip:AddLine(TrainerSpells:Trans("LID_RECIPE_NOT_LEARNED_BY") .. ": " .. table.concat(missing, ", "), 1, 0.82, 0, true)
+    if classHint or #missing > 0 then
+        tooltip:AddLine(" ")
+        if classHint then tooltip:AddLine(classHint, 1, 1, 1, true) end
+        if #missing > 0 then
+            table.sort(missing)
+            tooltip:AddLine(TrainerSpells:Trans("LID_RECIPE_NOT_LEARNED_BY") .. ": " .. table.concat(missing, ", "), 1, 0.82, 0, true)
+        end
+    end
+
+    if recipeID and TrainerSpells.SkillBar and TrainerSpells.SkillBar.AppendRecipeItemTooltip then
+        TrainerSpells.SkillBar.AppendRecipeItemTooltip(tooltip, recipeID, playerSkill)
     end
 end
 
