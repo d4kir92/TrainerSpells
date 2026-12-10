@@ -21,11 +21,13 @@ local SkillBar = {
         trivial = 4,
     },
     trackHeight = 10,
-    barHeight = 36,
+    barHeight = 26,
+    tooltipBarHeight = 36,
     rightPadding = 30,
     forms = {},
     hookedForms = {},
     hookedHosts = {},
+    tooltipBars = {},
     evalCache = {},
 }
 TrainerSpells.SkillBar = SkillBar
@@ -224,11 +226,155 @@ function SkillBar.AppendTooltipDetails(tooltip, values, skill, evalResult, addLe
     end
 end
 
+function SkillBar.GetTooltipBar(tooltip)
+    local bar = SkillBar.tooltipBars[tooltip]
+    if bar then return bar end
+    bar = SkillBar.Create(tooltip, true, true)
+    bar:SetFrameLevel((tooltip:GetFrameLevel() or 1) + 2)
+    SkillBar.tooltipBars[tooltip] = bar
+    local function ClearTooltipBar(self)
+        self.tsSkillAttached = nil
+        bar:Hide()
+    end
+
+    if tooltip:HasScript("OnTooltipCleared") then tooltip:HookScript("OnTooltipCleared", ClearTooltipBar) end
+    tooltip:HookScript("OnHide", ClearTooltipBar)
+    return bar
+end
+
+function SkillBar.FitTooltipBar(tooltip, bar)
+    if not tooltip or not bar or not tooltip:IsShown() or not bar:IsShown() then return end
+    local width = math.floor((tooltip:GetWidth() or 260) - 24)
+    if width < 160 then width = 160 end
+    bar:SetWidth(width)
+    SkillBar.Layout(bar)
+end
+
+function SkillBar.AttachTooltipBar(tooltip, spellID, skill, values, evalResult, reshow)
+    if not tooltip or not values or tooltip.tsSkillAttached then return end
+    tooltip.tsSkillAttached = true
+    tooltip:AddLine(" ")
+    local startLine = (tooltip.NumLines and tooltip:NumLines() or 0) + 1
+    tooltip:AddLine(" ")
+    tooltip:AddLine(" ")
+    tooltip:AddLine(" ")
+    local chance, colorIndex
+    if skill then chance, colorIndex = SkillBar.GetChance(values[1], values[2], values[3], values[4], skill) end
+    if chance and colorIndex then
+        local color = SkillBar.colors[colorIndex]
+        tooltip:AddLine(TrainerSpells:Trans("LID_SKILLBAR_CHANCE_LINE"):format(chance), color[1], color[2], color[3])
+    end
+
+    local pricing = TrainerSpells.CraftPricing
+    if pricing and type(evalResult) == "table" then
+        local hasPrices = evalResult.reagentTotal or evalResult.vendorSellTotal or evalResult.ahSellTotal or evalResult.soldPerDay
+        if hasPrices then
+            tooltip:AddLine(" ")
+            if evalResult.reagentTotal then tooltip:AddDoubleLine(TrainerSpells:Trans("LID_SKILLBAR_REAGENTS"), pricing.FormatMoney(evalResult.reagentTotal), 1, 0.82, 0, 1, 1, 1) end
+            if evalResult.vendorSellTotal then
+                local profit = evalResult.perSkill and evalResult.vendorProfitPerSkill or evalResult.vendorProfit
+                local right = pricing.FormatMoney(evalResult.vendorSellTotal) .. SkillBar.FormatProfitTag(profit, evalResult.perSkill)
+                tooltip:AddDoubleLine(TrainerSpells:Trans("LID_SKILLBAR_VENDOR_SELL"), right, 1, 0.82, 0, 1, 1, 1)
+            end
+
+            if evalResult.ahSellTotal then
+                local profit = evalResult.perSkill and evalResult.ahProfitPerSkill or evalResult.ahProfit
+                local right = pricing.FormatMoney(evalResult.ahSellTotal) .. SkillBar.FormatProfitTag(profit, evalResult.perSkill)
+                tooltip:AddDoubleLine(TrainerSpells:Trans("LID_SKILLBAR_AH_PRICE"), right, 1, 0.82, 0, 1, 1, 1)
+            end
+
+            if evalResult.soldPerDay then
+                tooltip:AddDoubleLine(TrainerSpells:Trans("LID_SKILLBAR_TSM_SOLD_PER_DAY"), ("%.2f"):format(evalResult.soldPerDay), 1, 0.82, 0, 1, 1, 1)
+            end
+        end
+    end
+
+    if reshow and tooltip.Show then tooltip:Show() end
+    local tipName = tooltip.GetName and tooltip:GetName()
+    local anchorLine = tipName and _G[tipName .. "TextLeft" .. startLine] or nil
+    local bar = SkillBar.GetTooltipBar(tooltip)
+    bar:ClearAllPoints()
+    if anchorLine then
+        bar:SetPoint("TOPLEFT", anchorLine, "TOPLEFT", 0, -2)
+    else
+        bar:SetPoint("BOTTOMLEFT", tooltip, "BOTTOMLEFT", 12, 26)
+    end
+
+    bar:SetWidth(math.max(180, math.floor((tooltip:GetWidth() or 260) - 24)))
+    SkillBar.SetRecipe(bar, spellID, skill)
+    if C_Timer and C_Timer.After then C_Timer.After(0, function() SkillBar.FitTooltipBar(tooltip, bar) end) end
+end
+
 function SkillBar.AppendRecipeItemTooltip(tooltip, spellID, skill)
     if not SkillBar.IsDetailEnabled() or not tooltip or not spellID then return end
     local orange, yellow, green, grey = SkillBar.Decode(spellID)
     if not orange then return end
-    SkillBar.AppendTooltipDetails(tooltip, {orange, yellow, green, grey}, tonumber(skill), nil, true)
+    SkillBar.AttachTooltipBar(tooltip, spellID, tonumber(skill), {orange, yellow, green, grey}, nil, false)
+end
+
+function SkillBar.AttachOutputTooltip(tooltip, recipeID, reshow)
+    if not SkillBar.IsDetailEnabled() or not tooltip or tooltip.tsSkillAttached then return end
+    local bar
+    if not recipeID then
+        local owner = tooltip.GetOwner and tooltip:GetOwner()
+        if owner then
+            for form, formBar in pairs(SkillBar.forms) do
+                if form.OutputIcon == owner and formBar and formBar.values then
+                    bar = formBar
+                    recipeID = formBar.recipeContext and formBar.recipeContext.recipeID or nil
+                    break
+                end
+            end
+
+            if not bar and owner == _G["TradeSkillSkillIcon"] and SkillBar.classicBar and SkillBar.classicBar.values then
+                bar = SkillBar.classicBar
+                recipeID = bar.recipeContext and bar.recipeContext.recipeID or nil
+            end
+        end
+    end
+
+    if not recipeID then return end
+    local orange, yellow, green, grey = SkillBar.Decode(recipeID)
+    if not orange then return end
+    local values = {orange, yellow, green, grey}
+    local skill = bar and bar.skill or SkillBar.GetModernSkill() or (GetTradeSkillLine and select(2, GetTradeSkillLine()) or nil)
+    local chance = skill and SkillBar.GetChance(orange, yellow, green, grey, skill) or nil
+    local context = bar and bar.recipeContext or {recipeID = recipeID, skill = skill, isClassic = false}
+    local _, evalResult = SkillBar.EvaluateContext(context, chance)
+    SkillBar.AttachTooltipBar(tooltip, recipeID, skill, values, evalResult, reshow)
+end
+
+function SkillBar.HookGameTooltip()
+    if SkillBar.gameTooltipHooked or not GameTooltip then return end
+    SkillBar.gameTooltipHooked = true
+    if type(GameTooltip.SetRecipeResultItem) == "function" then
+        hooksecurefunc(GameTooltip, "SetRecipeResultItem", function(tooltip, recipeID)
+            SkillBar.AttachOutputTooltip(tooltip, tonumber(recipeID), true)
+        end)
+    end
+
+    if type(GameTooltip.SetRecipeResultItemForOrder) == "function" then
+        hooksecurefunc(GameTooltip, "SetRecipeResultItemForOrder", function(tooltip, recipeID)
+            SkillBar.AttachOutputTooltip(tooltip, tonumber(recipeID), true)
+        end)
+    end
+
+    if type(GameTooltip.SetTradeSkillItem) == "function" then
+        hooksecurefunc(GameTooltip, "SetTradeSkillItem", function(tooltip, skillIndex, reagentIndex)
+            if reagentIndex ~= nil then return end
+            SkillBar.AttachOutputTooltip(tooltip, SkillBar.GetClassicSpellID(skillIndex), true)
+        end)
+    end
+
+    if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
+        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip)
+            if tooltip == GameTooltip then SkillBar.AttachOutputTooltip(tooltip, nil, false) end
+        end)
+    elseif GameTooltip:HasScript("OnTooltipSetItem") then
+        GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
+            SkillBar.AttachOutputTooltip(tooltip, nil, false)
+        end)
+    end
 end
 
 function SkillBar.EvaluateContext(context, chance)
@@ -274,9 +420,9 @@ function SkillBar.ApplyGradient(texture, color)
     texture:SetVertexColor(r, g, b)
 end
 
-function SkillBar.Create(parent, nonInteractive)
+function SkillBar.Create(parent, nonInteractive, showYou)
     local bar = CreateFrame("Frame", nil, parent)
-    bar:SetHeight(SkillBar.barHeight)
+    bar:SetHeight(showYou and SkillBar.tooltipBarHeight or SkillBar.barHeight)
     bar.track = CreateFrame("Frame", nil, bar)
     bar.track:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
     bar.track:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, 0)
@@ -319,9 +465,11 @@ function SkillBar.Create(parent, nonInteractive)
     bar.marker:SetSize(2, SkillBar.trackHeight + 4)
     bar.markerShade:SetPoint("TOPLEFT", bar.marker, "TOPLEFT", -1, 1)
     bar.markerShade:SetPoint("BOTTOMRIGHT", bar.marker, "BOTTOMRIGHT", 1, -1)
-    bar.youLabel = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    bar.youLabel:SetTextColor(0.85, 0.85, 0.85)
-    bar.youLabel:Hide()
+    if showYou then
+        bar.youLabel = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        bar.youLabel:SetTextColor(0.85, 0.85, 0.85)
+        bar.youLabel:Hide()
+    end
     if not nonInteractive then
         bar:EnableMouse(true)
         bar:SetScript("OnEnter", SkillBar.ShowTooltip)
@@ -379,7 +527,7 @@ function SkillBar.GetRecipeTooltip()
     tip.subtitle = tip:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     tip.subtitle:SetJustifyH("LEFT")
     tip.subtitle:SetTextColor(0.75, 0.75, 0.75)
-    tip.bar = SkillBar.Create(tip, true)
+    tip.bar = SkillBar.Create(tip, true, true)
     tip.chanceLine = tip:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     tip.chanceLine:SetJustifyH("LEFT")
     tip.descLine = tip:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -522,7 +670,7 @@ function SkillBar.ShowRecipeTooltip(button)
         tip.bar:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
         tip.bar:SetWidth(contentW)
         SkillBar.SetRecipe(tip.bar, context.recipeID, context.skill, context)
-        y = y - SkillBar.barHeight - 4
+        y = y - SkillBar.tooltipBarHeight - 4
     else
         tip.subtitle:Hide()
         tip.bar:Hide()
@@ -759,21 +907,6 @@ function SkillBar.FitSchematicLater(form)
     if C_Timer and C_Timer.After then C_Timer.After(0, function() SkillBar.FitSchematic(form) end) end
 end
 
-function SkillBar.HookOutputIcon(form)
-    local icon = form and form.OutputIcon
-    if not icon or icon.tsSkillTooltipHooked then return end
-    icon.tsSkillTooltipHooked = true
-    icon:HookScript("OnEnter", function()
-        if not SkillBar.IsDetailEnabled() or not GameTooltip or not GameTooltip:IsShown() then return end
-        local bar = SkillBar.forms[form]
-        if not bar or not bar.values then return end
-        local chance = bar.skill and SkillBar.GetChance(bar.values[1], bar.values[2], bar.values[3], bar.values[4], bar.skill) or nil
-        local _, evalResult = SkillBar.EvaluateContext(bar.recipeContext, chance)
-        SkillBar.AppendTooltipDetails(GameTooltip, bar.values, bar.skill, evalResult, true)
-        GameTooltip:Show()
-    end)
-end
-
 function SkillBar.RestoreSchematicTools(form, bar)
     local anchor = bar and bar.origToolsAnchor
     if anchor and form and form.RequiredTools then
@@ -784,7 +917,7 @@ end
 
 function SkillBar.UpdateSchematic(form)
     local bar = SkillBar.forms[form]
-    SkillBar.HookOutputIcon(form)
+    SkillBar.HookGameTooltip()
     if not SkillBar.IsDetailEnabled() then
         if bar then
             bar:Hide()
@@ -850,26 +983,11 @@ function SkillBar.GetClassicSpellID(index)
     return tonumber(link:match("enchant:(%d+)") or link:match("spell:(%d+)"))
 end
 
-function SkillBar.HookClassicOutputIcon()
-    local icon = _G["TradeSkillSkillIcon"]
-    if not icon or icon.tsSkillTooltipHooked then return end
-    icon.tsSkillTooltipHooked = true
-    icon:HookScript("OnEnter", function()
-        if not SkillBar.IsDetailEnabled() or not GameTooltip or not GameTooltip:IsShown() then return end
-        local bar = SkillBar.classicBar
-        if not bar or not bar.values then return end
-        local chance = bar.skill and SkillBar.GetChance(bar.values[1], bar.values[2], bar.values[3], bar.values[4], bar.skill) or nil
-        local _, evalResult = SkillBar.EvaluateContext(bar.recipeContext, chance)
-        SkillBar.AppendTooltipDetails(GameTooltip, bar.values, bar.skill, evalResult, true)
-        GameTooltip:Show()
-    end)
-end
-
 function SkillBar.UpdateClassic(index)
     local label = _G["TradeSkillReagentLabel"]
     local parent = _G["TradeSkillDetailScrollChildFrame"]
     if not label or not parent then return end
-    SkillBar.HookClassicOutputIcon()
+    SkillBar.HookGameTooltip()
     local bar = SkillBar.classicBar
     if not SkillBar.IsDetailEnabled() then
         if bar then
@@ -1032,6 +1150,7 @@ frame:SetScript("OnEvent", function(_, event)
 end)
 
 if TrainerSpells.CraftPricing then TrainerSpells.CraftPricing.RegisterPriceCallbacks(SkillBar.ScheduleRefresh) end
+SkillBar.HookGameTooltip()
 SkillBar.HookSchematicForms()
 SkillBar.HookModernList()
 SkillBar.HookClassic()
