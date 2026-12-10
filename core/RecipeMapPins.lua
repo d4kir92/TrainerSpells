@@ -8,6 +8,7 @@ local RMP = {
 	byNpc = nil,
 	indexFaction = nil,
 	indexRace = nil,
+	indexClass = nil,
 	owned = {},
 	ownedDirty = true,
 	pending = false,
@@ -40,6 +41,17 @@ function RMP.RaceMatches(race, playerRace)
 	return false
 end
 
+function RMP.ClassMatches(classReq, playerClass)
+	if TrainerSpells.ClassMatches then return TrainerSpells:ClassMatches(classReq, playerClass) end
+	if not classReq or not playerClass then return true end
+	if type(classReq) ~= "table" then return classReq == playerClass end
+	for _, token in ipairs(classReq) do
+		if token == playerClass then return true end
+	end
+
+	return false
+end
+
 function RMP.GetLocationKind(loc)
 	if loc.questID then return "quest" end
 	if loc.taught then return "taught" end
@@ -48,7 +60,7 @@ function RMP.GetLocationKind(loc)
 	return "vendor"
 end
 
-function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon, eventKey)
+function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq)
 	if loc.drop or loc.worldDrop then return end
 	local mapID = tonumber(loc.uiMapID)
 	local x, y = tonumber(loc.x), tonumber(loc.y)
@@ -85,11 +97,12 @@ function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon
 			requiredSkill = tonumber(requiredSkill) or 0,
 			icon = icon,
 			eventKey = eventKey,
+			classReq = classReq,
 		})
 	end
 end
 
-function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon, eventKey)
+function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq)
 	if loc.worldDrop then return end
 	local npcID = tonumber(loc.npcID)
 	if not npcID then return end
@@ -107,18 +120,20 @@ function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon
 			requiredSkill = tonumber(requiredSkill) or 0,
 			icon = icon,
 			eventKey = eventKey,
+			classReq = classReq,
 		})
 	end
 end
 
-function RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerRace)
+function RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerRace, playerClass)
 	if type(data) ~= "table" or type(data.sourceLocations) ~= "table" then return end
-	if not RMP.FactionMatches(data.faction, playerFaction) or not RMP.RaceMatches(data.race, playerRace) then return end
+	if not RMP.FactionMatches(data.faction, playerFaction) or not RMP.RaceMatches(data.race, playerRace) or not RMP.ClassMatches(data.class, playerClass) then return end
 	local eventKey = TrainerSpells.GetRecipeEventKey and TrainerSpells:GetRecipeEventKey(data) or nil
 	for _, loc in ipairs(data.sourceLocations) do
-		if type(loc) == "table" and RMP.FactionMatches(loc.faction, playerFaction) then
-			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon, eventKey)
-			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon, eventKey)
+		if type(loc) == "table" and RMP.FactionMatches(loc.faction, playerFaction) and RMP.ClassMatches(loc.class, playerClass) then
+			local classReq = loc.class or data.class
+			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq)
+			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq)
 		end
 	end
 end
@@ -126,13 +141,14 @@ end
 function RMP.BuildIndexes()
 	local playerFaction = TrainerSpells.GetPlayerFaction and TrainerSpells:GetPlayerFaction() or nil
 	local playerRace = TrainerSpells.GetPlayerRace and TrainerSpells:GetPlayerRace() or nil
-	if RMP.byMap ~= nil and RMP.byNpc ~= nil and RMP.indexFaction == playerFaction and RMP.indexRace == playerRace then return RMP.byMap, RMP.byNpc end
+	local playerClass = TrainerSpells.GetPlayerClass and TrainerSpells:GetPlayerClass() or nil
+	if RMP.byMap ~= nil and RMP.byNpc ~= nil and RMP.indexFaction == playerFaction and RMP.indexRace == playerRace and RMP.indexClass == playerClass then return RMP.byMap, RMP.byNpc end
 	local byMap = {}
 	local byNpc = {}
 	for professionKey, skillLevels in pairs(TrainerSpellsBuiltin_ProfessionRecipe or {}) do
 		for requiredSkill, recipes in pairs(skillLevels) do
 			for spellID, data in pairs(recipes) do
-				RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerRace)
+				RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerRace, playerClass)
 			end
 		end
 	end
@@ -141,6 +157,7 @@ function RMP.BuildIndexes()
 	RMP.byNpc = byNpc
 	RMP.indexFaction = playerFaction
 	RMP.indexRace = playerRace
+	RMP.indexClass = playerClass
 
 	return byMap, byNpc
 end
@@ -292,7 +309,10 @@ function RMP.PopulatePinTooltip(tooltip, entry)
 	local total = #data.missing
 	local shown = math.min(total, MAX_PIN_RECIPES)
 	for index = 1, shown do
-		tooltip:AddLine(RMP.FormatRecipeLine(data.missing[index]), 1, 1, 1)
+		local recipe = data.missing[index]
+		tooltip:AddLine(RMP.FormatRecipeLine(recipe), 1, 1, 1)
+		local classHint = recipe.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(recipe.classReq)
+		if classHint then tooltip:AddLine("   " .. classHint, 1, 1, 1, true) end
 	end
 
 	if total > shown then tooltip:AddLine(string.format(TrainerSpells:Trans("LID_RECIPE_MORE"), total - shown), 0.7, 0.7, 0.7) end
@@ -382,7 +402,10 @@ function RMP.AddUnitTooltip(tooltip)
 	local total = #missing
 	local shown = math.min(total, MAX_UNIT_RECIPES)
 	for index = 1, shown do
-		tooltip:AddLine(RMP.FormatRecipeLine(missing[index]), 1, 1, 1)
+		local recipe = missing[index]
+		tooltip:AddLine(RMP.FormatRecipeLine(recipe), 1, 1, 1)
+		local classHint = recipe.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(recipe.classReq)
+		if classHint then tooltip:AddLine("   " .. classHint, 1, 1, 1, true) end
 	end
 
 	if total > shown then tooltip:AddLine(string.format(TrainerSpells:Trans("LID_RECIPE_MORE"), total - shown), 0.7, 0.7, 0.7) end

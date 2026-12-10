@@ -317,6 +317,7 @@ local function AppendBuiltEntry(lvl, key, data, ctx, allEntries, knownMaxRank)
             requires = requires,
             levelReq = levelReq,
             source = resolvedSource,
+            classReq = type(data) == "table" and data.class or nil,
             questReward = type(data) == "table" and data.questReward,
             questStart = type(data) == "table" and data.questStart,
             sourceLocations = resolvedLocations,

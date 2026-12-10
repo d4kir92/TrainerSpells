@@ -7,6 +7,7 @@ local RN = {
     byNpc = nil,
     indexFaction = nil,
     indexRace = nil,
+    indexClass = nil,
     owned = {},
     ownedDirty = true,
     pending = false,
@@ -60,11 +61,22 @@ function RN.RaceMatches(race, playerRace)
     return false
 end
 
-function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction)
+function RN.ClassMatches(classReq, playerClass)
+    if TrainerSpells.ClassMatches then return TrainerSpells:ClassMatches(classReq, playerClass) end
+    if not classReq or not playerClass then return true end
+    if type(classReq) ~= "table" then return classReq == playerClass end
+    for _, token in ipairs(classReq) do
+        if token == playerClass then return true end
+    end
+
+    return false
+end
+
+function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction, playerClass)
     local seenNpc = {}
     for _, loc in ipairs(data.sourceLocations) do
         local npcID = type(loc) == "table" and not loc.worldDrop and loc.npcID or nil
-        if npcID and not seenNpc[npcID] and RN.FactionMatches(loc.faction, playerFaction) then
+        if npcID and not seenNpc[npcID] and RN.FactionMatches(loc.faction, playerFaction) and RN.ClassMatches(loc.class, playerClass) then
             seenNpc[npcID] = true
             local list = byNpc[npcID]
             if list == nil then
@@ -84,13 +96,14 @@ end
 function RN.BuildIndex()
     local playerFaction = TrainerSpells.GetPlayerFaction and TrainerSpells:GetPlayerFaction() or nil
     local playerRace = TrainerSpells.GetPlayerRace and TrainerSpells:GetPlayerRace() or nil
-    if RN.byNpc ~= nil and RN.indexFaction == playerFaction and RN.indexRace == playerRace then return RN.byNpc end
+    local playerClass = TrainerSpells.GetPlayerClass and TrainerSpells:GetPlayerClass() or nil
+    if RN.byNpc ~= nil and RN.indexFaction == playerFaction and RN.indexRace == playerRace and RN.indexClass == playerClass then return RN.byNpc end
     local byNpc = {}
     for professionKey, skillLevels in pairs(TrainerSpellsBuiltin_ProfessionRecipe or {}) do
         for _, recipes in pairs(skillLevels) do
             for spellID, data in pairs(recipes) do
-                if type(data) == "table" and type(data.sourceLocations) == "table" and RN.FactionMatches(data.faction, playerFaction) and RN.RaceMatches(data.race, playerRace) then
-                    RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction)
+                if type(data) == "table" and type(data.sourceLocations) == "table" and RN.FactionMatches(data.faction, playerFaction) and RN.RaceMatches(data.race, playerRace) and RN.ClassMatches(data.class, playerClass) then
+                    RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction, playerClass)
                 end
             end
         end
@@ -99,6 +112,7 @@ function RN.BuildIndex()
     RN.byNpc = byNpc
     RN.indexFaction = playerFaction
     RN.indexRace = playerRace
+    RN.indexClass = playerClass
 
     return byNpc
 end

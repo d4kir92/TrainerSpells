@@ -832,6 +832,8 @@ local function AddSpellTooltipExtra(tooltip, spellID)
         if start and start.uiMapID then tooltip:AddLine(TrainerSpells:Trans("LID_LEFTCLICK_SETWAYPOINT"), 0.2, 1, 0.2) end
     end
     if extra.source then tooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. extra.source, 0.9, 0.9, 0.9, true) end
+    local classHint = extra.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(extra.classReq)
+    if classHint then tooltip:AddLine(classHint, 1, 1, 1, true) end
     if extra.mountEntry and TrainerSpells.AddMountTooltip then TrainerSpells:AddMountTooltip(tooltip, extra.mountEntry) end
     return true
 end
@@ -1740,6 +1742,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                     if locationInfo.questName and locationInfo.npcName then GameTooltip:AddLine(locationInfo.npcName, 1, 0.82, 0) end
                     GameTooltip:AddLine(locationInfo.zoneName or (C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(locationInfo.uiMapID)) or tostring(locationInfo.uiMapID), 1, 1, 1)
                     GameTooltip:AddLine(("%s: %.1f, %.1f"):format(TrainerSpells:Trans("LID_COORDINATES"), locationInfo.x, locationInfo.y), 1, 0.82, 0)
+                    local classHint = (locationInfo.class or entry.classReq) and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(locationInfo.class or entry.classReq)
+                    if classHint then GameTooltip:AddLine(classHint, 1, 1, 1, true) end
                     GameTooltip:AddLine(TrainerSpells:Trans("LID_LEFTCLICK_SETWAYPOINT"), 0.2, 1, 0.2)
                     GameTooltip:Show()
                 end)
@@ -1768,6 +1772,7 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                     cost = entry.cost,
                     priceEntry = entry,
                     source = entry.source,
+                    classReq = entry.classReq,
                     questReward = entry.questReward,
                     questStart = entry.questStart,
                 }
@@ -1788,6 +1793,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 end
 
                 if entry.source then GameTooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. entry.source, 0.9, 0.9, 0.9, true) end
+                local classHint = entry.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(entry.classReq)
+                if classHint then GameTooltip:AddLine(classHint, 1, 1, 1, true) end
             end
 
             local eventHint = entry.eventKey and TrainerSpells.GetRecipeEventHint and TrainerSpells:GetRecipeEventHint(entry.eventKey)

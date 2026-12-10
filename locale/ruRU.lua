@@ -213,6 +213,7 @@ TrainerSpells:AddTrans("ruRU", "LID_RECIPE_TEACHER", "Учитель рецеп�
 TrainerSpells:AddTrans("ruRU", "LID_RECIPE_TOOLTIPS", "Неизученные рецепты в подсказках НИП")
 TrainerSpells:AddTrans("ruRU", "LID_RECIPE_TOOLTIPS_DESC", "Показывает неизученные рецепты для ваших профессий в подсказках НИП, которые их продают, обучают им или роняют.")
 TrainerSpells:AddTrans("ruRU", "LID_RECIPE_VENDOR", "Торговец рецептами")
+TrainerSpells:AddTrans("ruRU", "LID_RECIPE_VENDOR_CLASS_ONLY", "Доступно для покупки только для класса: %s")
 TrainerSpells:AddTrans("ruRU", "LID_ROLE", "Роль")
 TrainerSpells:AddTrans("ruRU", "LID_ROLE_DEFENSE", "Защита")
 TrainerSpells:AddTrans("ruRU", "LID_ROLE_GENERAL", "Универсал")

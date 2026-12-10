@@ -364,3 +364,40 @@ function TrainerSpells:AddScrollBackground(scrollBox)
     bg:SetAllPoints(scrollBox)
     scrollBox.tsBackground = bg
 end
+
+function TrainerSpells:GetPlayerClass()
+    if not UnitClass then return nil end
+    local _, classToken = UnitClass("player")
+    return classToken
+end
+
+function TrainerSpells:ClassMatches(classReq, playerClass)
+    if not classReq or not playerClass then return true end
+    if type(classReq) ~= "table" then return classReq == playerClass end
+    for _, token in ipairs(classReq) do
+        if token == playerClass then return true end
+    end
+
+    return false
+end
+
+function TrainerSpells:GetLocalizedClassName(classReq)
+    if not classReq then return nil end
+    local names = _G.LOCALIZED_CLASS_NAMES_MALE or _G.LOCALIZED_CLASS_NAMES_FEMALE
+    if type(classReq) ~= "table" then return (names and names[classReq]) or classReq end
+    local list = {}
+    for _, token in ipairs(classReq) do
+        table.insert(list, (names and names[token]) or token)
+    end
+
+    return #list > 0 and table.concat(list, ", ") or nil
+end
+
+function TrainerSpells:GetRecipeClassHint(classReq)
+    local name = self:GetLocalizedClassName(classReq)
+    if not name or name == "" then return nil end
+    local text = string.format(self:Trans("LID_RECIPE_VENDOR_CLASS_ONLY"), name)
+    if self:ClassMatches(classReq, self:GetPlayerClass()) then return "|cffffd100" .. text .. "|r" end
+
+    return "|cffff4040" .. text .. "|r"
+end

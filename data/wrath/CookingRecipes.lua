@@ -28,9 +28,12 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [60] = {
             [9513] = {
                 icon = "Interface\\Icons\\inv_drink_milk_05",
+                class = "ROGUE",
+                recipeItemIDs = {7678, 18160},
                 source = "Sold by Smudge Thunderwood (Alterac Mountains) / Quest reward: Klaven's Tower, Mission: Possible But Not Probable",
                 sourceLocations = {
                     {
+                        class = "ROGUE",
                         npcID = 6779,
                         npcName = "Smudge Thunderwood",
                         uiMapID = 1416,
@@ -39,6 +42,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 79.6,
                     },
                     {
+                        class = "ROGUE",
                         faction = "Alliance",
                         npcID = 7024,
                         npcName = "Agent Kearnen",
@@ -50,6 +54,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 70.1,
                     },
                     {
+                        class = "ROGUE",
                         faction = "Horde",
                         npcID = 7233,
                         npcName = "Taskmaster Fizzule",

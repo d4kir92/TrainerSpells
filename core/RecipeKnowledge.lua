@@ -268,33 +268,75 @@ local function IsCurrentCharacterRecipeKnown(recipeID)
     if IsSpellKnown then return IsSpellKnown(recipeID) and true or nil end
 end
 
-local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
-    local itemLink = tooltipData and tooltipData.hyperlink
-    if not itemLink and tooltip.GetItem then _, itemLink = tooltip:GetItem() end
-    if not itemLink then return end
-    local itemClassID, itemSubclassID = GetItemClass(itemLink)
-    if itemClassID ~= RECIPE_ITEM_CLASS then return end
-    local recipeID = GetRecipeSpellID(tooltipData, itemLink)
-    if not recipeID then return end
-    local professionKey = GetRecipeProfession(recipeID, itemSubclassID)
-    if not professionKey then return end
-    local missing = {}
-    local currentKey, _, currentRealm = TrainerSpells:GetPlayerCharacterKey()
-    local isForever = TrainerSpells:IsForever()
-    for characterKey, character in pairs(TrainerSpells_Global.characters) do
-        if not isForever or character.name and character.name:find(" ", 1, true) then
-            local profession = character.professions and character.professions[professionKey]
-            local known
-            if characterKey == currentKey then known = IsCurrentCharacterRecipeKnown(recipeID) end
-            if known == nil and profession and profession.recipes then known = profession.recipes[recipeID] and true or false end
-            if profession and profession.recipesScanned and known == false then table.insert(missing, GetCharacterDisplayName(character, currentRealm)) end
+local recipeClassBySpell
+local recipeClassByItem
+local function IndexRecipeClassBucket(recipes)
+    for spellID, data in pairs(recipes) do
+        if type(data) == "table" and data.class then
+            recipeClassBySpell[spellID] = data.class
+            if data.recipeItemID then recipeClassByItem[data.recipeItemID] = data.class end
+            for _, id in ipairs(data.recipeItemIDs or {}) do
+                recipeClassByItem[id] = data.class
+            end
+        end
+    end
+end
+
+local function GetRecipeClassReq(recipeID, itemID)
+    if not recipeClassBySpell then
+        recipeClassBySpell = {}
+        recipeClassByItem = {}
+        for _, skillLevels in pairs(TrainerSpellsBuiltin_ProfessionRecipe or {}) do
+            for _, recipes in pairs(skillLevels) do
+                IndexRecipeClassBucket(recipes)
+            end
         end
     end
 
-    if #missing == 0 then return end
-    table.sort(missing)
+    if itemID and recipeClassByItem[itemID] then return recipeClassByItem[itemID] end
+    if recipeID and recipeClassBySpell[recipeID] then return recipeClassBySpell[recipeID] end
+    return nil
+end
+
+local function GetTooltipItemID(tooltipData, itemLink)
+    local itemID = tooltipData and tooltipData.id
+    if itemID then return tonumber(itemID) end
+    if type(itemLink) == "string" then return tonumber(itemLink:match("item:(%d+)")) end
+end
+
+local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
+    local itemLink = tooltipData and tooltipData.hyperlink
+    if not itemLink and tooltip.GetItem then _, itemLink = tooltip:GetItem() end
+    local itemID = GetTooltipItemID(tooltipData, itemLink)
+    if not itemLink and not itemID then return end
+    local itemClassID, itemSubclassID = GetItemClass(itemLink or itemID)
+    if itemClassID ~= RECIPE_ITEM_CLASS then return end
+    local recipeID = itemLink and GetRecipeSpellID(tooltipData, itemLink) or nil
+    local classReq = GetRecipeClassReq(recipeID, itemID)
+    local classHint = classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(classReq) or nil
+    local missing = {}
+    local professionKey = recipeID and GetRecipeProfession(recipeID, itemSubclassID) or nil
+    if recipeID and professionKey then
+        local currentKey, _, currentRealm = TrainerSpells:GetPlayerCharacterKey()
+        local isForever = TrainerSpells:IsForever()
+        for characterKey, character in pairs(TrainerSpells_Global.characters) do
+            if not isForever or character.name and character.name:find(" ", 1, true) then
+                local profession = character.professions and character.professions[professionKey]
+                local known
+                if characterKey == currentKey then known = IsCurrentCharacterRecipeKnown(recipeID) end
+                if known == nil and profession and profession.recipes then known = profession.recipes[recipeID] and true or false end
+                if profession and profession.recipesScanned and known == false then table.insert(missing, GetCharacterDisplayName(character, currentRealm)) end
+            end
+        end
+    end
+
+    if not classHint and #missing == 0 then return end
     tooltip:AddLine(" ")
-    tooltip:AddLine(TrainerSpells:Trans("LID_RECIPE_NOT_LEARNED_BY") .. ": " .. table.concat(missing, ", "), 1, 0.82, 0, true)
+    if classHint then tooltip:AddLine(classHint, 1, 1, 1, true) end
+    if #missing > 0 then
+        table.sort(missing)
+        tooltip:AddLine(TrainerSpells:Trans("LID_RECIPE_NOT_LEARNED_BY") .. ": " .. table.concat(missing, ", "), 1, 0.82, 0, true)
+    end
 end
 
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then

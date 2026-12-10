@@ -194,8 +194,10 @@ function TrainerSpells:MergeBuiltinData()
                                 spellID = spellID,
                                 icon = data.icon,
                                 recipeItemID = data.recipeItemID,
+                                recipeItemIDs = data.recipeItemIDs,
                                 requires = data.requires,
                                 faction = data.faction,
+                                class = data.class,
                                 source = data.source,
                                 sourceLocations = data.sourceLocations
                             }
@@ -203,8 +205,10 @@ function TrainerSpells:MergeBuiltinData()
                             if bucket[name].spellID == nil then bucket[name].spellID = spellID end
                             if data.icon and bucket[name].icon == nil then bucket[name].icon = data.icon end
                             if data.recipeItemID and bucket[name].recipeItemID == nil then bucket[name].recipeItemID = data.recipeItemID end
+                            if data.recipeItemIDs and bucket[name].recipeItemIDs == nil then bucket[name].recipeItemIDs = data.recipeItemIDs end
                             if data.requires and bucket[name].requires == nil then bucket[name].requires = data.requires end
                             if data.faction and bucket[name].faction == nil then bucket[name].faction = data.faction end
+                            if data.class and bucket[name].class == nil then bucket[name].class = data.class end
                             if data.source and bucket[name].source == nil then bucket[name].source = data.source end
                             if data.sourceLocations and bucket[name].sourceLocations == nil then bucket[name].sourceLocations = data.sourceLocations end
                         end
