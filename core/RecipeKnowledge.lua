@@ -19,6 +19,12 @@ local RECIPE_SUBCLASS_TO_PROFESSION = {
 local function GetCharacterRecord()
     local key, name, realm = TrainerSpells:GetPlayerCharacterKey()
     if not key then return end
+    if not realm then
+        for otherKey, other in pairs(TrainerSpells_Global.characters) do
+            if otherKey ~= key and type(other) == "table" and other.name == name then TrainerSpells_Global.characters[otherKey] = nil end
+        end
+    end
+
     local record = TrainerSpells_Global.characters[key] or {}
     TrainerSpells_Global.characters[key] = record
     record.name = name
