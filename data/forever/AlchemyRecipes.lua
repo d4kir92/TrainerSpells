@@ -16,7 +16,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 60.9,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 3128,
                         npcName = "Kul Tiras Sailor",
                         drop = true,
@@ -331,7 +331,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 34.9,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 3386,
                         npcName = "Theramore Preserver",
                         drop = true,

@@ -524,7 +524,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 59.8,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 3530,
                         npcName = "Pyrewood Tailor",
                         drop = true,
@@ -1525,7 +1525,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 78.9,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 2264,
                         npcName = "Hillsbrad Tailor",
                         drop = true,
@@ -2476,7 +2476,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 57.9,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 4834,
                         npcName = "Theramore Infiltrator",
                         drop = true,
@@ -4398,7 +4398,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -4446,7 +4446,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -4670,7 +4670,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,

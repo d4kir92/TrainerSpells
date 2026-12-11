@@ -271,7 +271,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 71.7,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 3385,
                         npcName = "Theramore Marine",
                         drop = true,
@@ -356,7 +356,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 71.7,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 3386,
                         npcName = "Theramore Preserver",
                         drop = true,
@@ -4998,7 +4998,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5026,7 +5026,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul), Gordok Bushwacker (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5250,7 +5250,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5265,7 +5265,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5289,7 +5289,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
