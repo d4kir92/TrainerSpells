@@ -73,6 +73,8 @@ TrainerSpells.QuestSpells = {
 
 TrainerSpells.QuestSpellRanks = {
     [5394] = 1,
+    [7386] = 1,
+    [20252] = 1,
 }
 
 local defensiveStance = {
