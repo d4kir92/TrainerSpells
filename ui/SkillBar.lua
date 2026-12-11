@@ -28,9 +28,45 @@ local SkillBar = {
     hookedForms = {},
     hookedHosts = {},
     tooltipBars = {},
+    tooltipAttached = {},
     evalCache = {},
 }
 TrainerSpells.SkillBar = SkillBar
+
+function SkillBar.IsSecret(value)
+    if value == nil then return false end
+    if TrainerSpells.IsSecret then return TrainerSpells:IsSecret(value) end
+    return issecretvalue ~= nil and issecretvalue(value) == true
+end
+
+function SkillBar.SafeNumber(value)
+    if value == nil or SkillBar.IsSecret(value) or type(value) ~= "number" then return nil end
+    return value
+end
+
+function SkillBar.SafePositive(value)
+    local num = SkillBar.SafeNumber(value)
+    if not num or num <= 0 then return nil end
+    return num
+end
+
+function SkillBar.SafeToNumber(value)
+    if value == nil or SkillBar.IsSecret(value) then return nil end
+    return tonumber(value)
+end
+
+function SkillBar.SafeString(value)
+    if value == nil or SkillBar.IsSecret(value) or type(value) ~= "string" then return nil end
+    return value
+end
+
+function SkillBar.SetBarWidth(bar, width)
+    local safeW = SkillBar.SafePositive(width)
+    if not safeW then return nil end
+    bar.targetWidth = safeW
+    bar:SetWidth(safeW)
+    return safeW
+end
 
 function SkillBar.IsListEnabled()
     local pricing = TrainerSpells.CraftPricing
@@ -46,7 +82,7 @@ end
 
 function SkillBar.Decode(spellID)
     local data = TrainerSpells.SkillColorData
-    local id = tonumber(spellID)
+    local id = SkillBar.SafeToNumber(spellID)
     local packed = data and id and data[id]
     if type(packed) ~= "number" then return nil end
     local grey = packed % 1000
@@ -65,9 +101,11 @@ function SkillBar.GetBounds(bar)
 end
 
 function SkillBar.Layout(bar)
-    if not bar.values or not bar:IsShown() then return end
-    local width = bar.track:GetWidth()
-    if not width or width <= 0 then return end
+    if not bar or not bar.values then return end
+    local shown = bar:IsShown()
+    if SkillBar.IsSecret(shown) or not shown then return end
+    local width = SkillBar.SafePositive(bar.track and bar.track:GetWidth()) or SkillBar.SafePositive(bar:GetWidth()) or SkillBar.SafePositive(bar.targetWidth)
+    if not width then return end
     local low, high = SkillBar.GetBounds(bar)
     local span = math.max(1, high - low)
     local function X(value) return (math.max(low, math.min(high, value)) - low) / span * width end
@@ -118,7 +156,8 @@ function SkillBar.Layout(bar)
         bar.markerShade:Show()
         if bar.youLabel then
             bar.youLabel:SetText(TrainerSpells:Trans("LID_SKILLBAR_YOU"):format(bar.skill))
-            local halfW = math.ceil((bar.youLabel:GetStringWidth() or 40) / 2)
+            local labelW = SkillBar.SafePositive(bar.youLabel:GetStringWidth()) or 40
+            local halfW = math.ceil(labelW / 2)
             local clampedX = math.max(halfW, math.min(width - halfW, markerX))
             bar.youLabel:ClearAllPoints()
             bar.youLabel:SetPoint("TOP", bar.track, "BOTTOMLEFT", clampedX, -14)
@@ -132,7 +171,7 @@ function SkillBar.Layout(bar)
 end
 
 function SkillBar.GetChance(orange, yellow, green, grey, skill)
-    skill = tonumber(skill)
+    skill = SkillBar.SafeToNumber(skill)
     if not skill or not grey then return nil, nil end
     if skill >= grey or (orange and orange >= grey) then return 0, 4 end
     if skill < yellow then return 100, 1 end
@@ -230,10 +269,11 @@ function SkillBar.GetTooltipBar(tooltip)
     local bar = SkillBar.tooltipBars[tooltip]
     if bar then return bar end
     bar = SkillBar.Create(tooltip, true, true)
-    bar:SetFrameLevel((tooltip:GetFrameLevel() or 1) + 2)
+    local level = SkillBar.SafeNumber(tooltip.GetFrameLevel and tooltip:GetFrameLevel()) or 1
+    bar:SetFrameLevel(level + 2)
     SkillBar.tooltipBars[tooltip] = bar
     local function ClearTooltipBar(self)
-        self.tsSkillAttached = nil
+        SkillBar.tooltipAttached[self] = nil
         bar:Hide()
     end
 
@@ -243,18 +283,23 @@ function SkillBar.GetTooltipBar(tooltip)
 end
 
 function SkillBar.FitTooltipBar(tooltip, bar)
-    if not tooltip or not bar or not tooltip:IsShown() or not bar:IsShown() then return end
-    local width = math.floor((tooltip:GetWidth() or 260) - 24)
-    if width < 160 then width = 160 end
-    bar:SetWidth(width)
+    if not tooltip or not bar then return end
+    if tooltip.IsForbidden and tooltip:IsForbidden() then return end
+    local tipShown = tooltip:IsShown()
+    local barShown = bar:IsShown()
+    if SkillBar.IsSecret(tipShown) or not tipShown or SkillBar.IsSecret(barShown) or not barShown then return end
+    local tooltipW = SkillBar.SafePositive(tooltip.GetWidth and tooltip:GetWidth())
+    local width = tooltipW and math.max(160, math.floor(tooltipW - 24)) or bar.targetWidth or 236
+    SkillBar.SetBarWidth(bar, width)
     SkillBar.Layout(bar)
 end
 
 function SkillBar.AttachTooltipBar(tooltip, spellID, skill, values, evalResult, reshow)
-    if not tooltip or not values or tooltip.tsSkillAttached then return end
-    tooltip.tsSkillAttached = true
+    if not tooltip or not values or SkillBar.tooltipAttached[tooltip] then return end
+    if tooltip.IsForbidden and tooltip:IsForbidden() then return end
+    SkillBar.tooltipAttached[tooltip] = true
     tooltip:AddLine(" ")
-    local startLine = (tooltip.NumLines and tooltip:NumLines() or 0) + 1
+    local startLine = (SkillBar.SafeNumber(tooltip.NumLines and tooltip:NumLines()) or 0) + 1
     tooltip:AddLine(" ")
     tooltip:AddLine(" ")
     tooltip:AddLine(" ")
@@ -290,7 +335,7 @@ function SkillBar.AttachTooltipBar(tooltip, spellID, skill, values, evalResult, 
     end
 
     if reshow and tooltip.Show then tooltip:Show() end
-    local tipName = tooltip.GetName and tooltip:GetName()
+    local tipName = SkillBar.SafeString(tooltip.GetName and tooltip:GetName())
     local anchorLine = tipName and _G[tipName .. "TextLeft" .. startLine] or nil
     local bar = SkillBar.GetTooltipBar(tooltip)
     bar:ClearAllPoints()
@@ -300,7 +345,8 @@ function SkillBar.AttachTooltipBar(tooltip, spellID, skill, values, evalResult, 
         bar:SetPoint("BOTTOMLEFT", tooltip, "BOTTOMLEFT", 12, 26)
     end
 
-    bar:SetWidth(math.max(180, math.floor((tooltip:GetWidth() or 260) - 24)))
+    local tooltipW = SkillBar.SafePositive(tooltip.GetWidth and tooltip:GetWidth())
+    SkillBar.SetBarWidth(bar, math.max(180, math.floor((tooltipW or 260) - 24)))
     SkillBar.SetRecipe(bar, spellID, skill)
     if C_Timer and C_Timer.After then C_Timer.After(0, function() SkillBar.FitTooltipBar(tooltip, bar) end) end
 end
@@ -309,15 +355,16 @@ function SkillBar.AppendRecipeItemTooltip(tooltip, spellID, skill)
     if not SkillBar.IsDetailEnabled() or not tooltip or not spellID then return end
     local orange, yellow, green, grey = SkillBar.Decode(spellID)
     if not orange then return end
-    SkillBar.AttachTooltipBar(tooltip, spellID, tonumber(skill), {orange, yellow, green, grey}, nil, false)
+    SkillBar.AttachTooltipBar(tooltip, spellID, SkillBar.SafeToNumber(skill), {orange, yellow, green, grey}, nil, false)
 end
 
 function SkillBar.AttachOutputTooltip(tooltip, recipeID, reshow)
-    if not SkillBar.IsDetailEnabled() or not tooltip or tooltip.tsSkillAttached then return end
+    if not SkillBar.IsDetailEnabled() or not tooltip or SkillBar.tooltipAttached[tooltip] then return end
+    if tooltip.IsForbidden and tooltip:IsForbidden() then return end
     local bar
     if not recipeID then
         local owner = tooltip.GetOwner and tooltip:GetOwner()
-        if owner then
+        if owner and not SkillBar.IsSecret(owner) then
             for form, formBar in pairs(SkillBar.forms) do
                 if form.OutputIcon == owner and formBar and formBar.values then
                     bar = formBar
@@ -349,13 +396,13 @@ function SkillBar.HookGameTooltip()
     SkillBar.gameTooltipHooked = true
     if type(GameTooltip.SetRecipeResultItem) == "function" then
         hooksecurefunc(GameTooltip, "SetRecipeResultItem", function(tooltip, recipeID)
-            SkillBar.AttachOutputTooltip(tooltip, tonumber(recipeID), true)
+            SkillBar.AttachOutputTooltip(tooltip, SkillBar.SafeToNumber(recipeID), true)
         end)
     end
 
     if type(GameTooltip.SetRecipeResultItemForOrder) == "function" then
         hooksecurefunc(GameTooltip, "SetRecipeResultItemForOrder", function(tooltip, recipeID)
-            SkillBar.AttachOutputTooltip(tooltip, tonumber(recipeID), true)
+            SkillBar.AttachOutputTooltip(tooltip, SkillBar.SafeToNumber(recipeID), true)
         end)
     end
 
@@ -492,7 +539,7 @@ function SkillBar.SetRecipe(bar, spellID, skill, recipeContext)
     end
 
     bar.values = {orange, yellow, green, grey}
-    bar.skill = tonumber(skill)
+    bar.skill = SkillBar.SafeToNumber(skill)
     bar.recipeContext = recipeContext
     bar:Show()
     SkillBar.Layout(bar)
@@ -606,7 +653,7 @@ function SkillBar.ShowRecipeTooltip(button)
     local qr, qg, qb = SkillBar.GetQualityColor(quality)
     tip.title:SetText(titleText)
     tip.title:SetTextColor(qr, qg, qb)
-    contentW = math.max(contentW, math.ceil(tip.title:GetStringWidth() or 0))
+    contentW = math.max(contentW, math.ceil(SkillBar.SafeNumber(tip.title:GetStringWidth()) or 0))
     local rowSpecs = {}
     if evalResult and pricing then
         for _, reagent in ipairs(evalResult.reagents) do
@@ -649,7 +696,7 @@ function SkillBar.ShowRecipeTooltip(button)
         row.left:SetTextColor(spec.lr, spec.lg, spec.lb)
         row.right:SetText(spec.right)
         row.right:SetTextColor(1, 1, 1)
-        local rowW = math.ceil((row.left:GetStringWidth() or 0) + (row.right:GetStringWidth() or 0) + 18)
+        local rowW = math.ceil((SkillBar.SafeNumber(row.left:GetStringWidth()) or 0) + (SkillBar.SafeNumber(row.right:GetStringWidth()) or 0) + 18)
         contentW = math.max(contentW, rowW)
     end
 
@@ -658,17 +705,17 @@ function SkillBar.ShowRecipeTooltip(button)
     tip.title:ClearAllPoints()
     tip.title:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
     tip.title:SetWidth(contentW)
-    y = y - math.ceil(tip.title:GetStringHeight() or 18) - 2
+    y = y - math.ceil(SkillBar.SafeNumber(tip.title:GetStringHeight()) or 18) - 2
     if orange then
         tip.subtitle:SetText(TrainerSpells:Trans("LID_SKILLBAR_RANGE_START"):format(orange))
         tip.subtitle:ClearAllPoints()
         tip.subtitle:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
         tip.subtitle:SetWidth(contentW)
         tip.subtitle:Show()
-        y = y - math.ceil(tip.subtitle:GetStringHeight() or 12) - 6
+        y = y - math.ceil(SkillBar.SafeNumber(tip.subtitle:GetStringHeight()) or 12) - 6
         tip.bar:ClearAllPoints()
         tip.bar:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
-        tip.bar:SetWidth(contentW)
+        SkillBar.SetBarWidth(tip.bar, contentW)
         SkillBar.SetRecipe(tip.bar, context.recipeID, context.skill, context)
         y = y - SkillBar.tooltipBarHeight - 4
     else
@@ -684,7 +731,7 @@ function SkillBar.ShowRecipeTooltip(button)
         tip.chanceLine:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
         tip.chanceLine:SetWidth(contentW)
         tip.chanceLine:Show()
-        y = y - math.ceil(tip.chanceLine:GetStringHeight() or 14) - 4
+        y = y - math.ceil(SkillBar.SafeNumber(tip.chanceLine:GetStringHeight()) or 14) - 4
     else
         tip.chanceLine:Hide()
     end
@@ -696,7 +743,7 @@ function SkillBar.ShowRecipeTooltip(button)
         tip.descLine:ClearAllPoints()
         tip.descLine:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y)
         tip.descLine:Show()
-        y = y - math.ceil(tip.descLine:GetStringHeight() or 14) - 6
+        y = y - math.ceil(SkillBar.SafeNumber(tip.descLine:GetStringHeight()) or 14) - 6
     else
         tip.descLine:Hide()
     end
@@ -729,7 +776,7 @@ function SkillBar.ShowRecipeTooltip(button)
         tip.footerNote:ClearAllPoints()
         tip.footerNote:SetPoint("TOPLEFT", tip, "TOPLEFT", pad, y - 2)
         tip.footerNote:Show()
-        y = y - math.ceil(tip.footerNote:GetStringHeight() or 14) - 4
+        y = y - math.ceil(SkillBar.SafeNumber(tip.footerNote:GetStringHeight()) or 14) - 4
     else
         tip.footerNote:Hide()
     end
@@ -740,8 +787,8 @@ function SkillBar.ShowRecipeTooltip(button)
     local host = context.isClassic and _G["TradeSkillFrame"] or ProfessionsFrame
     tip:ClearAllPoints()
     if host and host:IsShown() then
-        local screenW = UIParent and UIParent:GetWidth() or 1920
-        local hostRight = host:GetRight() or 0
+        local screenW = SkillBar.SafePositive(UIParent and UIParent:GetWidth()) or 1920
+        local hostRight = SkillBar.SafeNumber(host:GetRight()) or 0
         if hostRight + totalW + 12 <= screenW then
             tip:SetPoint("TOPLEFT", host, "TOPRIGHT", 6, -4)
         else
@@ -864,11 +911,14 @@ function SkillBar.UpdateModernRow(button, node)
     local evalResult = SkillBar.GetCachedRowEval(cacheKey, context, chance)
     local label = SkillBar.SetRowOverlay(button, chance, colorIndex, evalResult and evalResult.listProfit or nil)
     if label and button.Label then
-        local overlayWidth = math.ceil(label:GetStringWidth() or 0) + 10
-        local countWidth = (button.Count and button.Count:IsShown()) and math.ceil(button.Count:GetStringWidth() or 0) or 0
-        local skillUpsWidth = button.SkillUps and button.SkillUps:GetWidth() or 0
-        local maxWidth = (button:GetWidth() or 0) - (overlayWidth + countWidth + 10 + skillUpsWidth)
-        if maxWidth > 20 and (button.Label:GetWidth() or 0) > maxWidth then button.Label:SetWidth(maxWidth) end
+        local overlayWidth = math.ceil(SkillBar.SafeNumber(label:GetStringWidth()) or 0) + 10
+        local countShown = button.Count and button.Count:IsShown()
+        local countWidth = (countShown and not SkillBar.IsSecret(countShown)) and math.ceil(SkillBar.SafeNumber(button.Count:GetStringWidth()) or 0) or 0
+        local skillUpsWidth = button.SkillUps and (SkillBar.SafeNumber(button.SkillUps:GetWidth()) or 0) or 0
+        local buttonWidth = SkillBar.SafePositive(button:GetWidth())
+        local labelWidth = SkillBar.SafePositive(button.Label:GetWidth())
+        local maxWidth = buttonWidth and (buttonWidth - (overlayWidth + countWidth + 10 + skillUpsWidth)) or 0
+        if maxWidth > 20 and labelWidth and labelWidth > maxWidth then button.Label:SetWidth(maxWidth) end
     end
 end
 
@@ -885,10 +935,10 @@ function SkillBar.RefreshModernList()
 end
 
 function SkillBar.GetSchematicWidth(form)
-    local formWidth = form:GetWidth()
-    local formLeft = form:GetLeft()
-    local textLeft = form.OutputText:GetLeft()
-    if not formWidth or formWidth <= 0 or not formLeft or not textLeft then return nil end
+    local formWidth = SkillBar.SafePositive(form:GetWidth())
+    local formLeft = SkillBar.SafeNumber(form:GetLeft())
+    local textLeft = SkillBar.SafeNumber(form.OutputText:GetLeft())
+    if not formWidth or not formLeft or not textLeft then return nil end
     local offset = textLeft - formLeft
     local width = formWidth - offset - SkillBar.rightPadding
     if offset <= 0 or width < 120 then return nil end
@@ -898,7 +948,7 @@ end
 function SkillBar.FitSchematic(form)
     local bar = SkillBar.forms[form]
     if not bar then return end
-    bar:SetWidth(SkillBar.GetSchematicWidth(form) or bar.fallbackWidth)
+    SkillBar.SetBarWidth(bar, SkillBar.GetSchematicWidth(form) or bar.fallbackWidth)
     SkillBar.Layout(bar)
 end
 
@@ -933,7 +983,7 @@ function SkillBar.UpdateSchematic(form)
             bar = SkillBar.Create(form)
             bar:SetPoint("TOPLEFT", form.OutputText, "BOTTOMLEFT", 0, -4)
             bar.fallbackWidth = 300
-            bar:SetWidth(bar.fallbackWidth)
+            SkillBar.SetBarWidth(bar, bar.fallbackWidth)
             SkillBar.forms[form] = bar
             form:HookScript("OnShow", SkillBar.FitSchematicLater)
             form:HookScript("OnSizeChanged", SkillBar.FitSchematicLater)
@@ -941,7 +991,7 @@ function SkillBar.UpdateSchematic(form)
 
         if form.RequiredTools then
             local pt, rel, relPt, x, y = form.RequiredTools:GetPoint(1)
-            if pt and rel ~= bar then bar.origToolsAnchor = {point = pt, relativeTo = rel, relativePoint = relPt, x = x or 0, y = y or 0} end
+            if pt and not SkillBar.IsSecret(rel) and rel ~= bar then bar.origToolsAnchor = {point = pt, relativeTo = rel, relativePoint = relPt, x = x or 0, y = y or 0} end
         end
 
         local skill = SkillBar.GetModernSkill()
@@ -1003,12 +1053,12 @@ function SkillBar.UpdateClassic(index)
 
     if not bar then
         bar = SkillBar.Create(parent)
-        bar:SetWidth(270)
+        SkillBar.SetBarWidth(bar, 270)
         SkillBar.classicBar = bar
     end
 
     local point, relativeTo, relativePoint, x, y = label:GetPoint(1)
-    if point and relativeTo ~= bar then SkillBar.classicAnchor = {point = point, relativeTo = relativeTo, relativePoint = relativePoint, x = x or 0, y = y or 0} end
+    if point and not SkillBar.IsSecret(relativeTo) and relativeTo ~= bar then SkillBar.classicAnchor = {point = point, relativeTo = relativeTo, relativePoint = relativePoint, x = x or 0, y = y or 0} end
     local anchor = SkillBar.classicAnchor
     local rank = GetTradeSkillLine and select(2, GetTradeSkillLine()) or nil
     local spellID = SkillBar.GetClassicSpellID(index)
