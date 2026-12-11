@@ -407,6 +407,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Crazk Sparks (Stranglethorn Vale), Gagsprocket (The Barrens)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 2838,
                         npcName = "Crazk Sparks",
                         uiMapID = 1434,
@@ -415,6 +416,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 76.6,
                     },
                     {
+                        faction = "Horde",
                         npcID = 3495,
                         npcName = "Gagsprocket",
                         uiMapID = 1413,
@@ -688,6 +690,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Mekgineer Thermaplugg (Gnomeregan) / Quest reward: Flash Bomb Recipe",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 2817,
                         npcName = "Rigglefuzz",
                         questID = 1559,
@@ -1010,6 +1013,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 35.2,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 9544,
                         npcName = "Yuka Screwspigot",
                         uiMapID = 1428,

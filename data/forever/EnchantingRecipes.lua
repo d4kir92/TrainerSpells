@@ -79,6 +79,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 82.6,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -175,6 +176,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 82.6,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -950,6 +952,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 82.6,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -1149,6 +1152,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 82.6,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -1712,6 +1716,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 38.3,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -1869,6 +1874,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 38.3,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -2028,7 +2034,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -2037,7 +2042,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -2046,6 +2051,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -2245,7 +2251,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -2254,7 +2259,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -2263,6 +2268,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -2340,6 +2346,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Kania (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -2354,6 +2361,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Kania (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -2447,6 +2455,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Kania (Silithus) / Dropped by Gilded Scarab (Temple of Ahn'Qiraj)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -2470,6 +2479,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Kania (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,

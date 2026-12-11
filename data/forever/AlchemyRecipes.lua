@@ -16,7 +16,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 60.9,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 3128,
                         npcName = "Kul Tiras Sailor",
                         drop = true,
@@ -253,6 +253,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 46,
                     },
                     {
+                        faction = "Horde",
                         npcID = 3499,
                         npcName = "Ranik",
                         uiMapID = 1413,
@@ -330,7 +331,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 34.9,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 3386,
                         npcName = "Theramore Preserver",
                         drop = true,
@@ -1035,6 +1036,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Bro'kin (Alterac Mountains)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 2480,
                         npcName = "Bro'kin",
                         uiMapID = 1416,
@@ -1507,7 +1509,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -1516,7 +1517,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -1525,6 +1526,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,

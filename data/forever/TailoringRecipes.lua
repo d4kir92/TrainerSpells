@@ -70,6 +70,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 45.4,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 2670,
                         npcName = "Xizk Goodstitch",
                         uiMapID = 1434,
@@ -443,6 +444,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 31.6,
                     },
                     {
+                        faction = "Horde",
                         npcID = 3499,
                         npcName = "Ranik",
                         uiMapID = 1413,
@@ -522,7 +524,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 59.8,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 3530,
                         npcName = "Pyrewood Tailor",
                         drop = true,
@@ -762,6 +764,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 45.4,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 2670,
                         npcName = "Xizk Goodstitch",
                         uiMapID = 1434,
@@ -1477,6 +1480,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 50.8,
                     },
                     {
+                        faction = "Horde",
                         npcID = 3683,
                         npcName = "Kiknikle",
                         uiMapID = 1413,
@@ -1521,7 +1525,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 78.9,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 2264,
                         npcName = "Hillsbrad Tailor",
                         drop = true,
@@ -1564,6 +1568,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 45.4,
                     },
                     {
+                        faction = "Horde",
                         npcID = 3499,
                         npcName = "Ranik",
                         uiMapID = 1413,
@@ -2265,6 +2270,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Xizk Goodstitch (Stranglethorn Vale), Super-Seller 680 (Desolace)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 2670,
                         npcName = "Xizk Goodstitch",
                         uiMapID = 1434,
@@ -2414,6 +2420,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Xizk Goodstitch (Stranglethorn Vale), Super-Seller 680 (Desolace), Norvin Alderman (Alterac Mountains)",
                 sourceLocations = {
                     {
+                        faction = "Alliance",
                         npcID = 2670,
                         npcName = "Xizk Goodstitch",
                         uiMapID = 1434,
@@ -2469,7 +2476,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 57.9,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 4834,
                         npcName = "Theramore Infiltrator",
                         drop = true,
@@ -2977,6 +2984,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 82.6,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -3897,6 +3905,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 38.3,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 15419,
                         npcName = "Kania",
                         uiMapID = 1451,
@@ -3911,6 +3920,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4221,7 +4231,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -4230,7 +4239,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -4239,6 +4248,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -4268,6 +4278,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4387,7 +4398,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -4435,7 +4446,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -4572,7 +4583,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -4581,7 +4591,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -4590,6 +4600,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -4659,7 +4670,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -4800,6 +4811,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4858,6 +4870,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4872,6 +4885,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4886,6 +4900,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
+                        faction = "Horde",
                         npcID = 15179,
                         npcName = "Mishta",
                         uiMapID = 1451,
@@ -4900,7 +4915,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4915,7 +4929,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4930,7 +4943,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4945,7 +4957,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4960,7 +4971,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4975,7 +4985,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -4990,7 +4999,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5005,7 +5013,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5020,7 +5027,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5035,7 +5041,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5050,7 +5055,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5065,7 +5069,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5080,7 +5083,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5095,7 +5097,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5110,7 +5111,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5125,7 +5125,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,

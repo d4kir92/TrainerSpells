@@ -271,7 +271,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 71.7,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 3385,
                         npcName = "Theramore Marine",
                         drop = true,
@@ -356,7 +356,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 71.7,
                     },
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 3386,
                         npcName = "Theramore Preserver",
                         drop = true,
@@ -4476,7 +4476,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -4485,7 +4484,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -4494,6 +4493,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -4998,7 +4998,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5026,7 +5026,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul), Gordok Reaver (Dire Maul), Gordok Bushwacker (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5169,7 +5169,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
                         npcID = 10856,
                         npcName = "Argent Quartermaster Hasana",
                         uiMapID = 1420,
@@ -5178,7 +5177,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 68.2,
                     },
                     {
-                        faction = "Alliance",
+                        faction = "Horde",
                         npcID = 10857,
                         npcName = "Argent Quartermaster Lightspark",
                         uiMapID = 1422,
@@ -5187,6 +5186,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 83.8,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 11536,
                         npcName = "Quartermaster Miranda Breechlock",
                         uiMapID = 1423,
@@ -5250,7 +5250,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5265,7 +5265,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter, Gordok Warlock (Dire Maul)",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5289,7 +5289,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Dropped by Felhunter",
                 sourceLocations = {
                     {
-                        faction = "Horde",
+                        faction = "Alliance",
                         npcID = 417,
                         npcName = "Felhunter",
                         drop = true,
@@ -5506,7 +5506,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5521,7 +5520,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5536,7 +5534,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5551,7 +5548,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5566,7 +5562,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5581,7 +5576,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5596,7 +5590,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5611,7 +5604,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5626,7 +5618,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5641,7 +5632,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5656,7 +5646,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5671,7 +5660,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5686,7 +5674,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5701,7 +5688,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5716,7 +5702,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5731,7 +5716,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5746,7 +5730,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5761,7 +5744,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5776,7 +5758,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5791,7 +5772,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5806,7 +5786,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5821,7 +5800,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5836,7 +5814,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5851,7 +5828,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5866,7 +5842,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5881,7 +5856,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5896,7 +5870,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5911,7 +5884,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5926,7 +5898,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5941,7 +5912,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5956,7 +5926,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5971,7 +5940,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -5986,7 +5954,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -6001,7 +5968,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -6016,7 +5982,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,
@@ -6031,7 +5996,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
-                        faction = "Alliance",
                         npcID = 264797,
                         npcName = "Aisarra Nightmeadow",
                         uiMapID = 2482,

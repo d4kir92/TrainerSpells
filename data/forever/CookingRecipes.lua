@@ -810,16 +810,15 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "Sold by Smudge Thunderwood (Alterac Mountains) / Quest reward: Klaven's Tower, Mission: Possible But Not Probable",
                 sourceLocations = {
                     {
-                        class = "ROGUE",
                         npcID = 6779,
                         npcName = "Smudge Thunderwood",
                         uiMapID = 1416,
                         zoneName = "Alterac Mountains",
                         x = 86,
                         y = 79.4,
+                        class = "ROGUE",
                     },
                     {
-                        class = "ROGUE",
                         faction = "Alliance",
                         npcID = 7024,
                         npcName = "Agent Kearnen",
@@ -829,9 +828,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Westfall",
                         x = 68.4,
                         y = 70,
+                        class = "ROGUE",
                     },
                     {
-                        class = "ROGUE",
                         faction = "Horde",
                         npcID = 7233,
                         npcName = "Taskmaster Fizzule",
@@ -841,6 +840,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "The Barrens",
                         x = 55.4,
                         y = 5.6,
+                        class = "ROGUE",
                     },
                 },
             },
@@ -1136,7 +1136,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 72.4,
                     },
                     {
-                        faction = "Horde",
                         npcID = 259962,
                         npcName = "Fimbo Greasemitz",
                         uiMapID = 2548,
@@ -2356,7 +2355,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 72.4,
                     },
                     {
-                        faction = "Horde",
                         npcID = 259962,
                         npcName = "Fimbo Greasemitz",
                         uiMapID = 2548,
@@ -2671,6 +2669,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 42.4,
                     },
                     {
+                        faction = "Alliance",
                         npcID = 7733,
                         npcName = "Innkeeper Fizzgrimble",
                         uiMapID = 1446,
