@@ -1,427 +1,164 @@
 TrainerSpellsBuiltin_Profession = TrainerSpellsBuiltin_Profession or {}
 TrainerSpellsBuiltin_Profession.Tailoring = TrainerSpellsBuiltin_Profession.Tailoring or {
     [1] = {
-        [2393] = {
-            icon = 135030,
-            cost = 25
-        },
-    },
-    [5] = {
-        [3755] = {
-            icon = 133622,
-            cost = 100
-        },
+        [2393] = { cost = 25, icon = 135030 },
+        [3755] = { cost = 100, icon = 133622 },
     },
     [10] = {
-        [2385] = {
-            icon = 135009,
-            cost = 50
-        },
+        [2385] = { cost = 50, icon = 135009 },
     },
     [15] = {
-        [8776] = {
-            icon = 132494,
-            cost = 50
-        },
+        [8776] = { cost = 50, icon = 132494 },
     },
     [20] = {
-        [12045] = {
-            icon = 132539,
-            cost = 50
-        },
-        [1229504] = {
-            icon = 132484,
-            cost = 100
-        },
+        [12045] = { cost = 50, icon = 132539 },
+        [1229504] = { cost = 100, icon = 132484 },
+        [1263425] = { cost = 100, icon = "Interface\\Icons\\inv_banner_03" },
     },
     [25] = {
-        [2392] = {
-            icon = 135029,
-            cost = 50
-        },
-        [2394] = {
-            icon = 135023,
-            cost = 50
-        },
-        [3840] = {
-            icon = 132939,
-            cost = 100
-        },
-        [3914] = {
-            icon = 134586,
-            cost = 50
-        },
-        [7623] = {
-            icon = 132662,
-            cost = 50
-        },
-        [7624] = {
-            icon = 132645,
-            cost = 50
-        },
-        [8465] = {
-            icon = 135016,
-            cost = 50
-        },
+        [2392] = { cost = 50, icon = 135029 },
+        [2394] = { cost = 50, icon = 135023 },
+        [3840] = { cost = 100, icon = 132939 },
+        [3914] = { cost = 50, icon = 134586 },
+        [7623] = { cost = 50, icon = 132662 },
+        [7624] = { cost = 50, icon = 132645 },
+        [8465] = { cost = 50, icon = 135016 },
     },
     [35] = {
-        [2397] = {
-            icon = 133759,
-            cost = 200
-        },
-        [3841] = {
-            icon = 132611,
-            cost = 200
-        },
-        [1257368] = {
-            icon = 236919,
-            cost = 0
-        },
-        [1257369] = {
-            icon = 236918,
-            cost = 0
-        },
+        [2397] = { cost = 200, icon = 133759 },
+        [3841] = { cost = 200, icon = 132611 },
+        [1257368] = { cost = 500, icon = 236919 },
+        [1257369] = { cost = 500, icon = 236918 },
     },
     [40] = {
-        [2386] = {
-            icon = 132543,
-            cost = 200
-        },
-        [2395] = {
-            icon = 132715,
-            cost = 300
-        },
-        [2396] = {
-            icon = 135024,
-            cost = 200
-        },
+        [2386] = { cost = 200, icon = 132543 },
+        [2395] = { cost = 300, icon = 132715 },
+        [2396] = { cost = 200, icon = 135024 },
     },
     [45] = {
-        [3842] = {
-            icon = 134587,
-            cost = 300
-        },
+        [3842] = { cost = 300, icon = 134587 },
     },
     [50] = {
-        [3757] = {
-            icon = 133639,
-            cost = 200
-        },
-        [3909] = {
-            icon = 136249,
-            cost = 500
-        },
-        [12046] = {
-            icon = 134591,
-            cost = 300
-        },
+        [3757] = { cost = 200, icon = 133639 },
+        [3909] = { cost = 500, icon = 136249 },
+        [12046] = { cost = 300, icon = 134591 },
     },
     [55] = {
-        [2402] = {
-            icon = 133762,
-            cost = 250
-        },
-        [2964] = {
-            icon = 132913,
-            cost = 100
-        },
-        [3845] = {
-            icon = 132543,
-            cost = 300
-        },
+        [2402] = { cost = 250, icon = 133762 },
+        [2964] = { cost = 100, icon = 132913 },
+        [3845] = { cost = 300, icon = 132543 },
     },
     [60] = {
-        [2399] = {
-            icon = 132680,
-            cost = 300
-        },
-        [3843] = {
-            icon = 132939,
-            cost = 400
-        },
+        [2399] = { cost = 300, icon = 132680 },
+        [3843] = { cost = 400, icon = 132939 },
     },
     [70] = {
-        [2401] = {
-            icon = 132543,
-            cost = 300
-        },
-        [6521] = {
-            icon = 133763,
-            cost = 400
-        },
+        [2401] = { cost = 300, icon = 132543 },
+        [6521] = { cost = 400, icon = 133763 },
     },
     [80] = {
-        [2406] = {
-            icon = 135025,
-            cost = 200
-        },
+        [2406] = { cost = 200, icon = 135025 },
     },
     [85] = {
-        [3848] = {
-            icon = 135037,
-            cost = 500
-        },
-        [3850] = {
-            icon = 134581,
-            cost = 500
-        },
-        [3866] = {
-            icon = 135029,
-            cost = 250
-        },
-        [8467] = {
-            icon = 135016,
-            cost = 250
-        },
+        [3848] = { cost = 500, icon = 135037 },
+        [3850] = { cost = 500, icon = 134581 },
+        [3866] = { cost = 250, icon = 135029 },
+        [8467] = { cost = 250, icon = 135016 },
     },
     [100] = {
-        [3839] = {
-            icon = 132907,
-            cost = 500
-        },
-        [3855] = {
-            icon = 132539,
-            cost = 750
-        },
+        [3839] = { cost = 500, icon = 132907 },
+        [3855] = { cost = 750, icon = 132539 },
     },
     [105] = {
-        [3852] = {
-            icon = 132939,
-            cost = 750
-        },
+        [3852] = { cost = 750, icon = 132939 },
     },
     [110] = {
-        [6690] = {
-            icon = 132658,
-            cost = 1000
-        },
+        [6690] = { cost = 1000, icon = 132658 },
     },
     [115] = {
-        [8758] = {
-            icon = 134588,
-            cost = 600
-        },
+        [8758] = { cost = 600, icon = 134588 },
     },
     [120] = {
-        [8760] = {
-            icon = 133131,
-            cost = 600
-        },
+        [8760] = { cost = 600, icon = 133131 },
     },
     [125] = {
-        [3813] = {
-            icon = 133628,
-            cost = 800
-        },
-        [3859] = {
-            icon = 132678,
-            cost = 750
-        },
+        [3813] = { cost = 800, icon = 133628 },
+        [3859] = { cost = 750, icon = 132678 },
+        [8483] = { cost = 500, icon = "Interface\\Icons\\inv_shirt_white_01" },
+        [8762] = { cost = 750, icon = "Interface\\Icons\\inv_misc_bandana_01" },
+    },
+    [135] = {
+        [3871] = { cost = 500, icon = "Interface\\Icons\\inv_shirt_08" },
+        [8764] = { cost = 900, icon = "Interface\\Icons\\inv_shirt_04" },
+    },
+    [140] = {
+        [3865] = { cost = 1000, icon = "Interface\\Icons\\inv_fabric_mageweave_03" },
+        [8489] = { cost = 750, icon = "Interface\\Icons\\inv_shirt_red_01" },
+        [8766] = { cost = 1000, icon = "Interface\\Icons\\inv_belt_22" },
+        [8772] = { cost = 1000, icon = "Interface\\Icons\\inv_belt_04" },
+    },
+    [145] = {
+        [8774] = { cost = 1000, icon = "Interface\\Icons\\inv_shoulder_18" },
     },
     [150] = {
-        [1257426] = {
-            icon = 132565,
-            cost = 1450
-        },
-        [1257427] = {
-            icon = 132560,
-            cost = 1450
-        },
-        [1257428] = {
-            icon = 132559,
-            cost = 1450
-        },
-        [1257429] = {
-            icon = 132578,
-            cost = 1450
-        },
-        [1257430] = {
-            icon = 132563,
-            cost = 1450
-        },
-        [1257431] = {
-            icon = 341559,
-            cost = 1450
-        },
+        [3861] = { cost = 1000, icon = "Interface\\Icons\\inv_misc_cape_02" },
+        [8791] = { cost = 2500, icon = "Interface\\Icons\\inv_shirt_04" },
+        [1257426] = { cost = 1450, icon = 132565 },
+        [1257427] = { cost = 1450, icon = 132560 },
+        [1257428] = { cost = 1450, icon = 132559 },
+        [1257429] = { cost = 1450, icon = 132578 },
+        [1257430] = { cost = 1450, icon = 132563 },
+        [1257431] = { cost = 1450, icon = 341559 },
+    },
+    [155] = {
+        [8770] = { cost = 1000, icon = "Interface\\Icons\\inv_chest_cloth_02" },
     },
     [160] = {
-        [8483] = {
-            icon = "Interface\\Icons\\inv_shirt_white_01",
-            cost = 450
-        },
-        [8762] = {
-            icon = "Interface\\Icons\\inv_misc_bandana_01",
-            cost = 675
-        },
+        [8799] = { cost = 3000, icon = "Interface\\Icons\\inv_pants_06" },
     },
     [170] = {
-        [3871] = {
-            icon = "Interface\\Icons\\inv_shirt_08",
-            cost = 450
-        },
-        [8764] = {
-            icon = "Interface\\Icons\\inv_shirt_04",
-            cost = 810
-        },
-        [439100] = {
-            icon = "Interface\\Icons\\ability_ensnare",
-            cost = 900
-        },
+        [12048] = { cost = 4000, icon = "Interface\\Icons\\inv_chest_leather_03" },
+        [12049] = { cost = 4000, icon = "Interface\\Icons\\inv_pants_09" },
+        [439100] = { cost = 900, icon = "Interface\\Icons\\ability_ensnare" },
     },
     [175] = {
-        [3865] = {
-            icon = "Interface\\Icons\\inv_fabric_mageweave_03",
-            cost = 1000
-        },
-        [8489] = {
-            icon = "Interface\\Icons\\inv_shirt_red_01",
-            cost = 675
-        },
-        [8766] = {
-            icon = "Interface\\Icons\\inv_belt_22",
-            cost = 900
-        },
-        [8772] = {
-            icon = "Interface\\Icons\\inv_belt_04",
-            cost = 900
-        },
-        [439098] = {
-            icon = "Interface\\Icons\\ability_ensnare",
-            cost = 1000
-        },
+        [8804] = { cost = 5000, icon = "Interface\\Icons\\inv_gauntlets_05" },
+        [12050] = { cost = 4000, icon = "Interface\\Icons\\inv_chest_cloth_13" },
+        [439098] = { cost = 1000, icon = "Interface\\Icons\\ability_ensnare" },
     },
     [180] = {
-        [8774] = {
-            icon = "Interface\\Icons\\inv_shoulder_18",
-            cost = 900
-        },
+        [12053] = { cost = 5000, icon = "Interface\\Icons\\inv_gauntlets_05" },
+        [12061] = { cost = 2500, icon = "Interface\\Icons\\inv_shirt_orange_01" },
     },
     [185] = {
-        [3861] = {
-            icon = "Interface\\Icons\\inv_misc_cape_02",
-            cost = 900
-        },
-        [8791] = {
-            icon = "Interface\\Icons\\inv_shirt_04",
-            cost = 2250
-        },
-        [439094] = {
-            icon = "Interface\\Icons\\ability_ensnare",
-            cost = 1000
-        },
+        [439094] = { cost = 1000, icon = "Interface\\Icons\\ability_ensnare" },
     },
     [190] = {
-        [8770] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_02",
-            cost = 900
-        },
+        [12065] = { cost = 5000, icon = "Interface\\Icons\\inv_misc_bag_10_black" },
+        [12067] = { cost = 5000, icon = "Interface\\Icons\\inv_gauntlets_18" },
+        [12069] = { cost = 5000, icon = "Interface\\Icons\\inv_chest_cloth_25" },
+        [12070] = { cost = 5000, icon = "Interface\\Icons\\inv_chest_cloth_42" },
     },
-    [195] = {
-        [8799] = {
-            icon = "Interface\\Icons\\inv_pants_06",
-            cost = 2700
-        },
+    [200] = {
+        [12052] = { cost = 5000, icon = "Interface\\Icons\\inv_pants_11" },
+        [12055] = { cost = 5500, icon = "Interface\\Icons\\inv_chest_cloth_38" },
+        [12071] = { cost = 6000, icon = "Interface\\Icons\\inv_gauntlets_09" },
+        [12072] = { cost = 6000, icon = "Interface\\Icons\\inv_misc_bandana_01" },
+        [12073] = { cost = 6000, icon = "Interface\\Icons\\inv_boots_05" },
+        [12074] = { cost = 6000, icon = "Interface\\Icons\\inv_shoulder_25" },
+        [12076] = { cost = 6500, icon = "Interface\\Icons\\inv_shoulder_25" },
+        [12077] = { cost = 5000, icon = "Interface\\Icons\\inv_chest_cloth_21" },
+        [12079] = { cost = 6500, icon = "Interface\\Icons\\inv_misc_bag_10_red" },
+        [12082] = { cost = 7000, icon = "Interface\\Icons\\inv_boots_05" },
+        [12088] = { cost = 7500, icon = "Interface\\Icons\\inv_boots_05" },
     },
     [205] = {
-        [12048] = {
-            icon = "Interface\\Icons\\inv_chest_leather_03",
-            cost = 3600
-        },
-        [12049] = {
-            icon = "Interface\\Icons\\inv_pants_09",
-            cost = 3600
-        },
-        [439086] = {
-            icon = "Interface\\Icons\\ability_ensnare",
-            cost = 4000
-        },
-        [439088] = {
-            icon = "Interface\\Icons\\ability_ensnare",
-            cost = 4000
-        },
+        [12092] = { cost = 7500, icon = "Interface\\Icons\\inv_crown_01" },
+        [18401] = { cost = 10000, icon = "Interface\\Icons\\inv_fabric_purplefire_02" },
+        [439086] = { cost = 4000, icon = "Interface\\Icons\\ability_ensnare" },
+        [439088] = { cost = 4000, icon = "Interface\\Icons\\ability_ensnare" },
     },
     [210] = {
-        [8804] = {
-            icon = "Interface\\Icons\\inv_gauntlets_05",
-            cost = 4500
-        },
-        [12050] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_13",
-            cost = 3600
-        },
-    },
-    [215] = {
-        [12053] = {
-            icon = "Interface\\Icons\\inv_gauntlets_05",
-            cost = 4500
-        },
-        [12061] = {
-            icon = "Interface\\Icons\\inv_shirt_orange_01",
-            cost = 2250
-        },
-    },
-    [225] = {
-        [12065] = {
-            icon = "Interface\\Icons\\inv_misc_bag_10_black",
-            cost = 4500
-        },
-        [12067] = {
-            icon = "Interface\\Icons\\inv_gauntlets_18",
-            cost = 4500
-        },
-        [12069] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_25",
-            cost = 4500
-        },
-        [12070] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_42",
-            cost = 4500
-        },
-    },
-    [230] = {
-        [12072] = {
-            icon = "Interface\\Icons\\inv_misc_bandana_01",
-            cost = 6000
-        },
-        [12073] = {
-            icon = "Interface\\Icons\\inv_boots_05",
-            cost = 6000
-        },
-        [12074] = {
-            icon = "Interface\\Icons\\inv_shoulder_25",
-            cost = 6000
-        },
-    },
-    [235] = {
-        [12077] = {
-            icon = "Interface\\Icons\\inv_chest_cloth_21",
-            cost = 5000
-        },
-        [12079] = {
-            icon = "Interface\\Icons\\inv_misc_bag_10_red",
-            cost = 6500
-        },
-    },
-    [245] = {
-        [12088] = {
-            icon = "Interface\\Icons\\inv_boots_05",
-            cost = 7500
-        },
-    },
-    [250] = {
-        [12092] = {
-            icon = "Interface\\Icons\\inv_crown_01",
-            cost = 7500
-        },
-        [18401] = {
-            icon = "Interface\\Icons\\inv_fabric_purplefire_02",
-            cost = 10000
-        },
-    },
-    [255] = {
-        [18402] = {
-            icon = "Interface\\Icons\\inv_belt_15",
-            cost = 10000
-        },
+        [18402] = { cost = 10000, icon = "Interface\\Icons\\inv_belt_15" },
     },
 }

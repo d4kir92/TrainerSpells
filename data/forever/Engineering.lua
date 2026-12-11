@@ -1,331 +1,148 @@
 TrainerSpellsBuiltin_Profession = TrainerSpellsBuiltin_Profession or {}
 TrainerSpellsBuiltin_Profession.Engineering = TrainerSpellsBuiltin_Profession.Engineering or {
     [20] = {
-        [1230656] = {
-            icon = 133871,
-            cost = 95
-        },
+        [1230656] = { cost = 95, icon = 133871 },
     },
     [30] = {
-        [3922] = {
-            icon = 134068,
-            cost = 109
-        },
-        [3923] = {
-            icon = 133717,
-            cost = 124
-        },
+        [3922] = { cost = 109, icon = 134068 },
+        [3923] = { cost = 124, icon = 133717 },
     },
     [50] = {
-        [3924] = {
-            icon = 133025,
-            cost = 143
-        },
-        [3925] = {
-            icon = 135612,
-            cost = 143
-        },
-        [7430] = {
-            icon = 134520,
-            cost = 143
-        },
+        [3924] = { cost = 150, icon = 133025 },
+        [3925] = { cost = 150, icon = 135612 },
+        [7430] = { cost = 150, icon = 134520 },
     },
     [60] = {
-        [3977] = {
-            icon = 134441,
-            cost = 190
-        },
+        [3977] = { cost = 200, icon = 134441 },
     },
     [65] = {
-        [3926] = {
-            icon = 132997,
-            cost = 214
-        },
+        [3926] = { cost = 214, icon = 132997 },
     },
     [75] = {
-        [3929] = {
-            icon = 133849,
-            cost = 238
-        },
-        [3930] = {
-            icon = 132384,
-            cost = 238
-        },
-        [3931] = {
-            icon = 133714,
-            cost = 238
-        },
+        [3929] = { cost = 250, icon = 133849 },
+        [3930] = { cost = 250, icon = 132384 },
+        [3931] = { cost = 250, icon = 133714 },
     },
     [85] = {
-        [3932] = {
-            icon = "Interface\\Icons\\inv_crate_06",
-            cost = 300
-        },
+        [3932] = { cost = 300, icon = "Interface\\Icons\\inv_crate_06" },
     },
     [90] = {
-        [3973] = {
-            icon = "Interface\\Icons\\inv_ingot_04",
-            cost = 300
-        },
+        [3973] = { cost = 300, icon = "Interface\\Icons\\inv_ingot_04" },
     },
     [100] = {
-        [3934] = {
-            icon = "Interface\\Icons\\inv_helmet_47",
-            cost = 400
-        },
-        [8334] = {
-            icon = "Interface\\Icons\\inv_box_01",
-            cost = 300
-        },
+        [3934] = { cost = 400, icon = "Interface\\Icons\\inv_helmet_47" },
+        [8334] = { cost = 300, icon = "Interface\\Icons\\inv_box_01" },
     },
     [105] = {
-        [3936] = {
-            icon = "Interface\\Icons\\inv_weapon_rifle_07",
-            cost = 420
-        },
-        [3937] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_01",
-            cost = 450
-        },
-        [3938] = {
-            icon = "Interface\\Icons\\inv_gizmo_pipe_01",
-            cost = 450
-        },
+        [3936] = { cost = 420, icon = "Interface\\Icons\\inv_weapon_rifle_07" },
+        [3937] = { cost = 450, icon = "Interface\\Icons\\inv_misc_bomb_01" },
+        [3938] = { cost = 450, icon = "Interface\\Icons\\inv_gizmo_pipe_01" },
     },
     [110] = {
-        [3978] = {
-            icon = "Interface\\Icons\\inv_misc_spyglass_02",
-            cost = 475
-        },
+        [3978] = { cost = 475, icon = "Interface\\Icons\\inv_misc_spyglass_02" },
     },
     [120] = {
-        [3941] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_09",
-            cost = 500
-        },
+        [3941] = { cost = 500, icon = "Interface\\Icons\\inv_misc_bomb_09" },
+        [1249634] = { cost = 500, icon = "Interface\\Icons\\inv_inscription_papyrus" },
     },
     [125] = {
-        [3942] = {
-            icon = "Interface\\Icons\\inv_gizmo_02",
-            cost = 500
-        },
-        [3945] = {
-            icon = "Interface\\Icons\\inv_misc_dust_06",
-            cost = 500
-        },
-        [3946] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_06",
-            cost = 500
-        },
-        [3947] = {
-            icon = "Interface\\Icons\\inv_ammo_bullet_02",
-            cost = 300
-        },
+        [3942] = { cost = 500, icon = "Interface\\Icons\\inv_gizmo_02" },
+        [3945] = { cost = 500, icon = "Interface\\Icons\\inv_misc_dust_06" },
+        [3946] = { cost = 500, icon = "Interface\\Icons\\inv_misc_bomb_06" },
+        [3947] = { cost = 300, icon = "Interface\\Icons\\inv_ammo_bullet_02" },
     },
     [130] = {
-        [3949] = {
-            icon = "Interface\\Icons\\inv_weapon_rifle_07",
-            cost = 550
-        },
+        [3949] = { cost = 550, icon = "Interface\\Icons\\inv_weapon_rifle_07" },
     },
     [135] = {
-        [6458] = {
-            icon = "Interface\\Icons\\inv_misc_spyglass_01",
-            cost = 400
-        },
+        [6458] = { cost = 400, icon = "Interface\\Icons\\inv_misc_spyglass_01" },
     },
     [140] = {
-        [3950] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_05",
-            cost = 600
-        },
+        [3950] = { cost = 600, icon = "Interface\\Icons\\inv_misc_bomb_05" },
     },
     [145] = {
-        [3953] = {
-            icon = "Interface\\Icons\\inv_gizmo_bronzeframework_01",
-            cost = 600
-        },
+        [3953] = { cost = 600, icon = "Interface\\Icons\\inv_gizmo_bronzeframework_01" },
     },
     [150] = {
-        [3955] = {
-            icon = "Interface\\Icons\\spell_nature_polymorph",
-            cost = 750
-        },
-        [3956] = {
-            icon = "Interface\\Icons\\inv_helmet_47",
-            cost = 750
-        },
-        [9271] = {
-            icon = "Interface\\Icons\\inv_misc_food_26",
-            cost = 500
-        },
-        [12584] = {
-            icon = "Interface\\Icons\\inv_battery_02",
-            cost = 1000
-        },
+        [3955] = { cost = 750, icon = "Interface\\Icons\\spell_nature_polymorph" },
+        [3956] = { cost = 750, icon = "Interface\\Icons\\inv_helmet_47" },
+        [9271] = { cost = 500, icon = "Interface\\Icons\\inv_misc_food_26" },
+        [12584] = { cost = 1000, icon = "Interface\\Icons\\inv_battery_02" },
     },
     [160] = {
-        [3958] = {
-            icon = "Interface\\Icons\\inv_spear_05",
-            cost = 800
-        },
+        [3958] = { cost = 800, icon = "Interface\\Icons\\inv_spear_05" },
     },
     [170] = {
-        [3961] = {
-            icon = "Interface\\Icons\\inv_misc_pocketwatch_02",
-            cost = 900
-        },
+        [3961] = { cost = 900, icon = "Interface\\Icons\\inv_misc_pocketwatch_02" },
     },
     [175] = {
-        [3962] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_08",
-            cost = 1000
-        },
-        [3963] = {
-            icon = "Interface\\Icons\\inv_helmet_08",
-            cost = 1000
-        },
-        [12585] = {
-            icon = "Interface\\Icons\\inv_misc_powder_black",
-            cost = 1000
-        },
-        [12586] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_06",
-            cost = 1000
-        },
-        [12590] = {
-            icon = "Interface\\Icons\\inv_misc_screwdriver_02",
-            cost = 1000
-        },
+        [3962] = { cost = 1000, icon = "Interface\\Icons\\inv_misc_bomb_08" },
+        [3963] = { cost = 1000, icon = "Interface\\Icons\\inv_helmet_08" },
+        [12585] = { cost = 1000, icon = "Interface\\Icons\\inv_misc_powder_black" },
+        [12586] = { cost = 1000, icon = "Interface\\Icons\\inv_misc_bomb_06" },
+        [12590] = { cost = 1000, icon = "Interface\\Icons\\inv_misc_screwdriver_02" },
     },
     [185] = {
-        [3965] = {
-            icon = "Interface\\Icons\\inv_crate_05",
-            cost = 1200
-        },
+        [3965] = { cost = 1200, icon = "Interface\\Icons\\inv_crate_05" },
     },
     [190] = {
-        [3967] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_01",
-            cost = 1400
-        },
+        [3967] = { cost = 1400, icon = "Interface\\Icons\\inv_misc_bomb_01" },
     },
     [195] = {
-        [12589] = {
-            icon = "Interface\\Icons\\inv_musket_01",
-            cost = 1300
-        },
+        [12589] = { cost = 1300, icon = "Interface\\Icons\\inv_musket_01" },
     },
     [200] = {
-        [12591] = {
-            icon = "Interface\\Icons\\inv_battery_01",
-            cost = 1500
-        },
-        [15255] = {
-            icon = "Interface\\Icons\\inv_gizmo_03",
-            cost = 1500
-        },
+        [12591] = { cost = 1500, icon = "Interface\\Icons\\inv_battery_01" },
+        [15255] = { cost = 1500, icon = "Interface\\Icons\\inv_gizmo_03" },
     },
     [205] = {
-        [12594] = {
-            icon = "Interface\\Icons\\inv_helmet_47",
-            cost = 1600
-        },
-        [12595] = {
-            icon = "Interface\\Icons\\inv_weapon_rifle_07",
-            cost = 1600
-        },
-        [12715] = {
-            icon = "Interface\\Icons\\inv_scroll_03",
-            cost = 1000
-        },
-        [12717] = {
-            icon = "Interface\\Icons\\inv_helmet_25",
-            cost = 1500
-        },
-        [12718] = {
-            icon = "Interface\\Icons\\inv_helmet_60",
-            cost = 1500
-        },
-        [12760] = {
-            icon = "Interface\\Icons\\spell_fire_selfdestruct",
-            cost = 1500
-        },
+        [12594] = { cost = 1600, icon = "Interface\\Icons\\inv_helmet_47" },
+        [12595] = { cost = 1600, icon = "Interface\\Icons\\inv_weapon_rifle_07" },
+        [12715] = { cost = 1000, icon = "Interface\\Icons\\inv_scroll_03", requires = {20222} },
+        [12716] = { cost = 1500, icon = "Interface\\Icons\\inv_musket_01", requires = {20222} },
+        [12717] = { cost = 1500, icon = "Interface\\Icons\\inv_helmet_25", requires = {20222} },
+        [12718] = { cost = 1500, icon = "Interface\\Icons\\inv_helmet_60", requires = {20222} },
+        [12760] = { cost = 1500, icon = "Interface\\Icons\\spell_fire_selfdestruct", requires = {20222} },
+        [12895] = { cost = 1500, icon = "Interface\\Icons\\inv_scroll_05", requires = {20219} },
+        [12899] = { cost = 1500, icon = "Interface\\Icons\\inv_gizmo_09", requires = {20219} },
+        [13240] = { cost = 1500, icon = "Interface\\Icons\\inv_musket_01", requires = {20222} },
     },
     [210] = {
-        [12596] = {
-            icon = "Interface\\Icons\\inv_ammo_bullet_01",
-            cost = 1700
-        },
+        [12596] = { cost = 1700, icon = "Interface\\Icons\\inv_ammo_bullet_01" },
+        [12897] = { cost = 1500, icon = "Interface\\Icons\\inv_helmet_47", requires = {20219} },
+        [12902] = { cost = 1800, icon = "Interface\\Icons\\inv_misc_net_01", requires = {20219} },
     },
     [215] = {
-        [12599] = {
-            icon = "Interface\\Icons\\inv_gizmo_mithrilcasing_01",
-            cost = 1800
-        },
-        [12603] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_02",
-            cost = 1800
-        },
+        [12599] = { cost = 1800, icon = "Interface\\Icons\\inv_gizmo_mithrilcasing_01" },
+        [12603] = { cost = 1800, icon = "Interface\\Icons\\inv_misc_bomb_02" },
+        [12903] = { cost = 2000, icon = "Interface\\Icons\\inv_belt_06", requires = {20219} },
     },
     [225] = {
-        [8895] = {
-            icon = "Interface\\Icons\\inv_gizmo_rocketboot_01",
-            cost = 2200
-        },
+        [8895] = { cost = 2200, icon = "Interface\\Icons\\inv_gizmo_rocketboot_01", requires = {20222} },
+        [12905] = { cost = 2200, icon = "Interface\\Icons\\inv_boots_02", requires = {20219} },
     },
     [230] = {
-        [12618] = {
-            icon = "Interface\\Icons\\inv_helmet_47",
-            cost = 2200
-        },
-        [12755] = {
-            icon = "Interface\\Icons\\inv_gizmo_06",
-            cost = 2400
-        },
+        [12618] = { cost = 2200, icon = "Interface\\Icons\\inv_helmet_47" },
+        [12755] = { cost = 2400, icon = "Interface\\Icons\\inv_gizmo_06", requires = {20222} },
+        [12906] = { cost = 2400, icon = "Interface\\Icons\\spell_magic_polymorphchicken", requires = {20219} },
     },
     [235] = {
-        [12619] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_07",
-            cost = 2400
-        },
-        [12754] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_04",
-            cost = 2600
-        },
+        [12619] = { cost = 2400, icon = "Interface\\Icons\\inv_misc_bomb_07" },
+        [12754] = { cost = 2600, icon = "Interface\\Icons\\inv_misc_bomb_04", requires = {20222} },
+        [12907] = { cost = 2600, icon = "Interface\\Icons\\inv_helmet_49", requires = {20219} },
     },
     [240] = {
-        [12908] = {
-            icon = "Interface\\Icons\\spell_fire_flamebolt",
-            cost = 2800
-        },
+        [12759] = { cost = 2800, icon = "Interface\\Icons\\inv_gizmo_08", requires = {20219} },
+        [12908] = { cost = 2800, icon = "Interface\\Icons\\spell_fire_flamebolt", requires = {20222} },
     },
     [245] = {
-        [12621] = {
-            icon = "Interface\\Icons\\inv_ammo_bullet_01",
-            cost = 2800
-        },
-        [12622] = {
-            icon = "Interface\\Icons\\inv_helmet_44",
-            cost = 2800
-        },
-        [12758] = {
-            icon = "Interface\\Icons\\inv_helmet_49",
-            cost = 3000
-        },
+        [12621] = { cost = 2800, icon = "Interface\\Icons\\inv_ammo_bullet_01" },
+        [12622] = { cost = 2800, icon = "Interface\\Icons\\inv_helmet_44" },
+        [12758] = { cost = 3000, icon = "Interface\\Icons\\inv_helmet_49", requires = {20222} },
     },
     [250] = {
-        [19567] = {
-            icon = "Interface\\Icons\\inv_egg_05",
-            cost = 4000
-        },
-        [19788] = {
-            icon = "Interface\\Icons\\inv_misc_ammo_gunpowder_01",
-            cost = 4000
-        },
-        [23070] = {
-            icon = "Interface\\Icons\\inv_misc_bomb_06",
-            cost = 5000
-        },
+        [19567] = { cost = 4000, icon = "Interface\\Icons\\inv_egg_05" },
+        [19788] = { cost = 4000, icon = "Interface\\Icons\\inv_misc_ammo_gunpowder_01" },
+        [23070] = { cost = 5000, icon = "Interface\\Icons\\inv_misc_bomb_06" },
     },
 }

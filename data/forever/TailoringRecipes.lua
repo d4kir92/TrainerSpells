@@ -3922,21 +3922,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
         },
         [235] = {
-            [18422] = {
-                icon = "Interface\\Icons\\inv_misc_cape_18",
-                source = "Dropped by Overmaster Pyron (Synthetic AreaID: Eastern Kingdoms continent map)",
-                sourceLocations = {
-                    {
-                        npcID = 9026,
-                        npcName = "Overmaster Pyron",
-                        drop = true,
-                        uiMapID = 1415,
-                        zoneName = "Synthetic AreaID: Eastern Kingdoms continent map",
-                        x = 46.8,
-                        y = 67.7,
-                    },
-                },
-            },
             [18423] = {
                 icon = "Interface\\Icons\\inv_boots_05",
                 source = "Sold by Darnall (Moonglade)",
@@ -4343,6 +4328,21 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
         },
         [275] = {
+            [18422] = {
+                icon = "Interface\\Icons\\inv_misc_cape_18",
+                source = "Dropped by Overmaster Pyron (Synthetic AreaID: Eastern Kingdoms continent map)",
+                sourceLocations = {
+                    {
+                        npcID = 9026,
+                        npcName = "Overmaster Pyron",
+                        drop = true,
+                        uiMapID = 1415,
+                        zoneName = "Synthetic AreaID: Eastern Kingdoms continent map",
+                        x = 46.8,
+                        y = 67.7,
+                    },
+                },
+            },
             [18448] = {
                 icon = "Interface\\Icons\\inv_shoulder_02",
                 source = "World drop",

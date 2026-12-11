@@ -1,59 +1,29 @@
 TrainerSpellsBuiltin_Profession = TrainerSpellsBuiltin_Profession or {}
 TrainerSpellsBuiltin_Profession.Cooking = TrainerSpellsBuiltin_Profession.Cooking or {
-    [10] = {
-        [2539] = {
-            icon = 134021,
-            cost = 50
-        },
+    [1] = {
+        [1229737] = { cost = 100, icon = 7808148 },
     },
-    [20] = {
-        [1229737] = {
-            icon = 7808148,
-            cost = 100
-        },
+    [10] = {
+        [2539] = { cost = 50, icon = 134021 },
     },
     [50] = {
-        [2541] = {
-            icon = 134021,
-            cost = 100
-        },
-        [3102] = {
-            icon = 133971,
-            cost = 500
-        },
-        [6499] = {
-            icon = 134432,
-            cost = 100
-        },
+        [2541] = { cost = 100, icon = 134021 },
+        [3102] = { cost = 500, icon = 133971 },
+        [6499] = { cost = 100, icon = 134432 },
     },
     [75] = {
-        [2544] = {
-            icon = 133950,
-            cost = 200
-        },
+        [2544] = { cost = 200, icon = 133950 },
     },
     [80] = {
-        [2546] = {
-            icon = 134004,
-            cost = 150
-        },
+        [2546] = { cost = 150, icon = 134004 },
     },
     [125] = {
-        [6500] = {
-            icon = 134431,
-            cost = 300
-        },
+        [6500] = { cost = 300, icon = 134431 },
     },
     [175] = {
-        [4094] = {
-            icon = "Interface\\Icons\\inv_misc_food_18",
-            cost = 450
-        },
+        [4094] = { cost = 500, icon = "Interface\\Icons\\inv_misc_food_18" },
     },
     [200] = {
-        [21175] = {
-            icon = 134022,
-            cost = 4000
-        },
+        [21175] = { cost = 4000, icon = 134022 },
     },
 }
