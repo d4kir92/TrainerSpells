@@ -2,6 +2,22 @@ local _, TrainerSpells = ...
 TrainerSpells_Global = TrainerSpells_Global or {}
 TrainerSpells_Global.characters = TrainerSpells_Global.characters or {}
 local RECIPE_ITEM_CLASS = Enum and Enum.ItemClass and Enum.ItemClass.Recipe or 9
+local SKILL_CAP_BOOKS = {
+    [16072] = 225,
+    [16083] = 225,
+    [16084] = 225,
+    [22012] = 375,
+    [27532] = 375,
+    [27736] = 375
+}
+local SKILL_CAP_SPELLS = {
+    [3413] = 225,
+    [7732] = 225,
+    [7924] = 225,
+    [27028] = 375,
+    [33095] = 375,
+    [33359] = 375
+}
 local RECIPE_SUBCLASS_TO_PROFESSION = {
     [1] = "Leatherworking",
     [2] = "Tailoring",
@@ -254,8 +270,63 @@ local function GetRecipeProfession(recipeID, itemSubclassID)
 end
 
 local function GetCharacterDisplayName(character, currentRealm)
+    if type(character) ~= "table" or not character.name then return nil end
     if character.realm and character.realm ~= "" and character.realm ~= currentRealm then return character.name .. "-" .. character.realm end
     return character.name
+end
+
+function TrainerSpells:IsRecipeAltTooltipsEnabled()
+    return TrainerSpells_Character ~= nil and TrainerSpells_Character.recipeAltTooltips == true
+end
+
+function TrainerSpells:GetOtherSavedRecipeCharacters()
+    local list = {}
+    if type(TrainerSpells_Global) ~= "table" or type(TrainerSpells_Global.characters) ~= "table" then return list end
+    local currentKey, _, currentRealm = self:GetPlayerCharacterKey()
+    for characterKey, character in pairs(TrainerSpells_Global.characters) do
+        if characterKey ~= currentKey and type(character) == "table" then
+            local name = GetCharacterDisplayName(character, currentRealm) or tostring(characterKey)
+            local profNames = {}
+            if type(character.professions) == "table" then
+                for profKey, prof in pairs(character.professions) do
+                    local profLabel = type(prof) == "table" and prof.name or self:GetProfessionName(profKey)
+                    if profLabel and profLabel ~= "" then table.insert(profNames, profLabel) end
+                end
+                table.sort(profNames)
+            end
+
+            local label = #profNames > 0 and (name .. " (" .. table.concat(profNames, ", ") .. ")") or name
+            table.insert(list, {
+                key = characterKey,
+                name = name,
+                label = label
+            })
+        end
+    end
+
+    table.sort(list, function(a, b) return a.name < b.name end)
+    return list
+end
+
+function TrainerSpells:RemoveSavedRecipeCharacter(characterKey)
+    if not characterKey or type(TrainerSpells_Global) ~= "table" or type(TrainerSpells_Global.characters) ~= "table" then return false end
+    if TrainerSpells_Global.characters[characterKey] == nil then return false end
+    TrainerSpells_Global.characters[characterKey] = nil
+    return true
+end
+
+function TrainerSpells:ClearOtherSavedRecipeCharacters()
+    if type(TrainerSpells_Global) ~= "table" or type(TrainerSpells_Global.characters) ~= "table" then return 0 end
+    local currentKey = self:GetPlayerCharacterKey()
+    local removed = 0
+    for characterKey in pairs(TrainerSpells_Global.characters) do
+        if characterKey ~= currentKey then
+            TrainerSpells_Global.characters[characterKey] = nil
+            removed = removed + 1
+        end
+    end
+
+    return removed
 end
 
 local function IsCurrentCharacterRecipeKnown(recipeID)
@@ -304,6 +375,42 @@ local function GetTooltipItemID(tooltipData, itemLink)
     if type(itemLink) == "string" then return tonumber(itemLink:match("item:(%d+)")) end
 end
 
+local function GetSkillCapBookMax(recipeID, itemID)
+    if itemID and SKILL_CAP_BOOKS[itemID] then return SKILL_CAP_BOOKS[itemID] end
+    if recipeID and SKILL_CAP_SPELLS[recipeID] then return SKILL_CAP_SPELLS[recipeID] end
+    return nil
+end
+
+local function IsCharacterMissingRecipe(character, characterKey, currentKey, professionKey, recipeID, capMax)
+    local profession = character.professions and character.professions[professionKey]
+    if not profession then return false end
+    if capMax then
+        local maxSkill = tonumber(profession.maxSkillLevel) or 0
+        if maxSkill <= 0 then return false end
+        if maxSkill >= capMax then return false end
+        if characterKey == currentKey and IsCurrentCharacterRecipeKnown(recipeID) == true then return false end
+        return true
+    end
+
+    if not profession.recipesScanned then return false end
+    local known
+    if characterKey == currentKey then known = IsCurrentCharacterRecipeKnown(recipeID) end
+    if known == nil and profession.recipes then known = profession.recipes[recipeID] and true or false end
+    return known == false
+end
+
+local function CollectMissingCharacters(currentKey, currentRealm, professionKey, recipeID, capMax)
+    local missing = {}
+    local isForever = TrainerSpells:IsForever()
+    for characterKey, character in pairs(TrainerSpells_Global.characters) do
+        if type(character) == "table" and (not isForever or character.name and character.name:find(" ", 1, true)) and IsCharacterMissingRecipe(character, characterKey, currentKey, professionKey, recipeID, capMax) then
+            local displayName = GetCharacterDisplayName(character, currentRealm)
+            if displayName then table.insert(missing, displayName) end
+        end
+    end
+    return missing
+end
+
 local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
     local itemLink = tooltipData and tooltipData.hyperlink
     if not itemLink and tooltip.GetItem then _, itemLink = tooltip:GetItem() end
@@ -319,18 +426,11 @@ local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
     local playerSkill
     if recipeID and professionKey then
         local currentKey, _, currentRealm = TrainerSpells:GetPlayerCharacterKey()
-        local isForever = TrainerSpells:IsForever()
         local currentChar = currentKey and TrainerSpells_Global.characters[currentKey]
         local currentProf = currentChar and currentChar.professions and currentChar.professions[professionKey]
         if currentProf and tonumber(currentProf.skillLevel) then playerSkill = tonumber(currentProf.skillLevel) end
-        for characterKey, character in pairs(TrainerSpells_Global.characters) do
-            if not isForever or character.name and character.name:find(" ", 1, true) then
-                local profession = character.professions and character.professions[professionKey]
-                local known
-                if characterKey == currentKey then known = IsCurrentCharacterRecipeKnown(recipeID) end
-                if known == nil and profession and profession.recipes then known = profession.recipes[recipeID] and true or false end
-                if profession and profession.recipesScanned and known == false then table.insert(missing, GetCharacterDisplayName(character, currentRealm)) end
-            end
+        if TrainerSpells:IsRecipeAltTooltipsEnabled() then
+            missing = CollectMissingCharacters(currentKey, currentRealm, professionKey, recipeID, GetSkillCapBookMax(recipeID, itemID))
         end
     end
 

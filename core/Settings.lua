@@ -249,6 +249,8 @@ function TrainerSpells:GetSettingsWindow()
             func = function(value) TrainerSpells_Character.recipeTooltips = value end
         })
 
+        if self.IsRecipeAltTooltipsEnabled then self:AddRecipeAltTooltipSettings(win) end
+
         if self.AutoRanks then
             local autoRanks = self.AutoRanks.Settings()
             win:AddCategory({
@@ -585,6 +587,81 @@ end
 
 function TrainerSpells:ToggleSettings()
     self:GetSettingsWindow():Toggle()
+end
+
+function TrainerSpells:AddRecipeAltTooltipSettings(win)
+    local altTooltipsBox = win:AddCheckbox({
+        label = "LID_RECIPE_ALT_TOOLTIPS",
+        tooltip = "LID_RECIPE_ALT_TOOLTIPS_DESC",
+        added = "2026-12-27",
+        value = TrainerSpells_Character.recipeAltTooltips == true,
+        func = function(value)
+            TrainerSpells_Character.recipeAltTooltips = value
+            win:UpdateDependencies()
+        end
+    })
+
+    local function HasOtherSavedCharacters()
+        return self.GetOtherSavedRecipeCharacters ~= nil and #self:GetOtherSavedRecipeCharacters() > 0
+    end
+
+    local function RemoveCharacter(info)
+        if self:RemoveSavedRecipeCharacter(info.key) then
+            self:MSG(self:Trans("LID_RECIPE_REMOVED_CHARACTER"):format(info.name))
+        end
+        win:UpdateDependencies()
+    end
+
+    local function OpenRemoveCharacterMenu(btn)
+        local others = self:GetOtherSavedRecipeCharacters()
+        if #others == 0 then
+            self:MSG(self:Trans("LID_RECIPE_NO_OTHER_CHARACTERS"))
+            win:UpdateDependencies()
+            return
+        end
+
+        local entries = {}
+        for _, info in ipairs(others) do
+            table.insert(entries, {
+                text = info.label,
+                func = function() RemoveCharacter(info) end
+            })
+        end
+
+        self:ShowContextMenu(btn, entries, btn)
+    end
+
+    local function ClearOtherCharacters()
+        local removed = self:ClearOtherSavedRecipeCharacters()
+        if removed > 0 then
+            self:MSG(self:Trans("LID_RECIPE_CLEARED_CHARACTERS"):format(removed))
+        else
+            self:MSG(self:Trans("LID_RECIPE_NO_OTHER_CHARACTERS"))
+        end
+        win:UpdateDependencies()
+    end
+
+    local charActions = win:AddActionRow({
+        search = "recipe alt character purge remove clear tooltip",
+        added = "2026-12-27",
+        whatsNew = false,
+        buttons = {
+            {
+                label = "LID_RECIPE_REMOVE_CHARACTER",
+                tooltip = "LID_RECIPE_REMOVE_CHARACTER_DESC",
+                func = OpenRemoveCharacterMenu
+            },
+            {
+                label = "LID_RECIPE_CLEAR_CHARACTERS",
+                tooltip = "LID_RECIPE_CLEAR_CHARACTERS_DESC",
+                func = ClearOtherCharacters
+            }
+        }
+    })
+
+    win:AddDependency(charActions, HasOtherSavedCharacters, 1)
+    win:AddRequirement(charActions, altTooltipsBox)
+    win:HookScript("OnShow", function() win:UpdateDependencies() end)
 end
 
 function TrainerSpells:AddTrainAllSetting(win, inNotice)
