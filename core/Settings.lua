@@ -40,16 +40,20 @@ function TrainerSpells:RefreshLanguage()
         local shown = win:IsShown()
         local point = {win:GetPoint(1)}
         local width, height = win:GetSize()
+        local activeKey = win.activePage and win.activePage.key or nil
         win:Hide()
         self.SettingsWindow = nil
         self.SettingCheckboxes = {}
         if shown then
             self:ToggleSettings()
             local newWin = self.SettingsWindow
-            if newWin and point[1] then
-                newWin:ClearAllPoints()
-                newWin:SetPoint(unpack(point))
-                newWin:SetSize(width, height)
+            if newWin then
+                if activeKey and newWin.SelectPage then newWin:SelectPage(activeKey) end
+                if point[1] then
+                    newWin:ClearAllPoints()
+                    newWin:SetPoint(unpack(point))
+                    newWin:SetSize(width, height)
+                end
             end
         end
     end
@@ -59,69 +63,6 @@ function TrainerSpells:RefreshLanguage()
     if self.SkillBar and self.SkillBar.Refresh then self.SkillBar.Refresh() end
     if TrainerSpells_Refresh then TrainerSpells_Refresh() end
     if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
-end
-
-function TrainerSpells:AddLanguageButton(win)
-    local function SelectLanguage(lang)
-        self:SetLanguage(lang)
-        if win:IsShown() then win:Raise() end
-    end
-
-    local function LanguageMenu(_, root)
-        root:CreateTitle(self:Trans("LID_LANGUAGE"))
-        for _, info in ipairs(self.LANGUAGES) do
-            local lang = info[2]
-            root:CreateRadio(format("%s (%s)", info[1], lang), function() return self:GetLanguage() == lang end, function() SelectLanguage(lang) end)
-        end
-    end
-
-    local parent = win.titleBar or win
-    local button
-    if self:GetWoWBuild() == "RETAIL" and self:CheckTemplates("WowStyle1DropdownTemplate") then
-        button = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
-        button:SetScale(0.8)
-        button:SetSize(162.5, 25)
-        button:SetPoint("TOPLEFT", parent, "TOPLEFT", 10, -1.25)
-        button:SetSelectionText(function() return self:GetLanguageName() end)
-        button:SetTooltip(function(tooltip) tooltip:SetText(self:Trans("LID_LANGUAGE")) end)
-        button:SetupMenu(LanguageMenu)
-    else
-        button = self:CreateButton(nil, parent)
-        button:SetSize(130, 20)
-        button:SetPoint("TOPLEFT", parent, "TOPLEFT", 7, -2)
-        button.Arrow = button:CreateTexture(nil, "OVERLAY")
-        button.Arrow:SetTexture("Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up")
-        button.Arrow:SetSize(16, 16)
-        button.Arrow:SetPoint("RIGHT", button, "RIGHT", -2, 0)
-        button:SetScript("OnClick", function(sel)
-            if MenuUtil and MenuUtil.CreateContextMenu then
-                MenuUtil.CreateContextMenu(sel, LanguageMenu)
-            else
-                local current = 1
-                for i, info in ipairs(self.LANGUAGES) do
-                    if info[2] == self:GetLanguage() then current = i end
-                end
-
-                SelectLanguage(self.LANGUAGES[current % #self.LANGUAGES + 1][2])
-            end
-        end)
-
-        button:SetScript("OnEnter", function(sel)
-            GameTooltip:SetOwner(sel, "ANCHOR_RIGHT")
-            GameTooltip:SetText(self:Trans("LID_LANGUAGE"))
-            GameTooltip:Show()
-        end)
-
-        button:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    end
-
-    local function RefreshButton()
-        button:SetText(self:GetLanguageName())
-    end
-
-    RefreshButton()
-    win.Language = button
-    return RefreshButton
 end
 
 TrainerSpells.TabSettings = {}
@@ -199,122 +140,35 @@ end
 
 function TrainerSpells:GetSettingsWindow()
     if not self.SettingsWindow then
+        if self.GetDesign == nil then
+            self:InitAddonDesign({
+                getDB = function() return TrainerSpells_Global end,
+                key = "DESIGN",
+                default = "modern"
+            })
+        end
+
         local win = self:CreateUIWindow({
             name = "TrainerSpellsSettings",
             title = self:GetSettingsWindowTitle(),
-            width = 520,
+            width = 700,
             height = 600,
-            navigation = true
+            minWidth = 580,
+            minHeight = 300,
+            navigation = "pages",
+            navWidth = 192,
+            design = self:GetDesign()
         })
 
         self.SettingsWindow = win
-        self:AddLanguageButton(win)
+        win:SuspendLayout()
         win:AddSearch()
-        win:AddCategory({
-            label = "LID_GENERAL",
-            key = "general"
-        })
-
-        win:AddCheckbox({
-            label = "LID_SHOWMINIMAPBUTTON",
-            added = "2026-10-07",
-            value = TrainerSpells_Character.showMinimapButton ~= false,
-            func = function(value)
-                TrainerSpells_Character.showMinimapButton = value
-                if value then
-                    self:ShowMMBtn("TrainerSpells")
-                else
-                    self:HideMMBtn("TrainerSpells")
-                end
-            end
-        })
-
-        if self.WhatsNew then self.WhatsNew:AddSettingsCheckbox(win, "2026-11-12") end
-        if self.Pricing.IsForever() then self:AddTrainAllSetting(win) end
-
-        if self.HunterBeasts then
-            win:AddCheckbox({
-                label = "LID_SHOW_BEAST_TOOLTIPS",
-                added = "2026-11-09",
-                value = TrainerSpells_Character.showBeastTooltips ~= false,
-                func = function(value) TrainerSpells_Character.showBeastTooltips = value end
-            })
-        end
-
-        win:AddCheckbox({
-            label = "LID_RECIPE_TOOLTIPS",
-            tooltip = "LID_RECIPE_TOOLTIPS_DESC",
-            added = "2026-12-09",
-            value = TrainerSpells_Character.recipeTooltips ~= false,
-            func = function(value) TrainerSpells_Character.recipeTooltips = value end
-        })
-
-        if self.IsRecipeAltTooltipsEnabled then self:AddRecipeAltTooltipSettings(win) end
-
-        if self.AutoRanks then
-            local autoRanks = self.AutoRanks.Settings()
-            win:AddCategory({
-                label = "LID_SETTINGS_AUTORANKS",
-                key = "autoranks",
-                added = "2026-11-04"
-            })
-
-            local autoRanksBox = win:AddCheckbox({
-                label = "LID_AUTORANKS",
-                added = "2026-11-04",
-                value = autoRanks.autoSpellRanks,
-                func = function(value)
-                    TrainerSpells_Character.autoSpellRanks = value
-                    win:UpdateDependencies()
-                    if value then self.AutoRanks.Schedule(0.2) end
-                end
-            })
-
-            local reportBox = win:AddCheckbox({
-                label = "LID_AUTORANKS_REPORT",
-                added = "2026-11-04",
-                value = autoRanks.autoSpellRanksReport,
-                func = function(value) TrainerSpells_Character.autoSpellRanksReport = value end
-            })
-
-            win:AddDependency(reportBox, function() return TrainerSpells_Character.autoSpellRanks ~= false end)
-            win:AddRequirement(reportBox, autoRanksBox)
-        end
-
-        win:AddCategory({
-            label = "LID_SETTINGS_PRICES",
-            key = "prices"
-        })
-
-        win:AddDropdown({
-            label = "LID_SETTINGS_PRICEDISPLAY",
-            added = "2026-10-07",
-            value = TrainerSpells.Pricing.GetDisplayMode(),
-            choices = {
-                {
-                    value = "both",
-                    label = "LID_SETTINGS_PRICEDISPLAY_BOTH"
-                },
-                {
-                    value = "discounted",
-                    label = "LID_SETTINGS_PRICEDISPLAY_DISCOUNTED"
-                },
-                {
-                    value = "base",
-                    label = "LID_SETTINGS_PRICEDISPLAY_BASE"
-                }
-            },
-            func = function(value)
-                TrainerSpells_Character.priceDisplay = value
-                if TrainerSpells_Refresh then TrainerSpells_Refresh() end
-                if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
-            end
-        })
-
         for _, category in ipairs({
             {
                 label = "LID_SETTINGS_SPELLBOOK",
                 key = "spellbook",
+                navIcon = "Interface\\Icons\\INV_Misc_Book_09",
+                navSection = "LID_NAV_INTERFACE",
                 layout = "spellbookLayout",
                 compendium = "compendium_class",
                 compendiumLabel = "LID_SETTINGS_COMPENDIUM_CLASS",
@@ -323,6 +177,8 @@ function TrainerSpells:GetSettingsWindow()
             {
                 label = "LID_PROFESSIONS",
                 key = "professions",
+                navIcon = "Interface\\Icons\\Trade_BlackSmithing",
+                navSection = "LID_NAV_INTERFACE",
                 layout = "professionLayout",
                 compendium = "compendium_professions",
                 compendiumLabel = "LID_SETTINGS_COMPENDIUM_PROFESSIONS",
@@ -331,7 +187,10 @@ function TrainerSpells:GetSettingsWindow()
         }) do
             win:AddCategory({
                 label = category.label,
-                key = category.key
+                key = category.key,
+                level = 1,
+                navIcon = category.navIcon,
+                navSection = category.navSection
             })
 
             local function AddParent(key, label)
@@ -404,7 +263,7 @@ function TrainerSpells:GetSettingsWindow()
                 local skillHeader = win:AddCategory({
                     label = "LID_SETTINGS_SKILLUP",
                     key = "professions_skillup",
-                    sub = true,
+                    level = 2,
                     desc = blocked and "LID_SKILLUP_FOREVER_CONFLICT" or nil,
                     added = "2026-12-10"
                 })
@@ -482,6 +341,101 @@ function TrainerSpells:GetSettingsWindow()
             end
         end
 
+        win:AddCategory({
+            label = "LID_NAV_TOOLTIPS",
+            key = "tooltips",
+            level = 1,
+            navIcon = "Interface\\Icons\\INV_Misc_Note_02",
+            navSection = "LID_NAV_FEATURES"
+        })
+
+        if self.HunterBeasts then
+            win:AddCheckbox({
+                label = "LID_SHOW_BEAST_TOOLTIPS",
+                added = "2026-11-09",
+                value = TrainerSpells_Character.showBeastTooltips ~= false,
+                func = function(value) TrainerSpells_Character.showBeastTooltips = value end
+            })
+        end
+
+        win:AddCheckbox({
+            label = "LID_RECIPE_TOOLTIPS",
+            tooltip = "LID_RECIPE_TOOLTIPS_DESC",
+            added = "2026-12-09",
+            value = TrainerSpells_Character.recipeTooltips ~= false,
+            func = function(value) TrainerSpells_Character.recipeTooltips = value end
+        })
+
+        if self.IsRecipeAltTooltipsEnabled then self:AddRecipeAltTooltipSettings(win) end
+
+        win:AddCategory({
+            label = "LID_SETTINGS_PRICES",
+            key = "prices",
+            level = 1,
+            navIcon = "Interface\\Icons\\INV_Misc_Coin_01",
+            navSection = "LID_NAV_FEATURES"
+        })
+
+        win:AddDropdown({
+            label = "LID_SETTINGS_PRICEDISPLAY",
+            added = "2026-10-07",
+            value = TrainerSpells.Pricing.GetDisplayMode(),
+            choices = {
+                {
+                    value = "both",
+                    label = "LID_SETTINGS_PRICEDISPLAY_BOTH"
+                },
+                {
+                    value = "discounted",
+                    label = "LID_SETTINGS_PRICEDISPLAY_DISCOUNTED"
+                },
+                {
+                    value = "base",
+                    label = "LID_SETTINGS_PRICEDISPLAY_BASE"
+                }
+            },
+            func = function(value)
+                TrainerSpells_Character.priceDisplay = value
+                if TrainerSpells_Refresh then TrainerSpells_Refresh() end
+                if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
+            end
+        })
+
+        if self.Pricing.IsForever() then self:AddTrainAllSetting(win) end
+
+        if self.AutoRanks then
+            local autoRanks = self.AutoRanks.Settings()
+            win:AddCategory({
+                label = "LID_SETTINGS_AUTORANKS",
+                key = "autoranks",
+                level = 1,
+                navIcon = "Interface\\Icons\\Spell_Holy_GreaterHeal",
+                navSection = "LID_NAV_FEATURES",
+                added = "2026-11-04"
+            })
+
+            local autoRanksBox = win:AddCheckbox({
+                label = "LID_AUTORANKS",
+                added = "2026-11-04",
+                value = autoRanks.autoSpellRanks,
+                func = function(value)
+                    TrainerSpells_Character.autoSpellRanks = value
+                    win:UpdateDependencies()
+                    if value then self.AutoRanks.Schedule(0.2) end
+                end
+            })
+
+            local reportBox = win:AddCheckbox({
+                label = "LID_AUTORANKS_REPORT",
+                added = "2026-11-04",
+                value = autoRanks.autoSpellRanksReport,
+                func = function(value) TrainerSpells_Character.autoSpellRanksReport = value end
+            })
+
+            win:AddDependency(reportBox, function() return TrainerSpells_Character.autoSpellRanks ~= false end)
+            win:AddRequirement(reportBox, autoRanksBox)
+        end
+
         if self.RefreshRecipeNameplates then
             local function RefreshNameplates()
                 self:RefreshRecipeNameplates()
@@ -490,6 +444,9 @@ function TrainerSpells:GetSettingsWindow()
             win:AddCategory({
                 label = "LID_SETTINGS_NAMEPLATES",
                 key = "nameplates",
+                level = 1,
+                navIcon = "Interface\\Icons\\Ability_Hunter_SniperShot",
+                navSection = "LID_NAV_DISPLAY",
                 added = "2026-12-03"
             })
 
@@ -578,8 +535,36 @@ function TrainerSpells:GetSettingsWindow()
             end
         end
 
+        win:AddCategory({
+            label = "LID_GENERAL",
+            key = "GENERAL",
+            level = 1,
+            navIcon = "Interface\\Icons\\Trade_Engineering",
+            navSection = "LID_NAV_ADDON"
+        })
+
+        win:AddAddonGeneralSettings({
+            getDB = function() return TrainerSpells_Global end,
+            designAdded = "2026-12-28",
+            mmBtnName = "TrainerSpells",
+            mmBtnAdded = "2026-10-07",
+            getMMBtn = function() return TrainerSpells_Character.showMinimapButton ~= false end,
+            setMMBtn = function(value)
+                TrainerSpells_Character.showMinimapButton = value
+                if value then
+                    self:ShowMMBtn("TrainerSpells")
+                else
+                    self:HideMMBtn("TrainerSpells")
+                end
+            end,
+            compKey = "ADDONCOMPARTMENT",
+            compAdded = "2026-12-28",
+            whatsNew = self.WhatsNew,
+            whatsNewAdded = "2026-11-12"
+        })
+
         win:UpdateDependencies()
-        win:Layout()
+        win:ResumeLayout()
     end
 
     return self.SettingsWindow
@@ -694,14 +679,33 @@ end
 function TrainerSpells:InitializeSettings()
     TrainerSpells_Global = TrainerSpells_Global or {}
     TrainerSpells_Global.whatsNew = TrainerSpells_Global.whatsNew or {}
+    self:InitAddonDesign({
+        getDB = function() return TrainerSpells_Global end,
+        key = "DESIGN",
+        default = "modern"
+    })
+
     self.WhatsNew = self:CreateUIWhatsNew({
         name = "TrainerSpellsWhatsNew",
         title = self:GetSettingsWindowTitle(),
         db = TrainerSpells_Global.whatsNew,
         since = "2026-11-12",
-        getSettings = function() return self:GetSettingsWindow() end,
-        addLanguageButton = function(win) return self:AddLanguageButton(win) end
+        getSettings = function() return self:GetSettingsWindow() end
     })
+
+    if self.WhatsNew and self.WhatsNew.ShowIfNew then
+        local origShowIfNew = self.WhatsNew.ShowIfNew
+        local function ShowWhatsNewSafe(notice)
+            if InCombatLockdown() then
+                TrainerSpells:After(3, function() ShowWhatsNewSafe(notice) end, "WhatsNewCombat")
+                return
+            end
+
+            origShowIfNew(notice)
+        end
+
+        self.WhatsNew.ShowIfNew = ShowWhatsNewSafe
+    end
 
     self:LoadTabSettings()
     self.SettingsReady = true
@@ -711,6 +715,7 @@ function TrainerSpells:InitializeSettings()
         icon = TrainerSpells:GetAddonIcon(),
         dbtab = TrainerSpells_Character,
         dbkey = "showMinimapButton",
+        addoncompEnabled = TrainerSpells_Global.ADDONCOMPARTMENT ~= false,
         vTT = {{"TrainerSpells"}, {self:Trans("LID_SETTINGS_OPEN")}, {self:Trans("LID_SHIFTRIGHTCLICK"), self:Trans("LID_HIDEMINIMAPBUTTON")}},
         funcL = function() self:ToggleSettings() end,
         funcR = function() self:ToggleSettings() end,
