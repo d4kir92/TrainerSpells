@@ -1707,6 +1707,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -1715,6 +1717,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1769,6 +1773,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1778,6 +1784,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1793,6 +1801,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1802,6 +1812,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1817,6 +1829,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1826,6 +1840,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1841,6 +1857,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1850,6 +1868,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1865,6 +1885,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1874,6 +1896,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1889,6 +1913,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1898,6 +1924,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1913,6 +1941,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -1922,6 +1952,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -1931,6 +1963,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301528] = {
                 icon = "Interface\\Icons\\inv_helm_leather_skybornec60_b_02",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1946,6 +1980,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301529] = {
                 icon = "Interface\\Icons\\inv_shoulder_leather_skybornec60_b_02",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1961,6 +1997,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301530] = {
                 icon = "Interface\\Icons\\inv_helm_leather_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1976,6 +2014,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301531] = {
                 icon = "Interface\\Icons\\inv_shoulder_leather_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1991,6 +2031,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301536] = {
                 icon = "Interface\\Icons\\inv_helm_leather_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2006,6 +2048,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301537] = {
                 icon = "Interface\\Icons\\inv_shoulder_leather_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2021,6 +2065,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301538] = {
                 icon = "Interface\\Icons\\inv_helm_leather_skybornec60_b_02",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2036,6 +2082,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301539] = {
                 icon = "Interface\\Icons\\inv_shoulder_leather_skybornec60_b_02",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2080,6 +2128,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2089,6 +2139,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2103,6 +2155,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -2111,6 +2165,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -2293,20 +2349,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [435819] = {
-                icon = "Interface\\Icons\\inv_misc_pelt_11",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
         },
         [210] = {
             [10554] = {
@@ -2332,6 +2374,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2341,6 +2385,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2356,6 +2402,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2365,6 +2413,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2380,6 +2430,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2389,6 +2441,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2404,6 +2458,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2413,6 +2469,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2428,6 +2486,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2437,6 +2497,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2452,6 +2514,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2461,6 +2525,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2476,6 +2542,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2485,6 +2553,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2500,6 +2570,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2509,6 +2581,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2524,6 +2598,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2533,6 +2609,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2719,62 +2797,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [435904] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [435949] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [435951] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [435953] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
             [1255000] = {
                 icon = "Interface\\Icons\\inv_bracer_02",
                 source = "Sold by Pawani (The Barrens), Daniel Stitchsong (Redridge Mountains)",
@@ -2783,6 +2805,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2792,6 +2816,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2807,6 +2833,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2816,6 +2844,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2831,6 +2861,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2840,6 +2872,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2855,6 +2889,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2864,6 +2900,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2879,6 +2917,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2888,6 +2928,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2903,6 +2945,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2912,6 +2956,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2927,6 +2973,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2936,6 +2984,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2951,6 +3001,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2960,6 +3012,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2975,6 +3029,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2984,6 +3040,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3040,6 +3098,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3049,6 +3109,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3064,6 +3126,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3073,6 +3137,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3088,6 +3154,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3097,6 +3165,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3112,6 +3182,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3121,6 +3193,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3136,6 +3210,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3145,6 +3221,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3160,6 +3238,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3169,6 +3249,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3184,6 +3266,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3193,6 +3277,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3208,6 +3294,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3217,6 +3305,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3232,6 +3322,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3241,6 +3333,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3256,6 +3350,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3265,6 +3361,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3482,6 +3580,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [19068] = {
                 icon = "Interface\\Icons\\inv_chest_leather_04",
+                repFactionID = 576,
+                repStanding = 5,
                 source = "Sold by Meilosh (Felwood) / World drop",
                 sourceLocations = {
                     {
@@ -3494,22 +3594,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [1224618] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224620] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224626] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224628] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
             [1254982] = {
                 icon = "Interface\\Icons\\inv_belt_37c",
                 source = "Sold by Pawani (The Barrens), Daniel Stitchsong (Redridge Mountains)",
@@ -3518,6 +3602,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3527,6 +3613,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3542,6 +3630,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3551,6 +3641,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3566,6 +3658,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3575,6 +3669,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3590,6 +3686,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3599,6 +3697,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3614,6 +3714,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3623,6 +3725,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3638,6 +3742,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3647,6 +3753,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3662,6 +3770,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3671,6 +3781,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3686,6 +3798,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3695,6 +3809,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3710,6 +3826,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248201,
                         npcName = "Pawani",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3719,6 +3837,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256734,
                         npcName = "Daniel Stitchsong",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3888,6 +4008,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [19080] = {
                 icon = "Interface\\Icons\\inv_pants_wolf",
+                repFactionID = 576,
+                repStanding = 5,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -3899,36 +4021,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 2.8,
                     },
                 },
-            },
-            [461720] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Masat T'andr (Swamp of Sorrows)",
-                sourceLocations = {
-                    {
-                        npcID = 11874,
-                        npcName = "Masat T'andr",
-                        uiMapID = 1435,
-                        zoneName = "Swamp of Sorrows",
-                        x = 26.5,
-                        y = 31.5,
-                    },
-                },
-            },
-            [1224619] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224622] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224627] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224630] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
             },
         },
         [265] = {
@@ -4000,6 +4092,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23628] = {
                 icon = "Interface\\Icons\\inv_belt_16",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -4014,6 +4108,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23703] = {
                 icon = "Interface\\Icons\\inv_belt_09",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -4028,6 +4124,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23705] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_08",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -4148,29 +4246,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461665] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Firegut Brute (Burning Steppes)",
-                sourceLocations = {
-                    {
-                        npcID = 7035,
-                        npcName = "Firegut Brute",
-                        drop = true,
-                        uiMapID = 1428,
-                        zoneName = "Burning Steppes",
-                        x = 81.6,
-                        y = 43.2,
-                    },
-                },
-            },
-            [1224621] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224629] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
             [1254974] = {
                 icon = "Interface\\Icons\\inv_chest_mail_17v1",
                 source = "Sold by Pexmit (Mount Hyjal) / Quest reward: Leather for Inclement Weather",
@@ -4264,132 +4339,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [1224615] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224616] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Alexei the Beastlord (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240794,
-                        npcName = "Alexei the Beastlord",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224617] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by High Commander Beatrix (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240812,
-                        npcName = "High Commander Beatrix",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224623] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224624] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Alexei the Beastlord (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240794,
-                        npcName = "Alexei the Beastlord",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224625] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by High Commander Beatrix (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240812,
-                        npcName = "High Commander Beatrix",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
         },
         [285] = {
             [19102] = {
@@ -4419,35 +4368,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Stratholme",
                         x = 26.5,
                         y = 10.4,
-                    },
-                },
-            },
-            [461661] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Firebrand Grunt (Blackrock Spire)",
-                sourceLocations = {
-                    {
-                        npcID = 9259,
-                        npcName = "Firebrand Grunt",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461673] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Blimo Gadgetspring (Azshara)",
-                sourceLocations = {
-                    {
-                        npcID = 12957,
-                        npcName = "Blimo Gadgetspring",
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 45.2,
-                        y = 90.8,
                     },
                 },
             },
@@ -4595,35 +4515,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461655] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Plugger Spazzring (Blackrock Depths)",
-                sourceLocations = {
-                    {
-                        npcID = 9499,
-                        npcName = "Plugger Spazzring",
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Depths",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461722] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by King Mosh (Un'Goro Crater)",
-                sourceLocations = {
-                    {
-                        npcID = 6584,
-                        npcName = "King Mosh",
-                        drop = true,
-                        uiMapID = 1449,
-                        zoneName = "Un'Goro Crater",
-                        x = 35.3,
-                        y = 36,
-                    },
-                },
-            },
         },
         [295] = {
             [16746] = {
@@ -4632,6 +4523,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20853] = {
                 icon = "Interface\\Icons\\inv_boots_07",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4646,6 +4539,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23629] = {
                 icon = "Interface\\Icons\\inv_boots_chain_10",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -4660,6 +4555,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23704] = {
                 icon = "Interface\\Icons\\inv_gauntlets_26",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -4674,6 +4571,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23706] = {
                 icon = "Interface\\Icons\\inv_shoulder_26",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -4704,25 +4603,12 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461645] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Cliff Breaker (Azshara)",
-                sourceLocations = {
-                    {
-                        npcID = 6146,
-                        npcName = "Cliff Breaker",
-                        drop = true,
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 62,
-                        y = 58.1,
-                    },
-                },
-            },
         },
         [300] = {
             [20854] = {
                 icon = "Interface\\Icons\\inv_helmet_08",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4737,6 +4623,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20855] = {
                 icon = "Interface\\Icons\\inv_boots_plate_09",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4751,6 +4639,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [22727] = {
                 icon = "Interface\\Icons\\inv_misc_armorkit_05",
+                phase = "mc",
                 source = "Dropped by Magmadar (Molten Core), Golemagg the Incinerator (Molten Core), Baron Geddon (Molten Core), Garr (Molten Core) (+3)",
                 sourceLocations = {
                     {
@@ -4832,6 +4721,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23707] = {
                 icon = "Interface\\Icons\\inv_belt_32",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4846,6 +4737,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23708] = {
                 icon = "Interface\\Icons\\inv_gauntlets_22",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4860,6 +4753,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23709] = {
                 icon = "Interface\\Icons\\inv_belt_24",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4874,6 +4769,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23710] = {
                 icon = "Interface\\Icons\\inv_belt_13",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4888,6 +4785,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24121] = {
                 icon = "Interface\\Icons\\inv_chest_leather_03",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4902,6 +4802,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24122] = {
                 icon = "Interface\\Icons\\inv_gauntlets_31",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4916,6 +4819,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24123] = {
                 icon = "Interface\\Icons\\inv_bracer_07",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4930,6 +4836,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24124] = {
                 icon = "Interface\\Icons\\inv_chest_leather_07",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4944,6 +4853,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24125] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4956,84 +4868,10 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461653] = {
-                icon = "Interface\\Icons\\temp",
-                source = "World drop",
-            },
-            [461657] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Anvilrage Captain (Blackrock Depths)",
-                sourceLocations = {
-                    {
-                        npcID = 8903,
-                        npcName = "Anvilrage Captain",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Depths",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461659] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Anvilrage Marshal (Blackrock Depths)",
-                sourceLocations = {
-                    {
-                        npcID = 8898,
-                        npcName = "Anvilrage Marshal",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Depths",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461663] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by Firebrand Legionnaire (Blackrock Spire)",
-                sourceLocations = {
-                    {
-                        npcID = 9260,
-                        npcName = "Firebrand Legionnaire",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461690] = {
-                icon = "Interface\\Icons\\temp",
-                source = "World drop",
-            },
-            [461706] = {
-                icon = "Interface\\Icons\\temp",
-                source = "World drop",
-            },
-            [461724] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Dropped by King Mosh (Un'Goro Crater)",
-                sourceLocations = {
-                    {
-                        npcID = 6584,
-                        npcName = "King Mosh",
-                        drop = true,
-                        uiMapID = 1449,
-                        zoneName = "Un'Goro Crater",
-                        x = 35.3,
-                        y = 36,
-                    },
-                },
-            },
-            [461754] = {
-                icon = "Interface\\Icons\\temp",
-                source = "World drop",
-            },
             [1292920] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5048,6 +4886,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292921] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5062,6 +4902,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292923] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5076,6 +4918,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292924] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5090,6 +4934,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292925] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5104,6 +4950,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292926] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5118,6 +4966,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292927] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5132,6 +4982,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292928] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5146,6 +4998,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292929] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5160,6 +5014,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292930] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5174,6 +5030,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292931] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5188,6 +5046,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292932] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5202,6 +5062,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292933] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5216,6 +5078,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292934] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5230,6 +5094,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292935] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5244,6 +5110,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292936] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5258,6 +5126,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292937] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5272,6 +5142,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292938] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5286,6 +5158,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292939] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5300,6 +5174,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292940] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5314,6 +5190,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292965] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5328,6 +5206,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292966] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5342,6 +5222,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292967] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5356,6 +5238,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292968] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5370,6 +5254,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292969] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5384,6 +5270,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292970] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5398,6 +5286,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292971] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5412,6 +5302,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292972] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5426,6 +5318,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292973] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5440,6 +5334,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292974] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5454,6 +5350,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292975] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5468,6 +5366,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292976] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5482,6 +5382,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1299914] = {
                 icon = "Interface\\Icons\\inv_misc_desecrated_mailpants",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5496,6 +5398,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1299915] = {
                 icon = "Interface\\Icons\\inv_misc_desecrated_mailglove",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5510,6 +5414,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1299916] = {
                 icon = "Interface\\Icons\\inv_misc_desecrated_mailshoulder",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -5524,6 +5430,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1299917] = {
                 icon = "Interface\\Icons\\inv_misc_desecrated_mailboots",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {

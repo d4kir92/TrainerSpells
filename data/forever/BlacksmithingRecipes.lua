@@ -982,66 +982,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [427061] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Sold by Elaine Compton (Stormwind City), Jornah (Orgrimmar), Dokimi (Thunder Bluff), Gishah (Undercity) (+2)",
-                sourceLocations = {
-                    {
-                        faction = "Alliance",
-                        npcID = 213077,
-                        npcName = "Elaine Compton",
-                        uiMapID = 1453,
-                        zoneName = "Stormwind City",
-                        x = 54.4,
-                        y = 60.2,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214070,
-                        npcName = "Jornah",
-                        uiMapID = 1454,
-                        zoneName = "Orgrimmar",
-                        x = 51.5,
-                        y = 64.2,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214096,
-                        npcName = "Dokimi",
-                        uiMapID = 1456,
-                        zoneName = "Thunder Bluff",
-                        x = 39.5,
-                        y = 53.5,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214098,
-                        npcName = "Gishah",
-                        uiMapID = 1458,
-                        zoneName = "Undercity",
-                        x = 64.9,
-                        y = 38.5,
-                    },
-                    {
-                        faction = "Alliance",
-                        npcID = 214099,
-                        npcName = "Tamelyn Aldridge",
-                        uiMapID = 1455,
-                        zoneName = "Ironforge",
-                        x = 24.5,
-                        y = 67.5,
-                    },
-                    {
-                        faction = "Alliance",
-                        npcID = 214101,
-                        npcName = "Marcy Baker",
-                        uiMapID = 1457,
-                        zoneName = "Darnassus",
-                        x = 59.6,
-                        y = 56.4,
-                    },
-                },
-            },
             [439130] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
                 source = "World drop",
@@ -1151,6 +1091,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -1159,6 +1101,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1203,6 +1147,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -1211,6 +1157,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1236,6 +1184,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1245,6 +1195,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1260,6 +1212,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1269,6 +1223,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1284,6 +1240,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1293,6 +1251,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1308,6 +1268,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1317,6 +1279,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1332,6 +1296,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1341,6 +1307,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1350,6 +1318,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301526] = {
                 icon = "Interface\\Icons\\inv_helm_mail_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1365,6 +1335,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301527] = {
                 icon = "Interface\\Icons\\inv_shoulder_mail_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -1380,6 +1352,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301534] = {
                 icon = "Interface\\Icons\\inv_helm_mail_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -1395,6 +1369,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301535] = {
                 icon = "Interface\\Icons\\inv_shoulder_mail_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -1558,20 +1534,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_musket_01",
                 source = "Crafted",
             },
-            [435910] = {
-                icon = "Interface\\Icons\\inv_gizmo_mithrilcasing_02",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
         },
         [210] = {
             [9966] = {
@@ -1586,6 +1548,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1595,6 +1559,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1610,6 +1576,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1619,6 +1587,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1634,6 +1604,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1643,6 +1615,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1658,6 +1632,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1667,6 +1643,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1682,6 +1660,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1691,6 +1671,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1728,34 +1710,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_belt_30",
                 source = "World drop",
             },
-            [435906] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [435908] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
             [1252330] = {
                 icon = "Interface\\Icons\\inv_bracer_22c",
                 source = "Sold by Gor'mak (The Barrens), Stondry Darkhammer (Redridge Mountains)",
@@ -1764,6 +1718,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1773,6 +1729,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.2,
@@ -1788,6 +1746,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1797,6 +1757,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.2,
@@ -1812,6 +1774,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1821,6 +1785,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.2,
@@ -1836,6 +1802,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1845,6 +1813,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.2,
@@ -1860,6 +1830,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1869,6 +1841,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1963,6 +1937,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1972,6 +1948,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -1987,6 +1965,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -1996,6 +1976,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2011,6 +1993,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2020,6 +2004,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2035,6 +2021,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2044,6 +2032,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2059,6 +2049,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2068,6 +2060,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2153,14 +2147,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [1224635] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224637] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
             [1252320] = {
                 icon = "Interface\\Icons\\inv_belt_20",
                 source = "Sold by Gor'mak (The Barrens), Stondry Darkhammer (Redridge Mountains)",
@@ -2169,6 +2155,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2178,6 +2166,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2193,6 +2183,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2202,6 +2194,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2217,6 +2211,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2226,6 +2222,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2241,6 +2239,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2250,6 +2250,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2265,6 +2267,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2274,6 +2278,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2289,6 +2295,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2298,6 +2306,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2313,6 +2323,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -2322,6 +2334,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -2410,14 +2424,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_mace_02",
                 source = "Contained in Blacksmithing Plans",
             },
-            [1224636] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224639] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
         },
         [265] = {
             [16655] = {
@@ -2442,6 +2448,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [16660] = {
                 icon = "Interface\\Icons\\inv_shoulder_20",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Dropped by Hive'Zora Tunneler (Silithus)",
                 sourceLocations = {
                     {
@@ -2476,6 +2484,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23632] = {
                 icon = "Interface\\Icons\\inv_belt_11",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -2566,6 +2576,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20872] = {
                 icon = "Interface\\Icons\\inv_belt_13",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -2580,6 +2592,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20874] = {
                 icon = "Interface\\Icons\\inv_bracer_07",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -2591,10 +2605,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 85.3,
                     },
                 },
-            },
-            [1224638] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
             },
             [1252365] = {
                 icon = "Interface\\Icons\\inv_weapon_shortblade_01",
@@ -2718,69 +2728,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [1224631] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224632] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Alexei the Beastlord (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240794,
-                        npcName = "Alexei the Beastlord",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224633] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by High Commander Beatrix (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240812,
-                        npcName = "High Commander Beatrix",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
         },
         [285] = {
             [16731] = {
@@ -2822,21 +2769,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461667] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Ribbly Screwspigot (Blackrock Depths)",
-                sourceLocations = {
-                    {
-                        npcID = 9543,
-                        npcName = "Ribbly Screwspigot",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Depths",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
         },
         [290] = {
             [16724] = {
@@ -2844,22 +2776,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 source = "World drop",
             },
         },
-        [295] = {
-            [461737] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Sold by Magnus Frostwake (Western Plaguelands) / World drop",
-                sourceLocations = {
-                    {
-                        npcID = 11278,
-                        npcName = "Magnus Frostwake",
-                        uiMapID = 1422,
-                        zoneName = "Western Plaguelands",
-                        x = 68.1,
-                        y = 77.6,
-                    },
-                },
-            },
-        },
+
         [300] = {
             [16729] = {
                 icon = "Interface\\Icons\\inv_helmet_36",
@@ -3024,6 +2941,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20873] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3038,6 +2957,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20876] = {
                 icon = "Interface\\Icons\\inv_pants_04",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3052,6 +2973,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20890] = {
                 icon = "Interface\\Icons\\inv_sword_48",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3066,6 +2989,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20897] = {
                 icon = "Interface\\Icons\\inv_axe_12",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3084,6 +3009,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23633] = {
                 icon = "Interface\\Icons\\inv_gauntlets_29",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -3116,6 +3043,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23636] = {
                 icon = "Interface\\Icons\\inv_helmet_22",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3130,6 +3059,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23637] = {
                 icon = "Interface\\Icons\\inv_gauntlets_22",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3144,6 +3075,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23638] = {
                 icon = "Interface\\Icons\\inv_weapon_shortblade_12",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3158,6 +3091,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23639] = {
                 icon = "Interface\\Icons\\inv_spear_08",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3172,6 +3107,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23650] = {
                 icon = "Interface\\Icons\\inv_hammer_19",
+                repFactionID = 59,
+                repStanding = 8,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3186,6 +3123,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23652] = {
                 icon = "Interface\\Icons\\inv_sword_39",
+                repFactionID = 59,
+                repStanding = 8,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3200,6 +3139,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23653] = {
                 icon = "Interface\\Icons\\inv_axe_12",
+                repFactionID = 59,
+                repStanding = 8,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3214,6 +3155,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24136] = {
                 icon = "Interface\\Icons\\inv_chest_chain_14",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3228,6 +3172,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24137] = {
                 icon = "Interface\\Icons\\inv_shoulder_15",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3242,6 +3189,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24138] = {
                 icon = "Interface\\Icons\\inv_gauntlets_31",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3256,6 +3206,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24139] = {
                 icon = "Interface\\Icons\\inv_chest_plate08",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3270,6 +3223,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24140] = {
                 icon = "Interface\\Icons\\inv_pants_plate_21",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3284,6 +3240,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24141] = {
                 icon = "Interface\\Icons\\inv_shoulder_01",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3298,6 +3257,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24399] = {
                 icon = "Interface\\Icons\\inv_boots_chain_08",
+                repFactionID = 59,
+                repStanding = 8,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -3347,6 +3308,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [460460] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
+                phase = "mc",
                 source = "Quest reward: A Binding Contract",
                 sourceLocations = {
                     {
@@ -3361,275 +3323,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461647] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Darkmaster Gandling (Scholomance), Azuregos (Azshara), Onyxia (Onyxia's Lair), General Drakkisath (Blackrock Spire) (+2)",
-                sourceLocations = {
-                    {
-                        npcID = 1853,
-                        npcName = "Darkmaster Gandling",
-                        drop = true,
-                        uiMapID = 1422,
-                        zoneName = "Scholomance",
-                        x = 69.7,
-                        y = 73.2,
-                    },
-                    {
-                        npcID = 6109,
-                        npcName = "Azuregos",
-                        drop = true,
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 53.3,
-                        y = 80.4,
-                    },
-                    {
-                        npcID = 10184,
-                        npcName = "Onyxia",
-                        drop = true,
-                        uiMapID = 1445,
-                        zoneName = "Onyxia's Lair",
-                        x = 52.6,
-                        y = 76.8,
-                    },
-                    {
-                        npcID = 10363,
-                        npcName = "General Drakkisath",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                    {
-                        npcID = 10440,
-                        npcName = "Baron Rivendare",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Stratholme",
-                        x = 26.5,
-                        y = 10.4,
-                    },
-                    {
-                        npcID = 230302,
-                        npcName = "Lord Kazzak",
-                        drop = true,
-                        uiMapID = 1419,
-                        zoneName = "The Tainted Scar",
-                        x = 45.3,
-                        y = 55,
-                    },
-                },
-            },
-            [461669] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Darkmaster Gandling (Scholomance), Azuregos (Azshara), Onyxia (Onyxia's Lair), General Drakkisath (Blackrock Spire) (+2)",
-                sourceLocations = {
-                    {
-                        npcID = 1853,
-                        npcName = "Darkmaster Gandling",
-                        drop = true,
-                        uiMapID = 1422,
-                        zoneName = "Scholomance",
-                        x = 69.7,
-                        y = 73.2,
-                    },
-                    {
-                        npcID = 6109,
-                        npcName = "Azuregos",
-                        drop = true,
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 53.3,
-                        y = 80.4,
-                    },
-                    {
-                        npcID = 10184,
-                        npcName = "Onyxia",
-                        drop = true,
-                        uiMapID = 1445,
-                        zoneName = "Onyxia's Lair",
-                        x = 52.6,
-                        y = 76.8,
-                    },
-                    {
-                        npcID = 10363,
-                        npcName = "General Drakkisath",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                    {
-                        npcID = 10440,
-                        npcName = "Baron Rivendare",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Stratholme",
-                        x = 26.5,
-                        y = 10.4,
-                    },
-                    {
-                        npcID = 230302,
-                        npcName = "Lord Kazzak",
-                        drop = true,
-                        uiMapID = 1419,
-                        zoneName = "The Tainted Scar",
-                        x = 45.3,
-                        y = 55,
-                    },
-                },
-            },
-            [461671] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "World drop",
-            },
-            [461675] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Darkmaster Gandling (Scholomance), Azuregos (Azshara), Onyxia (Onyxia's Lair), General Drakkisath (Blackrock Spire) (+2)",
-                sourceLocations = {
-                    {
-                        npcID = 1853,
-                        npcName = "Darkmaster Gandling",
-                        drop = true,
-                        uiMapID = 1422,
-                        zoneName = "Scholomance",
-                        x = 69.7,
-                        y = 73.2,
-                    },
-                    {
-                        npcID = 6109,
-                        npcName = "Azuregos",
-                        drop = true,
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 53.3,
-                        y = 80.4,
-                    },
-                    {
-                        npcID = 10184,
-                        npcName = "Onyxia",
-                        drop = true,
-                        uiMapID = 1445,
-                        zoneName = "Onyxia's Lair",
-                        x = 52.6,
-                        y = 76.8,
-                    },
-                    {
-                        npcID = 10363,
-                        npcName = "General Drakkisath",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                    {
-                        npcID = 10440,
-                        npcName = "Baron Rivendare",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Stratholme",
-                        x = 26.5,
-                        y = 10.4,
-                    },
-                    {
-                        npcID = 230302,
-                        npcName = "Lord Kazzak",
-                        drop = true,
-                        uiMapID = 1419,
-                        zoneName = "The Tainted Scar",
-                        x = 45.3,
-                        y = 55,
-                    },
-                },
-            },
-            [461730] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Darkmaster Gandling (Scholomance), Azuregos (Azshara), Onyxia (Onyxia's Lair), General Drakkisath (Blackrock Spire) (+2)",
-                sourceLocations = {
-                    {
-                        npcID = 1853,
-                        npcName = "Darkmaster Gandling",
-                        drop = true,
-                        uiMapID = 1422,
-                        zoneName = "Scholomance",
-                        x = 69.7,
-                        y = 73.2,
-                    },
-                    {
-                        npcID = 6109,
-                        npcName = "Azuregos",
-                        drop = true,
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 53.3,
-                        y = 80.4,
-                    },
-                    {
-                        npcID = 10184,
-                        npcName = "Onyxia",
-                        drop = true,
-                        uiMapID = 1445,
-                        zoneName = "Onyxia's Lair",
-                        x = 52.6,
-                        y = 76.8,
-                    },
-                    {
-                        npcID = 10363,
-                        npcName = "General Drakkisath",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                    {
-                        npcID = 10440,
-                        npcName = "Baron Rivendare",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Stratholme",
-                        x = 26.5,
-                        y = 10.4,
-                    },
-                    {
-                        npcID = 230302,
-                        npcName = "Lord Kazzak",
-                        drop = true,
-                        uiMapID = 1419,
-                        zoneName = "The Tainted Scar",
-                        x = 45.3,
-                        y = 55,
-                    },
-                },
-            },
-            [461735] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "Dropped by Goraluk Anvilcrack (Blackrock Spire)",
-                sourceLocations = {
-                    {
-                        npcID = 10899,
-                        npcName = "Goraluk Anvilcrack",
-                        drop = true,
-                        uiMapID = 1427,
-                        zoneName = "Blackrock Spire",
-                        x = 34.8,
-                        y = 85.3,
-                    },
-                },
-            },
-            [461739] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "World drop",
-            },
-            [461743] = {
-                icon = "Interface\\Icons\\spell_shadow_sealofkings",
-                source = "World drop",
-            },
             [1214257] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
+                phase = "aq",
                 source = "Dropped by Moam (Ruins of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -3645,6 +3341,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1214270] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
+                phase = "aq",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Lieutenant General Andorov (Ruins of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -3659,6 +3358,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1214274] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
+                phase = "aq",
+                repFactionID = 609,
+                repStanding = 8,
                 source = "Sold by Lieutenant General Andorov (Ruins of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -3673,6 +3375,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1215507] = {
                 icon = "Interface\\Icons\\spell_shadow_sealofkings",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -3694,6 +3397,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -3703,6 +3408,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -3718,6 +3425,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -3727,6 +3436,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -3742,6 +3453,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -3751,6 +3464,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -3766,6 +3481,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248197,
                         npcName = "Gor'mak",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.8,
@@ -3775,6 +3492,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256730,
                         npcName = "Stondry Darkhammer",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10.4,
@@ -3784,6 +3503,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292945] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3798,6 +3519,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292946] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3812,6 +3535,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292947] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3826,6 +3551,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292948] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3840,6 +3567,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292949] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3854,6 +3583,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292950] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3868,6 +3599,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292951] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3882,6 +3615,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292952] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3896,6 +3631,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292953] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3910,6 +3647,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292954] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3924,6 +3663,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292955] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3938,6 +3679,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292956] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3952,6 +3695,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292981] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3966,6 +3711,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292982] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3980,6 +3727,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292983] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -3994,6 +3743,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292984] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4008,6 +3759,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292985] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4022,6 +3775,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292986] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4036,6 +3791,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292987] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4050,6 +3807,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292988] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {

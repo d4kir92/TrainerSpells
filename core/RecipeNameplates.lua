@@ -5,6 +5,7 @@ local ACTIVE_EVENTS = {
     "NAME_PLATE_UNIT_ADDED",
     "NAME_PLATE_UNIT_REMOVED",
     "SKILL_LINES_CHANGED",
+    "UPDATE_FACTION",
     "LEARNED_SPELL_IN_SKILL_LINE",
     "LEARNED_SPELL_IN_TAB",
     "NEW_RECIPE_LEARNED",
@@ -89,6 +90,7 @@ end
 
 function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction, playerClass)
     local seenNpc = {}
+    local eventKey = TrainerSpells.GetRecipeEventKey and TrainerSpells:GetRecipeEventKey(data) or nil
     for _, loc in ipairs(data.sourceLocations) do
         local npcID = type(loc) == "table" and not loc.worldDrop and loc.npcID or nil
         if npcID and not seenNpc[npcID] and RN.FactionMatches(loc.faction, playerFaction) and RN.ClassMatches(loc.class, playerClass) then
@@ -103,6 +105,10 @@ function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFactio
                 spellID = spellID,
                 profession = professionKey,
                 icon = data.icon,
+                eventKey = eventKey,
+                phase = data.phase,
+                repFactionID = loc.repFactionID or data.repFactionID,
+                repStanding = loc.repStanding or data.repStanding,
             })
         end
     end
@@ -165,6 +171,14 @@ function RN.IsRecipeKnown(spellID, professionKey, savedProfessions)
     return TrainerSpells.IsRecipeKnown and TrainerSpells:IsRecipeKnown(spellID, professionKey, savedProfessions) or false
 end
 
+function RN.IsEntryHidden(entry)
+    if entry.eventKey ~= nil and TrainerSpells.IsRecipeEventHidden ~= nil and TrainerSpells:IsRecipeEventHidden(entry.eventKey) then return true end
+    if entry.phase ~= nil and TrainerSpells.IsRecipePhaseHidden ~= nil and TrainerSpells:IsRecipePhaseHidden(entry.phase) then return true end
+    if entry.repFactionID ~= nil and entry.repStanding ~= nil and TrainerSpells.IsRecipeReputationHidden ~= nil and TrainerSpells:IsRecipeReputationHidden(entry.repFactionID, entry.repStanding) then return true end
+
+    return false
+end
+
 function RN.ResolveIcon(npcID)
     local index = RN.BuildIndex()
     local entries = index[npcID]
@@ -175,7 +189,7 @@ function RN.ResolveIcon(npcID)
     local matchCount = 0
     local singleEntry = nil
     for _, entry in ipairs(entries) do
-        if RN.owned[entry.profession] and not RN.IsRecipeKnown(entry.spellID, entry.profession, savedProfessions) then
+        if RN.owned[entry.profession] and not RN.IsEntryHidden(entry) and not RN.IsRecipeKnown(entry.spellID, entry.profession, savedProfessions) then
             matchCount = matchCount + 1
             if matchCount == 1 then
                 singleEntry = entry

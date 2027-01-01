@@ -175,6 +175,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [300] = {
             [23787] = {
                 icon = "Interface\\Icons\\inv_drink_14",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -202,30 +204,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Eastern Plaguelands",
                         x = 71.8,
                         y = 50.2,
-                    },
-                },
-            },
-            [470349] = {
-                icon = "Interface\\Icons\\inv_misc_bandage_netherweave_heavy",
-                source = "Sold by Chief Expeditionary Requisitioner Enkles (Silithus), Apothecary Quinard (Silithus)",
-                sourceLocations = {
-                    {
-                        faction = "Alliance",
-                        npcID = 17068,
-                        npcName = "Chief Expeditionary Requisitioner Enkles",
-                        uiMapID = 1451,
-                        zoneName = "Silithus",
-                        x = 33.3,
-                        y = 51.1,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 17070,
-                        npcName = "Apothecary Quinard",
-                        uiMapID = 1451,
-                        zoneName = "Silithus",
-                        x = 50.8,
-                        y = 69.7,
                     },
                 },
             },

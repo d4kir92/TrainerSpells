@@ -1386,6 +1386,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27724] = {
                 icon = "Interface\\Icons\\inv_misc_bag_cenarionherbbag",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Friendly)",
                 sourceLocations = {
                     {
@@ -1501,6 +1503,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23662] = {
                 icon = "Interface\\Icons\\inv_belt_09",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh, Felwood (requires Timbermaw Hold - Honored)",
                 sourceLocations = {
                     {
@@ -1515,6 +1519,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23664] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_03",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Lightspark (Western Plaguelands) & Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Honored)",
                 sourceLocations = {
                     {
@@ -1664,6 +1670,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20848] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Honored)",
                 sourceLocations = {
                     {
@@ -1678,6 +1686,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20849] = {
                 icon = "Interface\\Icons\\inv_gauntlets_26",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer, Blackrock Depths (requires Thorium Brotherhood - Friendly)",
                 sourceLocations = {
                     {
@@ -1839,6 +1849,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23663] = {
                 icon = "Interface\\Icons\\inv_shoulder_19",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Sold by Meilosh, Felwood (requires Timbermaw Hold - Revered)",
                 sourceLocations = {
                     {
@@ -1853,6 +1865,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23665] = {
                 icon = "Interface\\Icons\\inv_shoulder_13",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Lightspark (Western Plaguelands) & Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Revered)",
                 sourceLocations = {
                     {
@@ -1883,6 +1897,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23666] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_18",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Honored)",
                 sourceLocations = {
                     {
@@ -1897,6 +1913,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23667] = {
                 icon = "Interface\\Icons\\inv_pants_06",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood rep, requires Revered)",
                 sourceLocations = {
                     {
@@ -1911,6 +1929,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24091] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_07",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, Zandalar Tribe rep, requires Revered)",
                 sourceLocations = {
                     {
@@ -1925,6 +1945,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24092] = {
                 icon = "Interface\\Icons\\inv_pants_cloth_14",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -1939,6 +1961,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24093] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_02",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Friendly)",
                 sourceLocations = {
                     {
@@ -1995,6 +2019,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27725] = {
                 icon = "Interface\\Icons\\inv_misc_bag_satchelofcenarius",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Revered)",
                 sourceLocations = {
                     {
@@ -2013,18 +2039,26 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [28207] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_08",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Unknown source (no source listed on Wowhead Classic)",
             },
             [28208] = {
                 icon = "Interface\\Icons\\inv_misc_cape_16",
+                repFactionID = 609,
+                repStanding = 6,
                 source = "Unknown source (no source listed on Wowhead Classic)",
             },
             [28209] = {
                 icon = "Interface\\Icons\\inv_bracer_07",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Unknown source (no source listed on Wowhead Classic)",
             },
             [28210] = {
                 icon = "Interface\\Icons\\inv_misc_cape_17",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Mishta (Silithus, Cenarion Circle rep, requires Revered)",
                 sourceLocations = {
                     {

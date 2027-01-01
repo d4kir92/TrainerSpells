@@ -60,7 +60,7 @@ function RMP.GetLocationKind(loc)
 	return "vendor"
 end
 
-function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq)
+function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq, phase, repFactionID, repStanding)
 	if loc.drop or loc.worldDrop then return end
 	local mapID = tonumber(loc.uiMapID)
 	local x, y = tonumber(loc.x), tonumber(loc.y)
@@ -98,11 +98,14 @@ function RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, icon
 			icon = icon,
 			eventKey = eventKey,
 			classReq = classReq,
+			phase = phase,
+			repFactionID = repFactionID,
+			repStanding = repStanding,
 		})
 	end
 end
 
-function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq)
+function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon, eventKey, classReq, phase, repFactionID, repStanding)
 	if loc.worldDrop then return end
 	local npcID = tonumber(loc.npcID)
 	if not npcID then return end
@@ -121,6 +124,9 @@ function RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, icon
 			icon = icon,
 			eventKey = eventKey,
 			classReq = classReq,
+			phase = phase,
+			repFactionID = repFactionID,
+			repStanding = repStanding,
 		})
 	end
 end
@@ -132,8 +138,10 @@ function RMP.IndexRecipe(byMap, byNpc, professionKey, requiredSkill, spellID, da
 	for _, loc in ipairs(data.sourceLocations) do
 		if type(loc) == "table" and RMP.FactionMatches(loc.faction, playerFaction) and RMP.ClassMatches(loc.class, playerClass) then
 			local classReq = loc.class or data.class
-			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq)
-			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq)
+			local repFactionID = loc.repFactionID or data.repFactionID
+			local repStanding = loc.repStanding or data.repStanding
+			RMP.AddMapEntry(byMap, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq, data.phase, repFactionID, repStanding)
+			RMP.AddNpcEntry(byNpc, loc, professionKey, requiredSkill, spellID, data.icon, eventKey, classReq, data.phase, repFactionID, repStanding)
 		end
 	end
 end
@@ -216,11 +224,19 @@ function RMP.IsLocationAbsent(eventKey)
 	return eventKey ~= nil and TrainerSpells.IsRecipeEventActive ~= nil and not TrainerSpells:IsRecipeEventActive(eventKey)
 end
 
+function RMP.IsPhaseHidden(phase)
+	return phase ~= nil and TrainerSpells.IsRecipePhaseHidden ~= nil and TrainerSpells:IsRecipePhaseHidden(phase)
+end
+
+function RMP.IsReputationHidden(factionID, standing)
+	return factionID ~= nil and standing ~= nil and TrainerSpells.IsRecipeReputationHidden ~= nil and TrainerSpells:IsRecipeReputationHidden(factionID, standing)
+end
+
 function RMP.CollectMissing(recipes, savedProfessions)
 	local missing = {}
 	for _, recipe in ipairs(recipes) do
 		local skill = RMP.owned[recipe.profession]
-		if skill ~= nil and skill >= (recipe.requiredSkill or 0) and not RMP.IsEventHidden(recipe.eventKey) and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
+		if skill ~= nil and skill >= (recipe.requiredSkill or 0) and not RMP.IsEventHidden(recipe.eventKey) and not RMP.IsPhaseHidden(recipe.phase) and not RMP.IsReputationHidden(recipe.repFactionID, recipe.repStanding) and not RMP.IsRecipeKnown(recipe.spellID, recipe.profession, savedProfessions) then table.insert(missing, recipe) end
 	end
 
 	if #missing > 1 then table.sort(missing, RMP.CompareRecipes) end
@@ -311,6 +327,10 @@ function RMP.PopulatePinTooltip(tooltip, entry)
 	for index = 1, shown do
 		local recipe = data.missing[index]
 		tooltip:AddLine(RMP.FormatRecipeLine(recipe), 1, 1, 1)
+		local repHint = recipe.repFactionID and recipe.repStanding and TrainerSpells.GetRecipeReputationHint and TrainerSpells:GetRecipeReputationHint(recipe.repFactionID, recipe.repStanding)
+		if repHint then tooltip:AddLine("   " .. repHint, 1, 1, 1, true) end
+		local phaseHint = recipe.phase and TrainerSpells.GetRecipePhaseHint and TrainerSpells:GetRecipePhaseHint(recipe.phase)
+		if phaseHint then tooltip:AddLine("   " .. phaseHint, 1, 1, 1, true) end
 		local classHint = recipe.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(recipe.classReq)
 		if classHint then tooltip:AddLine("   " .. classHint, 1, 1, 1, true) end
 	end
@@ -404,6 +424,10 @@ function RMP.AddUnitTooltip(tooltip)
 	for index = 1, shown do
 		local recipe = missing[index]
 		tooltip:AddLine(RMP.FormatRecipeLine(recipe), 1, 1, 1)
+		local repHint = recipe.repFactionID and recipe.repStanding and TrainerSpells.GetRecipeReputationHint and TrainerSpells:GetRecipeReputationHint(recipe.repFactionID, recipe.repStanding)
+		if repHint then tooltip:AddLine("   " .. repHint, 1, 1, 1, true) end
+		local phaseHint = recipe.phase and TrainerSpells.GetRecipePhaseHint and TrainerSpells:GetRecipePhaseHint(recipe.phase)
+		if phaseHint then tooltip:AddLine("   " .. phaseHint, 1, 1, 1, true) end
 		local classHint = recipe.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(recipe.classReq)
 		if classHint then tooltip:AddLine("   " .. classHint, 1, 1, 1, true) end
 	end
@@ -424,7 +448,7 @@ end
 RMP.RegisterWithMapUtils()
 
 local frame = CreateFrame("Frame")
-for _, event in ipairs({"ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "LEARNED_SPELL_IN_SKILL_LINE", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED", "TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE", "SPELLS_CHANGED"}) do
+for _, event in ipairs({"ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "UPDATE_FACTION", "LEARNED_SPELL_IN_SKILL_LINE", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED", "TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE", "SPELLS_CHANGED"}) do
 	pcall(frame.RegisterEvent, frame, event)
 end
 

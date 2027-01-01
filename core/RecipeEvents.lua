@@ -41,6 +41,27 @@ local RE = {
 		{"lunar festival", "lunar"},
 		{"darkmoon faire", "darkmoon"},
 	},
+	unreleasedForeverPhases = {
+		mc = "LID_PHASE_MC",
+		bwl = "LID_PHASE_BWL",
+		zg = "LID_PHASE_ZG",
+		aq = "LID_PHASE_AQ",
+		naxx = "LID_PHASE_NAXX",
+	},
+	factionFallbackNames = {
+		[59] = "Thorium Brotherhood",
+		[92] = "Gelkis Clan Centaur",
+		[93] = "Magram Clan Centaur",
+		[270] = "Zandalar Tribe",
+		[529] = "Argent Dawn",
+		[576] = "Timbermaw Hold",
+		[609] = "Cenarion Circle",
+		[2586] = "Azeroth Commerce Authority",
+		[2587] = "Durotar Supply and Logistics",
+		[2740] = "Kirin Tor",
+		[2765] = "Guardians of Hyjal",
+		[2787] = "Earthen Ring",
+	},
 }
 
 function RE.GetLocationKey(loc)
@@ -308,6 +329,125 @@ end
 
 function TrainerSpells:IsRecipeEventHidden(key)
 	return key ~= nil and self:ShouldHideInactiveEventRecipes() and not self:IsRecipeEventActive(key)
+end
+
+function TrainerSpells:IsRecipePhaseUnreleased(phase)
+	if phase == nil or RE.unreleasedForeverPhases[phase] == nil then return false end
+	return self.Pricing ~= nil and self.Pricing.IsForever ~= nil and self.Pricing.IsForever()
+end
+
+function TrainerSpells:ShouldHideUnreleasedPhaseRecipes()
+	return not TrainerSpells_Character or TrainerSpells_Character.hideUnreleasedPhaseRecipes ~= false
+end
+
+function TrainerSpells:IsRecipePhaseHidden(phase)
+	return phase ~= nil and self:ShouldHideUnreleasedPhaseRecipes() and self:IsRecipePhaseUnreleased(phase)
+end
+
+function TrainerSpells:GetRecipePhaseName(phase)
+	local label = phase and RE.unreleasedForeverPhases[phase]
+	if label == nil then return nil end
+
+	return self:Trans(label)
+end
+
+function TrainerSpells:GetRecipePhaseHint(phase)
+	if not self:IsRecipePhaseUnreleased(phase) then return nil end
+	local name = self:GetRecipePhaseName(phase)
+	if name == nil then return nil end
+
+	return "|cffff8040" .. string.format(self:Trans("LID_PHASE_UNRELEASED_HINT"), name) .. "|r"
+end
+
+function TrainerSpells:ShouldHideUnmetRepRecipes()
+	return not TrainerSpells_Character or TrainerSpells_Character.hideUnmetRepRecipes ~= false
+end
+
+function TrainerSpells:GetStandingLabel(standing)
+	if type(standing) ~= "number" then return nil end
+	local isFemale = UnitSex and UnitSex("player") == 3
+	if isFemale then
+		local female = _G["FACTION_STANDING_LABEL" .. standing .. "_FEMALE"]
+		if type(female) == "string" and female ~= "" then return female end
+	end
+
+	local label = _G["FACTION_STANDING_LABEL" .. standing]
+	if type(label) == "string" and label ~= "" then return label end
+
+	return tostring(standing)
+end
+
+function TrainerSpells:GetPlayerFactionInfo(factionID)
+	if type(factionID) ~= "number" or factionID <= 0 then return nil, nil end
+	if C_Reputation and C_Reputation.GetFactionDataByID then
+		local ok, data = pcall(C_Reputation.GetFactionDataByID, factionID)
+		if ok and RE.CanAccessTable(data) then
+			local name = not RE.IsSecret(data.name) and type(data.name) == "string" and data.name or nil
+			local reaction = not RE.IsSecret(data.reaction) and type(data.reaction) == "number" and data.reaction or nil
+			return name, reaction
+		end
+	elseif GetFactionInfoByID then
+		local ok, name, _, standing = pcall(GetFactionInfoByID, factionID)
+		if ok then
+			local safeName = not RE.IsSecret(name) and type(name) == "string" and name or nil
+			local safeStanding = not RE.IsSecret(standing) and type(standing) == "number" and standing or nil
+			return safeName, safeStanding
+		end
+	end
+
+	return nil, nil
+end
+
+function TrainerSpells:MeetsRecipeReputation(factionID, standing)
+	if type(factionID) ~= "number" or factionID <= 0 or type(standing) ~= "number" or standing <= 0 then return true end
+	local _, reaction = self:GetPlayerFactionInfo(factionID)
+
+	return type(reaction) == "number" and reaction >= standing
+end
+
+function TrainerSpells:IsRecipeReputationHidden(factionID, standing)
+	if type(factionID) ~= "number" or factionID <= 0 or type(standing) ~= "number" or standing <= 0 then return false end
+
+	return self:ShouldHideUnmetRepRecipes() and not self:MeetsRecipeReputation(factionID, standing)
+end
+
+function TrainerSpells:GetRecipeReputationHint(factionID, standing)
+	if type(factionID) ~= "number" or factionID <= 0 or type(standing) ~= "number" or standing <= 0 then return nil end
+	local name, reaction = self:GetPlayerFactionInfo(factionID)
+	name = (name and name ~= "") and name or RE.factionFallbackNames[factionID] or ("#" .. tostring(factionID))
+	local standingLabel = self:GetStandingLabel(standing) or tostring(standing)
+	local met = type(reaction) == "number" and reaction >= standing
+	local color = met and "|cff40ff40" or "|cffff3333"
+
+	return color .. string.format(self:Trans("LID_RECIPE_REQUIRES_REP"), name, standingLabel) .. "|r"
+end
+
+function TrainerSpells:GetRecipeReputationHints(entry, loc)
+	if type(loc) == "table" then
+		local fid = loc.repFactionID or (type(entry) == "table" and entry.repFactionID)
+		local st = loc.repStanding or (type(entry) == "table" and entry.repStanding)
+		local hint = self:GetRecipeReputationHint(fid, st)
+		return hint and {hint} or nil
+	end
+	if type(entry) ~= "table" then return nil end
+	if entry.repFactionID and entry.repStanding then
+		local hint = self:GetRecipeReputationHint(entry.repFactionID, entry.repStanding)
+		return hint and {hint} or nil
+	end
+	if type(entry.sourceLocations) ~= "table" then return nil end
+	local hints, seen = {}, {}
+	for _, location in ipairs(entry.sourceLocations) do
+		if type(location) == "table" and location.repFactionID and location.repStanding then
+			local key = tostring(location.repFactionID) .. ":" .. tostring(location.repStanding)
+			if not seen[key] then
+				seen[key] = true
+				local hint = self:GetRecipeReputationHint(location.repFactionID, location.repStanding)
+				if hint then table.insert(hints, hint) end
+			end
+		end
+	end
+
+	return #hints > 0 and hints or nil
 end
 
 local frame = CreateFrame("Frame")

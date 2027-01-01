@@ -246,48 +246,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_enchant_formulagood_01",
                 source = "World drop",
             },
-            [448624] = {
-                icon = "Interface\\Icons\\inv_scroll_09",
-                source = "Dropped by Fel Interloper (The Barrens), Fel Interloper (Swamp of Sorrows), Fel Interloper (Blasted Lands), Fel Interloper (Burning Steppes)",
-                sourceLocations = {
-                    {
-                        npcID = 223340,
-                        npcName = "Fel Interloper",
-                        drop = true,
-                        uiMapID = 1413,
-                        zoneName = "The Barrens",
-                        x = 52.4,
-                        y = 36.4,
-                    },
-                    {
-                        npcID = 223543,
-                        npcName = "Fel Interloper",
-                        drop = true,
-                        uiMapID = 1435,
-                        zoneName = "Swamp of Sorrows",
-                        x = 55.1,
-                        y = 51.2,
-                    },
-                    {
-                        npcID = 223544,
-                        npcName = "Fel Interloper",
-                        drop = true,
-                        uiMapID = 1419,
-                        zoneName = "Blasted Lands",
-                        x = 52.3,
-                        y = 41.3,
-                    },
-                    {
-                        npcID = 230146,
-                        npcName = "Fel Interloper",
-                        drop = true,
-                        uiMapID = 1428,
-                        zoneName = "Burning Steppes",
-                        x = 51.7,
-                        y = 48.5,
-                    },
-                },
-            },
         },
         [125] = {
             [7867] = {
@@ -426,6 +384,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -434,6 +394,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1098,6 +1060,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -1106,6 +1070,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1137,6 +1103,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1146,6 +1114,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1161,6 +1131,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1170,6 +1142,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1185,6 +1159,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1194,6 +1170,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1209,6 +1187,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1218,6 +1198,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1233,6 +1215,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1242,6 +1226,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1257,6 +1243,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1266,6 +1254,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1281,6 +1271,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1290,6 +1282,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1305,6 +1299,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1314,6 +1310,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1352,6 +1350,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1361,6 +1361,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1376,6 +1378,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1385,6 +1389,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1400,6 +1406,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1409,6 +1417,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1424,6 +1434,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1433,6 +1445,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1448,6 +1462,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1457,6 +1473,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1547,48 +1565,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Tanaris",
                         x = 66.2,
                         y = 35,
-                    },
-                },
-            },
-            [435481] = {
-                icon = "Interface\\Icons\\inv_misc_note_01",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [435903] = {
-                icon = "Interface\\Icons\\inv_misc_note_01",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
-            [439156] = {
-                icon = "Interface\\Icons\\inv_sigil_mimiron",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
                     },
                 },
             },
@@ -1831,20 +1807,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [463869] = {
-                icon = "Interface\\Icons\\inv_potion_100",
-                source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
-                sourceLocations = {
-                    {
-                        npcID = 12944,
-                        npcName = "Lokhtos Darkbargainer",
-                        uiMapID = 1428,
-                        zoneName = "Blackrock Depths",
-                        x = 29.4,
-                        y = 38.3,
-                    },
-                },
-            },
             [1248650] = {
                 icon = "Interface\\Icons\\inv_wand_07",
                 source = "Sold by Beneris (The Barrens), Alynsia (Redridge Mountains)",
@@ -1853,6 +1815,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -1862,6 +1826,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -1951,6 +1917,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23799] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -1965,6 +1933,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23800] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -1979,6 +1949,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23801] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -2011,6 +1983,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27837] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 576,
+                repStanding = 5,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -2020,20 +1994,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Felwood",
                         x = 65.7,
                         y = 2.8,
-                    },
-                },
-            },
-            [463866] = {
-                icon = "Interface\\Icons\\inv_sigil_hodir",
-                source = "Sold by Duke Hydraxis (Azshara)",
-                sourceLocations = {
-                    {
-                        npcID = 13278,
-                        npcName = "Duke Hydraxis",
-                        uiMapID = 1447,
-                        zoneName = "Azshara",
-                        x = 79.2,
-                        y = 73.4,
                     },
                 },
             },
@@ -2198,6 +2158,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23802] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -2230,6 +2192,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23803] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -2244,6 +2208,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23804] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -2258,6 +2224,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25072] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by Emperor Vek'nilash (Temple of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -2273,6 +2240,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25073] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -2414,6 +2382,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25074] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -2555,6 +2524,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25078] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -2696,6 +2666,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25079] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -2837,6 +2808,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25080] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -2978,6 +2950,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25081] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths), Kania (Silithus)",
                 sourceLocations = {
                     {
@@ -3001,6 +2975,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25082] = {
                 icon = "Interface\\Icons\\inv_misc_note_01",
+                repFactionID = 609,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths), Kania (Silithus)",
                 sourceLocations = {
                     {
@@ -3024,6 +3000,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25083] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -3165,6 +3142,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25084] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by Emperor Vek'lor (Temple of Ahn'Qiraj)",
                 sourceLocations = {
                     {
@@ -3180,6 +3158,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25086] = {
                 icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
+                phase = "aq",
                 source = "Dropped by The Prophet Skeram (Temple of Ahn'Qiraj), Viscidus (Temple of Ahn'Qiraj), Ossirian the Unscarred (Ruins of Ahn'Qiraj), Moam (Ruins of Ahn'Qiraj) (+11)",
                 sourceLocations = {
                     {
@@ -3321,6 +3300,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25129] = {
                 icon = "Interface\\Icons\\inv_potion_105",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3335,6 +3317,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25130] = {
                 icon = "Interface\\Icons\\inv_potion_100",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -3344,71 +3329,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Stranglethorn Vale",
                         x = 15.1,
                         y = 16,
-                    },
-                },
-            },
-            [463871] = {
-                icon = "Interface\\Icons\\inv_enchant_formulasuperior_01",
-                source = "Sold by Meilosh (Felwood)",
-                sourceLocations = {
-                    {
-                        npcID = 11557,
-                        npcName = "Meilosh",
-                        uiMapID = 1448,
-                        zoneName = "Felwood",
-                        x = 65.7,
-                        y = 2.8,
-                    },
-                },
-            },
-            [471400] = {
-                icon = "Interface\\Icons\\inv_potion_96",
-                source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
-                sourceLocations = {
-                    {
-                        npcID = 14921,
-                        npcName = "Rin'wosho the Trader",
-                        uiMapID = 1434,
-                        zoneName = "Stranglethorn Vale",
-                        x = 15.1,
-                        y = 16,
-                    },
-                },
-            },
-            [1213607] = {
-                icon = "Interface\\Icons\\inv_scroll_14",
-                source = "Sold by Kania (Silithus) / Dropped by Gilded Scarab (Temple of Ahn'Qiraj)",
-                sourceLocations = {
-                    {
-                        npcID = 15419,
-                        npcName = "Kania",
-                        uiMapID = 1451,
-                        zoneName = "Silithus",
-                        x = 52,
-                        y = 39.7,
-                    },
-                    {
-                        npcID = 234193,
-                        npcName = "Gilded Scarab",
-                        drop = true,
-                        uiMapID = 1451,
-                        zoneName = "Temple of Ahn'Qiraj",
-                        x = 28.6,
-                        y = 92.3,
-                    },
-                },
-            },
-            [1213610] = {
-                icon = "Interface\\Icons\\inv_potion_101",
-                source = "Sold by Kania (Silithus)",
-                sourceLocations = {
-                    {
-                        npcID = 15419,
-                        npcName = "Kania",
-                        uiMapID = 1451,
-                        zoneName = "Silithus",
-                        x = 52,
-                        y = 39.7,
                     },
                 },
             },
@@ -3420,6 +3340,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3429,6 +3351,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3444,6 +3368,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3453,6 +3379,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3468,6 +3396,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3477,6 +3407,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3492,6 +3424,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3501,6 +3435,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3516,6 +3452,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3525,6 +3463,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3540,6 +3480,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3549,6 +3491,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3564,6 +3508,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3573,6 +3519,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3588,6 +3536,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3597,6 +3547,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3612,6 +3564,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3621,6 +3575,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3636,6 +3592,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3645,6 +3603,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3660,6 +3620,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3669,6 +3631,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3684,6 +3648,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3693,6 +3659,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3708,6 +3676,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3717,6 +3687,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3732,6 +3704,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3741,6 +3715,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,
@@ -3756,6 +3732,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248199,
                         npcName = "Beneris",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.7,
@@ -3765,6 +3743,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256732,
                         npcName = "Alynsia",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 11.2,

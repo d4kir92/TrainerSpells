@@ -937,6 +937,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24356] = {
                 icon = "Interface\\Icons\\inv_helmet_47",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Zandalar Tribe - Honored (Rin'wosho the Trader, Zul'Gurub isle)",
                 sourceLocations = {
                     {
@@ -951,6 +953,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24357] = {
                 icon = "Interface\\Icons\\inv_helmet_44",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Zandalar Tribe - Friendly (Rin'wosho the Trader, Zul'Gurub isle)",
                 sourceLocations = {
                     {

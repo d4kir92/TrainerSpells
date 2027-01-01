@@ -1367,6 +1367,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [19068] = {
                 icon = "Interface\\Icons\\inv_chest_leather_04",
+                repFactionID = 576,
+                repStanding = 5,
                 requires = {10660},
                 source = "Sold by Meilosh (Felwood, requires Timbermaw Hold - Friendly); also drops in Dire Maul Tribute run",
                 sourceLocations = {
@@ -1508,6 +1510,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [19080] = {
                 icon = "Interface\\Icons\\inv_pants_wolf",
+                repFactionID = 576,
+                repStanding = 5,
                 requires = {10660},
                 source = "Sold by Meilosh (Felwood, requires Timbermaw Hold - Friendly); requires Tribal specialization",
                 sourceLocations = {
@@ -1630,6 +1634,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23703] = {
                 icon = "Interface\\Icons\\inv_belt_09",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood, requires Timbermaw Hold - Honored)",
                 sourceLocations = {
                     {
@@ -1644,6 +1650,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23705] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_08",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Dawn Quartermasters (Tirisfal Glades / Western Plaguelands / Eastern Plaguelands, requires Argent Dawn - Honored)",
                 sourceLocations = {
                     {
@@ -1738,6 +1746,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20853] = {
                 icon = "Interface\\Icons\\inv_boots_07",
+                repFactionID = 59,
+                repStanding = 5,
                 requires = {10660},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Friendly); requires Tribal specialization",
                 sourceLocations = {
@@ -1969,6 +1979,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20854] = {
                 icon = "Interface\\Icons\\inv_helmet_08",
+                repFactionID = 59,
+                repStanding = 5,
                 requires = {10658},
                 cost = 160000,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Friendly); requires Elemental specialization",
@@ -1985,6 +1997,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20855] = {
                 icon = "Interface\\Icons\\inv_boots_plate_09",
+                repFactionID = 59,
+                repStanding = 6,
                 requires = {10656},
                 cost = 160000,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored); requires Dragonscale specialization",
@@ -2131,6 +2145,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23704] = {
                 icon = "Interface\\Icons\\inv_gauntlets_26",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Sold by Meilosh (Felwood, requires Timbermaw Hold - Revered)",
                 sourceLocations = {
                     {
@@ -2145,6 +2161,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23706] = {
                 icon = "Interface\\Icons\\inv_shoulder_26",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Dawn Quartermasters (Tirisfal Glades / Western Plaguelands / Eastern Plaguelands, requires Argent Dawn - Revered)",
                 sourceLocations = {
                     {
@@ -2175,6 +2193,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23707] = {
                 icon = "Interface\\Icons\\inv_belt_32",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored)",
                 sourceLocations = {
                     {
@@ -2189,6 +2209,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23708] = {
                 icon = "Interface\\Icons\\inv_gauntlets_22",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {10656},
                 cost = 90000,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Dragonscale specialization",
@@ -2205,6 +2227,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23709] = {
                 icon = "Interface\\Icons\\inv_belt_24",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {10660},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Tribal specialization",
                 sourceLocations = {
@@ -2220,6 +2244,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23710] = {
                 icon = "Interface\\Icons\\inv_belt_13",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {10658},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Elemental specialization",
                 sourceLocations = {
@@ -2236,6 +2262,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             [24121] = {
                 icon = "Interface\\Icons\\inv_chest_leather_03",
                 cost = 50000,
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Revered)",
                 sourceLocations = {
                     {
@@ -2250,6 +2278,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24122] = {
                 icon = "Interface\\Icons\\inv_gauntlets_31",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -2264,6 +2294,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24123] = {
                 icon = "Interface\\Icons\\inv_bracer_07",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Friendly)",
                 sourceLocations = {
                     {
@@ -2278,6 +2310,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24124] = {
                 icon = "Interface\\Icons\\inv_chest_leather_07",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Revered)",
                 sourceLocations = {
                     {
@@ -2292,6 +2326,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24125] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {

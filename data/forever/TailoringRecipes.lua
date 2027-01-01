@@ -1785,75 +1785,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_gauntlets_16",
                 source = "World drop",
             },
-            [428424] = {
-                icon = "Interface\\Icons\\inv_bracer_25a",
-                source = "Sold by Elaine Compton (Stormwind City), Jornah (Orgrimmar), Dokimi (Thunder Bluff), Gishah (Undercity) (+2) / Dropped by Burning Blade Augur (Desolace)",
-                sourceLocations = {
-                    {
-                        faction = "Alliance",
-                        npcID = 213077,
-                        npcName = "Elaine Compton",
-                        uiMapID = 1453,
-                        zoneName = "Stormwind City",
-                        x = 54.4,
-                        y = 60.2,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214070,
-                        npcName = "Jornah",
-                        uiMapID = 1454,
-                        zoneName = "Orgrimmar",
-                        x = 51.5,
-                        y = 64.2,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214096,
-                        npcName = "Dokimi",
-                        uiMapID = 1456,
-                        zoneName = "Thunder Bluff",
-                        x = 39.5,
-                        y = 53.5,
-                    },
-                    {
-                        faction = "Horde",
-                        npcID = 214098,
-                        npcName = "Gishah",
-                        uiMapID = 1458,
-                        zoneName = "Undercity",
-                        x = 64.9,
-                        y = 38.5,
-                    },
-                    {
-                        faction = "Alliance",
-                        npcID = 214099,
-                        npcName = "Tamelyn Aldridge",
-                        uiMapID = 1455,
-                        zoneName = "Ironforge",
-                        x = 24.5,
-                        y = 67.5,
-                    },
-                    {
-                        faction = "Alliance",
-                        npcID = 214101,
-                        npcName = "Marcy Baker",
-                        uiMapID = 1457,
-                        zoneName = "Darnassus",
-                        x = 59.6,
-                        y = 56.4,
-                    },
-                    {
-                        npcID = 4663,
-                        npcName = "Burning Blade Augur",
-                        drop = true,
-                        uiMapID = 1443,
-                        zoneName = "Desolace",
-                        x = 55.3,
-                        y = 26.6,
-                    },
-                },
-            },
             [1257412] = {
                 icon = "Interface\\Icons\\inv_misc_bag_01",
                 source = "Sold by Gorhak (Desolace), Molkar (Desolace) / Quest reward: I Need a Tailor",
@@ -1861,6 +1792,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -1869,6 +1802,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -1879,6 +1814,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         npcName = "Molkar",
                         questID = 92814,
                         questName = "I Need a Tailor",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -2222,36 +2159,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [435841] = {
-                icon = "Interface\\Icons\\inv_belt_03",
-                source = "Dropped by Skeletal Fiend (Duskwood)",
-                sourceLocations = {
-                    {
-                        npcID = 531,
-                        npcName = "Skeletal Fiend",
-                        drop = true,
-                        uiMapID = 1431,
-                        zoneName = "Duskwood",
-                        x = 19.9,
-                        y = 44.2,
-                    },
-                },
-            },
-            [435848] = {
-                icon = "Interface\\Icons\\inv_shoulder_02",
-                source = "Dropped by Shadowhide Darkweaver (Redridge Mountains)",
-                sourceLocations = {
-                    {
-                        npcID = 429,
-                        npcName = "Shadowhide Darkweaver",
-                        drop = true,
-                        uiMapID = 1433,
-                        zoneName = "Redridge Mountains",
-                        x = 75,
-                        y = 48.2,
-                    },
-                },
-            },
         },
         [155] = {
             [8795] = {
@@ -2315,6 +2222,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2324,6 +2233,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2339,6 +2250,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2348,6 +2261,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2363,6 +2278,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2372,6 +2289,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2387,6 +2306,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2396,6 +2317,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2411,6 +2334,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2420,6 +2345,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2447,6 +2374,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [175] = {
             [1301532] = {
                 icon = "Interface\\Icons\\inv_helm_cloth_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -2462,6 +2391,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301533] = {
                 icon = "Interface\\Icons\\inv_shoulder_cloth_skybornec60_b_01",
+                repFactionID = 2787,
+                repStanding = 5,
                 source = "Sold by Sutara Plainstalker (Mulgore)",
                 sourceLocations = {
                     {
@@ -2477,6 +2408,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301540] = {
                 icon = "Interface\\Icons\\inv_helm_cloth_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2492,6 +2425,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1301541] = {
                 icon = "Interface\\Icons\\inv_shoulder_cloth_skybornec60_b_01",
+                repFactionID = 2740,
+                repStanding = 5,
                 source = "Sold by Archmage Alvareaux (Alterac Mountains)",
                 sourceLocations = {
                     {
@@ -2528,6 +2463,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253139,
                         npcName = "Gorhak",
+                        repFactionID = 93,
+                        repStanding = 8,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 66.2,
@@ -2536,6 +2473,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     {
                         npcID = 253140,
                         npcName = "Molkar",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -2546,6 +2485,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         npcName = "Molkar",
                         questID = 92814,
                         questName = "I Need a Tailor",
+                        repFactionID = 92,
+                        repStanding = 6,
                         uiMapID = 1443,
                         zoneName = "Desolace",
                         x = 35.7,
@@ -2710,6 +2651,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2719,6 +2662,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2764,6 +2709,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2773,6 +2720,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2788,6 +2737,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2797,6 +2748,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2812,6 +2765,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2821,6 +2776,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2836,6 +2793,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2845,6 +2804,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2860,6 +2821,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2869,6 +2832,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2884,6 +2849,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -2893,6 +2860,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -2961,20 +2930,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [435827] = {
-                icon = "Interface\\Icons\\inv_misc_thread_eternium",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
-                    },
-                },
-            },
         },
         [205] = {
             [26403] = {
@@ -3017,6 +2972,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3026,6 +2983,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3041,6 +3000,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3050,6 +3011,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3065,6 +3028,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3074,6 +3039,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3089,6 +3056,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3098,6 +3067,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3113,6 +3084,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3122,6 +3095,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3137,6 +3112,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3146,6 +3123,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3247,6 +3226,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3256,6 +3237,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3271,6 +3254,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3280,6 +3265,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3295,6 +3282,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3304,6 +3293,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3319,6 +3310,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3328,6 +3321,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3343,6 +3338,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3352,6 +3349,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3367,6 +3366,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3376,6 +3377,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3391,6 +3394,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 5,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3400,6 +3405,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 5,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3499,20 +3506,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         zoneName = "Eastern Plaguelands",
                         x = 52.9,
                         y = 56.5,
-                    },
-                },
-            },
-            [435610] = {
-                icon = "Interface\\Icons\\temp",
-                source = "Sold by Ziri \"The Wrench\" Littlesprocket (Gnomeregan)",
-                sourceLocations = {
-                    {
-                        npcID = 217689,
-                        npcName = "Ziri \"The Wrench\" Littlesprocket",
-                        uiMapID = 1426,
-                        zoneName = "Gnomeregan",
-                        x = 24.3,
-                        y = 39.8,
                     },
                 },
             },
@@ -3619,6 +3612,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27724] = {
                 icon = "Interface\\Icons\\inv_misc_bag_cenarionherbbag",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -3675,6 +3670,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3684,6 +3681,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3699,6 +3698,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3708,6 +3709,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3723,6 +3726,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3732,6 +3737,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3747,6 +3754,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3756,6 +3765,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3771,6 +3782,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3780,6 +3793,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3795,6 +3810,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Horde",
                         npcID = 248202,
                         npcName = "Jim'bek",
+                        repFactionID = 2587,
+                        repStanding = 6,
                         uiMapID = 1413,
                         zoneName = "The Barrens",
                         x = 49.6,
@@ -3804,6 +3821,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         faction = "Alliance",
                         npcID = 256735,
                         npcName = "Mivin Shadowweave",
+                        repFactionID = 2586,
+                        repStanding = 6,
                         uiMapID = 1433,
                         zoneName = "Redridge Mountains",
                         x = 10,
@@ -3871,14 +3890,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_misc_bandana_03",
                 source = "World drop",
             },
-            [1224610] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224612] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
             [1257487] = {
                 icon = "Interface\\Icons\\inv_bracer_13",
                 source = "Sold by Pexmit (Mount Hyjal) / Quest reward: Threading a Solution",
@@ -3927,6 +3938,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23662] = {
                 icon = "Interface\\Icons\\inv_belt_09",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -3941,6 +3954,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23664] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_03",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -3988,6 +4003,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27725] = {
                 icon = "Interface\\Icons\\inv_misc_bag_satchelofcenarius",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -4025,14 +4042,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_chest_cloth_09",
                 source = "World drop",
             },
-            [1224611] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
-            [1224614] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "World drop",
-            },
         },
         [265] = {
             [18453] = {
@@ -4043,10 +4052,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [270] = {
             [18447] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_08",
-                source = "World drop",
-            },
-            [1224613] = {
-                icon = "Interface\\Icons\\trade_tailoring",
                 source = "World drop",
             },
         },
@@ -4115,45 +4120,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                 icon = "Interface\\Icons\\inv_misc_cape_06",
                 source = "Contained in Knot Thimblejack's Cache",
             },
-            [1224607] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
-            [1224608] = {
-                icon = "Interface\\Icons\\trade_tailoring",
-                source = "Dropped by Alexei the Beastlord (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
-                sourceLocations = {
-                    {
-                        npcID = 240794,
-                        npcName = "Alexei the Beastlord",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                    {
-                        npcID = 241006,
-                        npcName = "Grand Crusader Caldoran",
-                        drop = true,
-                        uiMapID = 1423,
-                        zoneName = "Scarlet Enclave",
-                        x = 60.1,
-                        y = 75.3,
-                    },
-                },
-            },
             [1224609] = {
                 icon = "Interface\\Icons\\trade_tailoring",
                 source = "Dropped by High Commander Beatrix (Scarlet Enclave), Grand Crusader Caldoran (Scarlet Enclave)",
@@ -4196,6 +4162,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [290] = {
             [23663] = {
                 icon = "Interface\\Icons\\inv_shoulder_19",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Sold by Meilosh (Felwood)",
                 sourceLocations = {
                     {
@@ -4210,6 +4178,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23665] = {
                 icon = "Interface\\Icons\\inv_shoulder_13",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -4239,10 +4209,6 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                         y = 50.2,
                     },
                 },
-            },
-            [461752] = {
-                icon = "Interface\\Icons\\ability_ensnare",
-                source = "World drop",
             },
         },
         [295] = {
@@ -4312,6 +4278,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [300] = {
             [20848] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4326,6 +4294,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20849] = {
                 icon = "Interface\\Icons\\inv_gauntlets_26",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4340,6 +4310,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [22759] = {
                 icon = "Interface\\Icons\\inv_bracer_09",
+                phase = "mc",
                 source = "Dropped by Magmadar (Molten Core), Golemagg the Incinerator (Molten Core), Baron Geddon (Molten Core), Garr (Molten Core) (+3)",
                 sourceLocations = {
                     {
@@ -4409,6 +4380,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23666] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_18",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4423,6 +4396,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23667] = {
                 icon = "Interface\\Icons\\inv_pants_06",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths)",
                 sourceLocations = {
                     {
@@ -4437,6 +4412,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24091] = {
                 icon = "Interface\\Icons\\inv_chest_cloth_07",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4451,6 +4429,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24092] = {
                 icon = "Interface\\Icons\\inv_pants_cloth_14",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4465,6 +4446,9 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24093] = {
                 icon = "Interface\\Icons\\inv_boots_cloth_02",
+                phase = "zg",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale)",
                 sourceLocations = {
                     {
@@ -4479,6 +4463,7 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [26087] = {
                 icon = "Interface\\Icons\\inv_misc_bag_corefelclothbag",
+                phase = "mc",
                 source = "Dropped by Magmadar (Molten Core), Golemagg the Incinerator (Molten Core), Baron Geddon (Molten Core), Garr (Molten Core) (+4)",
                 sourceLocations = {
                     {
@@ -4557,6 +4542,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [28210] = {
                 icon = "Interface\\Icons\\inv_misc_cape_17",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -4569,38 +4556,14 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
-            [461708] = {
-                icon = "Interface\\Icons\\ability_ensnare",
-                source = "Sold by Shen'dralar Provisioner (Dire Maul)",
-                sourceLocations = {
-                    {
-                        npcID = 14371,
-                        npcName = "Shen'dralar Provisioner",
-                        uiMapID = 1444,
-                        zoneName = "Dire Maul",
-                        x = 59.2,
-                        y = 45.1,
-                    },
-                },
-            },
-            [461747] = {
-                icon = "Interface\\Icons\\ability_ensnare",
-                source = "World drop",
-            },
-            [461750] = {
-                icon = "Interface\\Icons\\ability_ensnare",
-                source = "World drop",
-            },
-            [462282] = {
-                icon = "Interface\\Icons\\ability_ensnare",
-                source = "World drop",
-            },
             [463972] = {
                 icon = "Interface\\Icons\\ability_ensnare",
                 source = "World drop",
             },
             [1213740] = {
                 icon = "Interface\\Icons\\ability_ensnare",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -4615,6 +4578,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1213742] = {
                 icon = "Interface\\Icons\\ability_ensnare",
+                repFactionID = 609,
+                repStanding = 6,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -4629,6 +4594,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1213744] = {
                 icon = "Interface\\Icons\\ability_ensnare",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Sold by Mishta (Silithus)",
                 sourceLocations = {
                     {
@@ -4643,6 +4610,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292941] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4657,6 +4626,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292942] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4671,6 +4642,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292943] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4685,6 +4658,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292944] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4699,6 +4674,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292957] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4713,6 +4690,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292958] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4727,6 +4706,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292959] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4741,6 +4722,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292960] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4755,6 +4738,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292961] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4769,6 +4754,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292962] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4783,6 +4770,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292963] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4797,6 +4786,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292964] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4811,6 +4802,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292977] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 5,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4825,6 +4818,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292978] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4839,6 +4834,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292979] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {
@@ -4853,6 +4850,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [1292980] = {
                 icon = "Interface\\Icons\\temp",
+                repFactionID = 2765,
+                repStanding = 6,
                 source = "Sold by Aisarra Nightmeadow (Mount Hyjal)",
                 sourceLocations = {
                     {

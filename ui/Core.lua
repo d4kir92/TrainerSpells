@@ -894,6 +894,16 @@ function TrainerSpells:ShowIgnoreMenu(anchor, entry)
     end
 end
 
+local function AddRecipeMetaTooltips(tooltip, entry, loc)
+    local repHints = TrainerSpells.GetRecipeReputationHints and TrainerSpells:GetRecipeReputationHints(entry, loc)
+    if repHints then
+        for _, hint in ipairs(repHints) do tooltip:AddLine(hint, 1, 1, 1, true) end
+    end
+    local phase = type(entry) == "table" and entry.phase or nil
+    local phaseHint = phase and TrainerSpells.GetRecipePhaseHint and TrainerSpells:GetRecipePhaseHint(phase)
+    if phaseHint then tooltip:AddLine(phaseHint, 1, 1, 1, true) end
+end
+
 local pendingSpellTooltipExtra
 local function AddSpellTooltipExtra(tooltip, spellID)
     local extra = pendingSpellTooltipExtra
@@ -927,6 +937,7 @@ local function AddSpellTooltipExtra(tooltip, spellID)
         if bookSource then tooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. bookSource, 0.9, 0.9, 0.9, true) end
     end
     if extra.source then tooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. extra.source, 0.9, 0.9, 0.9, true) end
+    if extra.recipeEntry then AddRecipeMetaTooltips(tooltip, extra.recipeEntry) end
     local classHint = extra.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(extra.classReq)
     if classHint then tooltip:AddLine(classHint, 1, 1, 1, true) end
     if extra.mountEntry and TrainerSpells.AddMountTooltip then TrainerSpells:AddMountTooltip(tooltip, extra.mountEntry) end
@@ -1810,7 +1821,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
             sourceFS:SetWidth(math.max(80, math.min(150, (rowFrame:GetWidth() or 420) * 0.32)))
             local eventName = entry.eventKey and TrainerSpells.GetRecipeEventName and TrainerSpells:GetRecipeEventName(entry.eventKey)
             local eventColor = eventName and TrainerSpells:IsRecipeEventKnownActive(entry.eventKey) and "|cff40ff40" or "|cffff8040"
-            sourceFS:SetText((eventName and (eventColor .. "[" .. eventName .. "]|r ") or "") .. "|cffaaaaaa" .. entry.source .. "|r")
+            local phaseTag = entry.phase and TrainerSpells.IsRecipePhaseUnreleased and TrainerSpells:IsRecipePhaseUnreleased(entry.phase) and ("|cffff8040[" .. TrainerSpells:Trans("LID_PHASE_TAG") .. "]|r ") or ""
+            sourceFS:SetText((eventName and (eventColor .. "[" .. eventName .. "]|r ") or "") .. phaseTag .. "|cffaaaaaa" .. entry.source .. "|r")
             sourceFS:Show()
             nameFS:ClearAllPoints()
             nameFS:SetPoint("LEFT", icon, "RIGHT", 6, 0)
@@ -1850,6 +1862,7 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                     if locationInfo.questName and locationInfo.npcName then GameTooltip:AddLine(locationInfo.npcName, 1, 0.82, 0) end
                     GameTooltip:AddLine(locationInfo.zoneName or (C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(locationInfo.uiMapID)) or tostring(locationInfo.uiMapID), 1, 1, 1)
                     GameTooltip:AddLine(("%s: %.1f, %.1f"):format(TrainerSpells:Trans("LID_COORDINATES"), locationInfo.x, locationInfo.y), 1, 0.82, 0)
+                    AddRecipeMetaTooltips(GameTooltip, entry, locationInfo)
                     local classHint = (locationInfo.class or entry.classReq) and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(locationInfo.class or entry.classReq)
                     if classHint then GameTooltip:AddLine(classHint, 1, 1, 1, true) end
                     GameTooltip:AddLine(TrainerSpells:Trans("LID_LEFTCLICK_SETWAYPOINT"), 0.2, 1, 0.2)
@@ -1881,6 +1894,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                     priceEntry = entry,
                     source = entry.source,
                     classReq = entry.classReq,
+                    phase = entry.phase,
+                    recipeEntry = entry,
                     questReward = entry.questReward,
                     questStart = entry.questStart,
                     bookItem = entry.bookItem,
@@ -1912,6 +1927,7 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                     if bookSource then GameTooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. bookSource, 0.9, 0.9, 0.9, true) end
                 end
                 if entry.source then GameTooltip:AddLine(TrainerSpells:Trans("LID_SOURCE") .. ": " .. entry.source, 0.9, 0.9, 0.9, true) end
+                AddRecipeMetaTooltips(GameTooltip, entry)
                 local classHint = entry.classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(entry.classReq)
                 if classHint then GameTooltip:AddLine(classHint, 1, 1, 1, true) end
             end

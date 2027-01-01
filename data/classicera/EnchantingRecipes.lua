@@ -1202,6 +1202,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23799] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Friendly)",
                 sourceLocations = {
                     {
@@ -1216,6 +1218,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23800] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood, Timbermaw Hold, requires Timbermaw Hold - Honored)",
                 sourceLocations = {
                     {
@@ -1230,6 +1234,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23801] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades) / Lightspark (Western Plaguelands) / Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Honored)",
                 sourceLocations = {
                     {
@@ -1260,6 +1266,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27837] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 576,
+                repStanding = 5,
                 source = "Sold by Meilosh (Felwood, Timbermaw Hold, requires Timbermaw Hold - Friendly)",
                 sourceLocations = {
                     {
@@ -1420,10 +1428,14 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23802] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades) / Lightspark (Western Plaguelands) / Miranda Breechlock (Eastern Plaguelands) (requires Argent Dawn - Revered)",
             },
             [23803] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored)",
                 sourceLocations = {
                     {
@@ -1438,6 +1450,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23804] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered)",
                 sourceLocations = {
                     {
@@ -1487,6 +1501,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25081] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 609,
+                repStanding = 5,
                 source = "Sold by Kania (Silithus, Cenarion Circle, requires Cenarion Circle - Friendly)",
                 sourceLocations = {
                     {
@@ -1501,6 +1517,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25082] = {
                 icon = "Interface\\Icons\\spell_holy_greaterheal",
+                repFactionID = 609,
+                repStanding = 6,
                 source = "Sold by Kania (Silithus, Cenarion Circle, requires Cenarion Circle - Honored)",
                 sourceLocations = {
                     {
@@ -1538,6 +1556,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25129] = {
                 icon = "Interface\\Icons\\inv_potion_105",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -1552,6 +1572,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25130] = {
                 icon = "Interface\\Icons\\inv_potion_100",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Friendly)",
                 sourceLocations = {
                     {

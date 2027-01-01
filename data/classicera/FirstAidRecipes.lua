@@ -58,6 +58,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
         [300] = {
             [23787] = {
                 icon = "Interface\\Icons\\inv_drink_14",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Formula: Powerful Anti-Venom — sold by Argent Dawn Quartermasters (requires Argent Dawn - Honored)",
                 sourceLocations = {
                     {

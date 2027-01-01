@@ -198,6 +198,9 @@ function TrainerSpells:MergeBuiltinData()
                                 requires = data.requires,
                                 faction = data.faction,
                                 class = data.class,
+                                phase = data.phase,
+                                repFactionID = data.repFactionID,
+                                repStanding = data.repStanding,
                                 source = data.source,
                                 sourceLocations = data.sourceLocations
                             }
@@ -209,6 +212,9 @@ function TrainerSpells:MergeBuiltinData()
                             if data.requires and bucket[name].requires == nil then bucket[name].requires = data.requires end
                             if data.faction and bucket[name].faction == nil then bucket[name].faction = data.faction end
                             if data.class and bucket[name].class == nil then bucket[name].class = data.class end
+                            if data.phase and bucket[name].phase == nil then bucket[name].phase = data.phase end
+                            if data.repFactionID and bucket[name].repFactionID == nil then bucket[name].repFactionID = data.repFactionID end
+                            if data.repStanding and bucket[name].repStanding == nil then bucket[name].repStanding = data.repStanding end
                             if data.source and bucket[name].source == nil then bucket[name].source = data.source end
                             if data.sourceLocations and bucket[name].sourceLocations == nil then bucket[name].sourceLocations = data.sourceLocations end
                         end

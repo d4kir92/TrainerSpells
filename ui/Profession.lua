@@ -1217,14 +1217,18 @@ function recipeGrouping.FilterHiddenLearned(groups)
 end
 
 function recipeGrouping.ApplyEventFilter(groups)
-    if not TrainerSpells.GetRecipeEventKey then return end
+    local hasEvent = TrainerSpells.GetRecipeEventKey ~= nil
+    local hasPhase = TrainerSpells.IsRecipePhaseHidden ~= nil
+    if not hasEvent and not hasPhase then return end
     for _, name in ipairs({"available", "soon", "higher", "missingTalents", "ignored", "known"}) do
         local list = groups[name]
         if type(list) == "table" then
             local kept = {}
             for _, entry in ipairs(list) do
-                entry.eventKey = TrainerSpells:GetRecipeEventKey(entry)
-                if name == "known" or not TrainerSpells:IsRecipeEventHidden(entry.eventKey) then table.insert(kept, entry) end
+                if hasEvent then entry.eventKey = TrainerSpells:GetRecipeEventKey(entry) end
+                local hiddenEvent = hasEvent and name ~= "known" and TrainerSpells:IsRecipeEventHidden(entry.eventKey)
+                local hiddenPhase = hasPhase and name ~= "known" and TrainerSpells:IsRecipePhaseHidden(entry.phase)
+                if not hiddenEvent and not hiddenPhase then table.insert(kept, entry) end
             end
             groups[name] = kept
         end

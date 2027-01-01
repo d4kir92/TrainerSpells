@@ -1086,6 +1086,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [16660] = {
                 icon = "Interface\\Icons\\inv_shoulder_20",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands)",
                 sourceLocations = {
                     {
@@ -1221,6 +1223,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23628] = {
                 icon = "Interface\\Icons\\inv_belt_16",
+                repFactionID = 576,
+                repStanding = 6,
                 source = "Sold by Meilosh (Felwood, requires Timbermaw Hold - Honored)",
                 sourceLocations = {
                     {
@@ -1235,6 +1239,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23632] = {
                 icon = "Interface\\Icons\\inv_belt_11",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Argent Dawn - Honored",
                 sourceLocations = {
                     {
@@ -1317,6 +1323,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20872] = {
                 icon = "Interface\\Icons\\inv_belt_13",
+                repFactionID = 59,
+                repStanding = 6,
                 requires = {9788},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored); requires Armorsmith",
                 sourceLocations = {
@@ -1332,6 +1340,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20874] = {
                 icon = "Interface\\Icons\\inv_bracer_07",
+                repFactionID = 59,
+                repStanding = 5,
                 requires = {9788},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Friendly); requires Armorsmith",
                 sourceLocations = {
@@ -1626,6 +1636,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20873] = {
                 icon = "Interface\\Icons\\inv_shoulder_23",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {9788},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Armorsmith",
                 sourceLocations = {
@@ -1641,6 +1653,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20876] = {
                 icon = "Interface\\Icons\\inv_pants_04",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {9788},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Armorsmith",
                 sourceLocations = {
@@ -1656,6 +1670,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20890] = {
                 icon = "Interface\\Icons\\inv_sword_48",
+                repFactionID = 59,
+                repStanding = 6,
                 requires = {9787, 17039},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored); requires Weaponsmith + Master Swordsmith",
                 sourceLocations = {
@@ -1671,6 +1687,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [20897] = {
                 icon = "Interface\\Icons\\inv_axe_12",
+                repFactionID = 59,
+                repStanding = 6,
                 requires = {9787, 17041},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Honored); requires Weaponsmith + Master Axesmith",
                 sourceLocations = {
@@ -1706,6 +1724,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23629] = {
                 icon = "Interface\\Icons\\inv_boots_chain_10",
+                repFactionID = 576,
+                repStanding = 7,
                 source = "Timbermaw Hold - Revered",
                 sourceLocations = {
                     {
@@ -1720,6 +1740,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23633] = {
                 icon = "Interface\\Icons\\inv_gauntlets_29",
+                repFactionID = 529,
+                repStanding = 7,
                 source = "Sold by Argent Dawn Quartermasters (Tirisfal Glades / Western Plaguelands / Eastern Plaguelands, requires Argent Dawn - Revered)",
                 sourceLocations = {
                     {
@@ -1750,6 +1772,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23636] = {
                 icon = "Interface\\Icons\\inv_helmet_22",
+                repFactionID = 59,
+                repStanding = 6,
                 source = "Thorium Brotherhood - Honored; requires Armorsmith",
                 sourceLocations = {
                     {
@@ -1764,6 +1788,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23637] = {
                 icon = "Interface\\Icons\\inv_gauntlets_22",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {9788},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Armorsmith",
                 sourceLocations = {
@@ -1779,6 +1805,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23638] = {
                 icon = "Interface\\Icons\\inv_weapon_shortblade_12",
+                repFactionID = 59,
+                repStanding = 7,
                 source = "Thorium Brotherhood - Revered; requires Weaponsmith",
                 sourceLocations = {
                     {
@@ -1793,6 +1821,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23639] = {
                 icon = "Interface\\Icons\\inv_spear_08",
+                repFactionID = 59,
+                repStanding = 7,
                 requires = {9787},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Revered); requires Weaponsmith",
                 sourceLocations = {
@@ -1808,6 +1838,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23650] = {
                 icon = "Interface\\Icons\\inv_hammer_19",
+                repFactionID = 59,
+                repStanding = 8,
                 requires = {9787, 17040},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Exalted); requires Weaponsmith + Master Hammersmith",
                 sourceLocations = {
@@ -1823,6 +1855,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23652] = {
                 icon = "Interface\\Icons\\inv_sword_39",
+                repFactionID = 59,
+                repStanding = 8,
                 requires = {9787, 17039},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Exalted); requires Weaponsmith + Master Swordsmith",
                 sourceLocations = {
@@ -1838,6 +1872,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [23653] = {
                 icon = "Interface\\Icons\\inv_axe_12",
+                repFactionID = 59,
+                repStanding = 8,
                 requires = {9787, 17041},
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, requires Thorium Brotherhood - Exalted); requires Weaponsmith + Master Axesmith",
                 sourceLocations = {
@@ -1853,6 +1889,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24136] = {
                 icon = "Interface\\Icons\\inv_chest_chain_14",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Zandalar Tribe - Revered",
                 sourceLocations = {
                     {
@@ -1867,6 +1905,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24137] = {
                 icon = "Interface\\Icons\\inv_shoulder_15",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -1881,6 +1921,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24138] = {
                 icon = "Interface\\Icons\\inv_gauntlets_31",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Friendly)",
                 sourceLocations = {
                     {
@@ -1895,6 +1937,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24139] = {
                 icon = "Interface\\Icons\\inv_chest_plate08",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Revered)",
                 sourceLocations = {
                     {
@@ -1909,6 +1953,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24140] = {
                 icon = "Interface\\Icons\\inv_pants_plate_21",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -1923,6 +1969,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24141] = {
                 icon = "Interface\\Icons\\inv_shoulder_01",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader (Stranglethorn Vale, requires Zandalar Tribe - Friendly)",
                 sourceLocations = {
                     {
@@ -1937,6 +1985,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24399] = {
                 icon = "Interface\\Icons\\inv_boots_chain_08",
+                repFactionID = 59,
+                repStanding = 8,
                 source = "Sold by Lokhtos Darkbargainer (Blackrock Depths, Thorium Brotherhood - Exalted); requires Armorsmith",
                 sourceLocations = {
                     {
@@ -1977,6 +2027,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27586] = {
                 icon = "Interface\\Icons\\inv_shield_22",
+                repFactionID = 609,
+                repStanding = 7,
                 source = "Cenarion Circle - Revered (Lt. General Andorov, Ruins of Ahn'Qiraj, post-Rajaxx)",
             },
             [27587] = {
@@ -2010,6 +2062,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [27589] = {
                 icon = "Interface\\Icons\\inv_gauntlets_31",
+                repFactionID = 609,
+                repStanding = 8,
                 source = "Dropped by Moam (Ruins of Ahn'Qiraj)",
                 sourceLocations = {
                     {

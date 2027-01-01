@@ -725,6 +725,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [17559] = {
                 icon = "Interface\\Icons\\spell_fire_volcano",
+                repFactionID = 529,
+                repStanding = 6,
                 source = "Sold by Argent Quartermaster Hasana (Tirisfal Glades), Argent Quartermaster Lightspark (Western Plaguelands), Quartermaster Miranda Breechlock (Eastern Plaguelands) (requires The Argent Dawn - Honored)",
                 sourceLocations = {
                     {
@@ -769,6 +771,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [17561] = {
                 icon = "Interface\\Icons\\spell_nature_acid_01",
+                repFactionID = 576,
+                repStanding = 5,
                 source = "Sold by Meilosh, Felpaw Village (Felwood) (requires Timbermaw Hold - Friendly)",
                 sourceLocations = {
                     {
@@ -813,6 +817,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24365] = {
                 icon = "Interface\\Icons\\inv_potion_45",
+                repFactionID = 270,
+                repStanding = 7,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Revered)",
                 sourceLocations = {
                     {
@@ -827,6 +833,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24366] = {
                 icon = "Interface\\Icons\\inv_potion_83",
+                repFactionID = 270,
+                repStanding = 5,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Friendly)",
             },
         },
@@ -871,6 +879,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24367] = {
                 icon = "Interface\\Icons\\inv_potion_07",
+                repFactionID = 270,
+                repStanding = 8,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Exalted)",
                 sourceLocations = {
                     {
@@ -989,6 +999,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [24368] = {
                 icon = "Interface\\Icons\\inv_potion_80",
+                repFactionID = 270,
+                repStanding = 6,
                 source = "Sold by Rin'wosho the Trader, Stranglethorn Vale (requires Zandalar Tribe - Honored)",
                 sourceLocations = {
                     {
@@ -1098,6 +1110,8 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
             },
             [25146] = {
                 icon = "Interface\\Icons\\spell_fire_fire",
+                repFactionID = 59,
+                repStanding = 5,
                 source = "Sold by Lokhtos Darkbargainer, Blackrock Depths (requires Thorium Brotherhood - Friendly)",
                 sourceLocations = {
                     {

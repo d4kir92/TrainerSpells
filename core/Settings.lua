@@ -339,6 +339,45 @@ function TrainerSpells:GetSettingsWindow()
                     return not pricing.IsSkillUpForeverLoaded() and (TrainerSpells_Character.skillUpList ~= false or TrainerSpells_Character.skillUpDetail ~= false)
                 end, 0)
             end
+
+            if category.key == "professions" then
+                win:AddCategory({
+                    label = "LID_SETTINGS_RECIPE_FILTERS",
+                    key = "professions_recipe_filters",
+                    level = 2,
+                    added = "2027-01-01"
+                })
+
+                local function RefreshRecipeFilters()
+                    if self.RefreshRecipeMapPins then self:RefreshRecipeMapPins() end
+                    if self.RefreshRecipeNameplates then self:RefreshRecipeNameplates() end
+                    if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
+                end
+
+                win:AddCheckbox({
+                    label = "LID_HIDE_UNMET_REP_RECIPES",
+                    tooltip = "LID_HIDE_UNMET_REP_RECIPES_DESC",
+                    added = "2027-01-01",
+                    value = TrainerSpells_Character.hideUnmetRepRecipes ~= false,
+                    func = function(value)
+                        TrainerSpells_Character.hideUnmetRepRecipes = value
+                        RefreshRecipeFilters()
+                    end
+                })
+
+                if self.Pricing and self.Pricing.IsForever and self.Pricing.IsForever() then
+                    win:AddCheckbox({
+                        label = "LID_HIDE_UNRELEASED_PHASE_RECIPES",
+                        tooltip = "LID_HIDE_UNRELEASED_PHASE_RECIPES_DESC",
+                        added = "2027-01-01",
+                        value = TrainerSpells_Character.hideUnreleasedPhaseRecipes ~= false,
+                        func = function(value)
+                            TrainerSpells_Character.hideUnreleasedPhaseRecipes = value
+                            RefreshRecipeFilters()
+                        end
+                    })
+                end
+            end
         end
 
         win:AddCategory({
