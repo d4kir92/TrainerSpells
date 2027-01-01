@@ -913,7 +913,7 @@ function SkillBar.UpdateModernRow(button, node)
     if label and button.Label then
         local overlayWidth = math.ceil(SkillBar.SafeNumber(label:GetStringWidth()) or 0) + 10
         local countShown = button.Count and button.Count:IsShown()
-        local countWidth = (countShown and not SkillBar.IsSecret(countShown)) and math.ceil(SkillBar.SafeNumber(button.Count:GetStringWidth()) or 0) or 0
+        local countWidth = (not SkillBar.IsSecret(countShown) and countShown) and math.ceil(SkillBar.SafeNumber(button.Count:GetStringWidth()) or 0) or 0
         local skillUpsWidth = button.SkillUps and (SkillBar.SafeNumber(button.SkillUps:GetWidth()) or 0) or 0
         local buttonWidth = SkillBar.SafePositive(button:GetWidth())
         local labelWidth = SkillBar.SafePositive(button.Label:GetWidth())

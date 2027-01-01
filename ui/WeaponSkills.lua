@@ -28,7 +28,7 @@ local function ResolveMasterName(npcID, fallbackName)
         local ok, info = pcall(C_TooltipInfo.GetHyperlink, link)
         if ok and type(info) == "table" and type(info.lines) == "table" and info.lines[1] then
             local text = info.lines[1].leftText
-            if type(text) == "string" and text ~= "" and not TrainerSpells:IsSecret(text) then resolved = text end
+            if type(text) == "string" and not TrainerSpells:IsSecret(text) and text ~= "" then resolved = text end
         end
     elseif TrainerSpells.ScanTooltip and TrainerSpells.ScanTooltip.SetHyperlink then
         local ok = pcall(function()
@@ -36,7 +36,7 @@ local function ResolveMasterName(npcID, fallbackName)
             TrainerSpells.ScanTooltip:SetHyperlink(link)
             local left = _G["TrainerSpellsScanTooltipTextLeft1"]
             local text = left and left:GetText()
-            if type(text) == "string" and text ~= "" and not TrainerSpells:IsSecret(text) then resolved = text end
+            if type(text) == "string" and not TrainerSpells:IsSecret(text) and text ~= "" then resolved = text end
             TrainerSpells.ScanTooltip:Hide()
         end)
         if not ok then resolved = nil end
