@@ -4,6 +4,8 @@ local AutoRanks = {
     pending = false,
     broken = false,
     timer = nil,
+    knownRanks = nil,
+    pendingUpgrades = nil,
 }
 TrainerSpells.AutoRanks = AutoRanks
 
@@ -48,10 +50,30 @@ function AutoRanks.Rank(spellID)
 end
 
 function AutoRanks.Remember(best, name, spellID)
-    if not name or not spellID or Secret(name) then return end
+    if not name or not spellID or Secret(name) or Secret(spellID) then return end
     local rank = AutoRanks.Rank(spellID)
     local known = best[name]
     if rank > 0 and (not known or rank > known.rank) then best[name] = {spellID = spellID, rank = rank} end
+end
+
+function AutoRanks.RecordKnown(best)
+    local known = {}
+    for name, info in pairs(best) do
+        known[name] = info.rank
+    end
+    AutoRanks.knownRanks = known
+end
+
+function AutoRanks.CollectUpgrades(best)
+    local known = AutoRanks.knownRanks
+    for name, info in pairs(best) do
+        local prev = known[name]
+        if prev and info.rank > prev then
+            if not AutoRanks.pendingUpgrades then AutoRanks.pendingUpgrades = {} end
+            if not AutoRanks.pendingUpgrades[name] or prev < AutoRanks.pendingUpgrades[name] then AutoRanks.pendingUpgrades[name] = prev end
+        end
+        known[name] = info.rank
+    end
 end
 
 function AutoRanks.LegacyHighestRanks()
@@ -103,6 +125,13 @@ end
 
 function AutoRanks.Scan()
     if not AutoRanks.IsActive() then return end
+    local isInitial = AutoRanks.knownRanks == nil
+    local best
+    if not isInitial then
+        best = AutoRanks.HighestRanks()
+        AutoRanks.CollectUpgrades(best)
+        if not AutoRanks.pendingUpgrades or not next(AutoRanks.pendingUpgrades) then return end
+    end
     if InCombatLockdown() then
         AutoRanks.pending = true
         return
@@ -115,7 +144,12 @@ function AutoRanks.Scan()
         AutoRanks.Schedule(2)
         return
     end
-    local best = AutoRanks.HighestRanks()
+    if isInitial then
+        best = AutoRanks.HighestRanks()
+        AutoRanks.RecordKnown(best)
+    end
+    local upgrades = AutoRanks.pendingUpgrades
+    AutoRanks.pendingUpgrades = nil
     local swapped, order, barRanks = {}, {}, {}
     for slot = 1, AutoRanks.maxSlot do
         local actionType, spellID = GetActionInfo(slot)
@@ -130,7 +164,16 @@ function AutoRanks.Scan()
             local name = AutoRanks.SpellName(spellID)
             local target = name and best[name]
             local oldRank = AutoRanks.Rank(spellID)
-            if target and target.spellID ~= spellID and target.rank > oldRank and oldRank == barRanks[name] then
+            local allowed = false
+            if target and target.spellID ~= spellID and oldRank > 0 and target.rank > oldRank and oldRank == barRanks[name] then
+                if isInitial then
+                    allowed = oldRank == target.rank - 1
+                else
+                    local prevRank = upgrades and upgrades[name]
+                    allowed = prevRank ~= nil and oldRank >= prevRank
+                end
+            end
+            if allowed then
                 if not AutoRanks.Place(slot, target.spellID) then
                     if AutoRanks.broken then break end
                 else
@@ -179,6 +222,7 @@ events:SetScript("OnEvent", function(_, event)
             AutoRanks.Schedule(0.5)
         end
     elseif AutoRanks.IsActive() then
+        if AutoRanks.knownRanks == nil and AutoRanks.timer then return end
         AutoRanks.Schedule(1)
     end
 end)
