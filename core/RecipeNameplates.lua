@@ -88,7 +88,7 @@ function RN.ClassMatches(classReq, playerClass)
     return false
 end
 
-function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction, playerClass)
+function RN.AddRecipeLocations(byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerClass)
     local seenNpc = {}
     local eventKey = TrainerSpells.GetRecipeEventKey and TrainerSpells:GetRecipeEventKey(data) or nil
     for _, loc in ipairs(data.sourceLocations) do
@@ -104,6 +104,7 @@ function RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFactio
             table.insert(list, {
                 spellID = spellID,
                 profession = professionKey,
+                requiredSkill = tonumber(requiredSkill) or 0,
                 icon = data.icon,
                 eventKey = eventKey,
                 phase = data.phase,
@@ -121,10 +122,10 @@ function RN.BuildIndex()
     if RN.byNpc ~= nil and RN.indexFaction == playerFaction and RN.indexRace == playerRace and RN.indexClass == playerClass then return RN.byNpc end
     local byNpc = {}
     for professionKey, skillLevels in pairs(TrainerSpellsBuiltin_ProfessionRecipe or {}) do
-        for _, recipes in pairs(skillLevels) do
+        for requiredSkill, recipes in pairs(skillLevels) do
             for spellID, data in pairs(recipes) do
                 if type(data) == "table" and type(data.sourceLocations) == "table" and RN.FactionMatches(data.faction, playerFaction) and RN.RaceMatches(data.race, playerRace) and RN.ClassMatches(data.class, playerClass) then
-                    RN.AddRecipeLocations(byNpc, professionKey, spellID, data, playerFaction, playerClass)
+                    RN.AddRecipeLocations(byNpc, professionKey, requiredSkill, spellID, data, playerFaction, playerClass)
                 end
             end
         end
@@ -147,17 +148,17 @@ function RN.RefreshOwnedProfessions()
         for slot = 1, 10 do
             local index = indices[slot]
             if index then
-                local name, _, _, _, _, _, skillLineID = GetProfessionInfo(index)
+                local name, _, skillLevel, _, _, _, skillLineID = GetProfessionInfo(index)
                 local key = TrainerSpells:GetProfessionKey(name, skillLineID)
-                if key then RN.owned[key] = true end
+                if key then RN.owned[key] = tonumber(skillLevel) or 0 end
             end
         end
     elseif GetNumSkillLines and GetSkillLineInfo then
         for index = 1, GetNumSkillLines() or 0 do
-            local name, isHeader = GetSkillLineInfo(index)
+            local name, isHeader, _, skillRank = GetSkillLineInfo(index)
             if not isHeader and name then
                 local key = TrainerSpells:GetProfessionKey(name)
-                if key then RN.owned[key] = true end
+                if key then RN.owned[key] = tonumber(skillRank) or 0 end
             end
         end
     end
@@ -189,7 +190,8 @@ function RN.ResolveIcon(npcID)
     local matchCount = 0
     local singleEntry = nil
     for _, entry in ipairs(entries) do
-        if RN.owned[entry.profession] and not RN.IsEntryHidden(entry) and not RN.IsRecipeKnown(entry.spellID, entry.profession, savedProfessions) then
+        local skill = RN.owned[entry.profession]
+        if skill ~= nil and skill >= (entry.requiredSkill or 0) and not RN.IsEntryHidden(entry) and not RN.IsRecipeKnown(entry.spellID, entry.profession, savedProfessions) then
             matchCount = matchCount + 1
             if matchCount == 1 then
                 singleEntry = entry

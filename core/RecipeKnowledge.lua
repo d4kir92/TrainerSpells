@@ -32,6 +32,24 @@ local RECIPE_SUBCLASS_TO_PROFESSION = {
     [11] = "Inscription"
 }
 
+local function IsSecret(value)
+    if issecretvalue == nil or value == nil then return false end
+    local ok, secret = pcall(issecretvalue, value)
+    return not ok or secret == true
+end
+
+local function CanAccessTable(tbl)
+    if type(tbl) ~= "table" or IsSecret(tbl) then return false end
+    if canaccesstable ~= nil then
+        local ok, accessible = pcall(canaccesstable, tbl)
+        if not ok or accessible ~= true then return false end
+    elseif issecrettable ~= nil then
+        local ok, secret = pcall(issecrettable, tbl)
+        if not ok or secret == true then return false end
+    end
+    return true
+end
+
 local function GetCharacterRecord()
     local key, name, realm = TrainerSpells:GetPlayerCharacterKey()
     if not key then return end
@@ -224,46 +242,60 @@ end
 
 local function GetRecipeSpellID(tooltipData, itemLink)
     local learnLineType = Enum and Enum.TooltipDataLineType and Enum.TooltipDataLineType.ItemSpellTriggerLearn or 38
-    for _, line in ipairs(tooltipData and tooltipData.lines or {}) do
-        if line.type == learnLineType then
-            if line.spellID then return line.spellID end
-            for _, argument in ipairs(line.args or {}) do
-                if argument.field == "spellID" and argument.intVal then return argument.intVal end
+    local lines = CanAccessTable(tooltipData) and CanAccessTable(tooltipData.lines) and tooltipData.lines or nil
+    for _, line in ipairs(lines or {}) do
+        if CanAccessTable(line) and not IsSecret(line.type) and line.type == learnLineType then
+            if line.spellID ~= nil and not IsSecret(line.spellID) then return tonumber(line.spellID) end
+            if CanAccessTable(line.args) then
+                for _, argument in ipairs(line.args) do
+                    if CanAccessTable(argument) and not IsSecret(argument.field) and argument.field == "spellID" and argument.intVal ~= nil and not IsSecret(argument.intVal) then
+                        return tonumber(argument.intVal)
+                    end
+                end
             end
         end
     end
 
-    local _, spellID
+    if itemLink == nil or IsSecret(itemLink) then return nil end
+    local ok, _, spellID
     if C_Item and C_Item.GetItemSpell then
-        _, spellID = C_Item.GetItemSpell(itemLink)
+        ok, _, spellID = pcall(C_Item.GetItemSpell, itemLink)
     elseif GetItemSpell then
-        _, spellID = GetItemSpell(itemLink)
+        ok, _, spellID = pcall(GetItemSpell, itemLink)
     end
-    return spellID
+    if not ok or IsSecret(spellID) then return nil end
+    return tonumber(spellID)
 end
 
 local function GetItemClass(itemLink)
+    if itemLink == nil or IsSecret(itemLink) then return nil, nil end
     if C_Item and C_Item.GetItemInfoInstant then
-        local _, _, _, _, _, itemClassID, itemSubclassID = C_Item.GetItemInfoInstant(itemLink)
-        return itemClassID, itemSubclassID
+        local ok, _, _, _, _, _, itemClassID, itemSubclassID = pcall(C_Item.GetItemInfoInstant, itemLink)
+        if ok and not IsSecret(itemClassID) and not IsSecret(itemSubclassID) then return itemClassID, itemSubclassID end
+        return nil, nil
     end
 
     if GetItemInfoInstant then
-        local _, _, _, _, _, itemClassID, itemSubclassID = GetItemInfoInstant(itemLink)
-        return itemClassID, itemSubclassID
+        local ok, _, _, _, _, _, itemClassID, itemSubclassID = pcall(GetItemInfoInstant, itemLink)
+        if ok and not IsSecret(itemClassID) and not IsSecret(itemSubclassID) then return itemClassID, itemSubclassID end
     end
+    return nil, nil
 end
 
 local function GetRecipeProfession(recipeID, itemSubclassID)
-    if C_TradeSkillUI and C_TradeSkillUI.GetTradeSkillLineForRecipe then
-        local _, _, professionName = pcall(C_TradeSkillUI.GetTradeSkillLineForRecipe, recipeID)
-        local professionKey = professionName and TrainerSpells:GetProfessionKey(professionName)
+    if type(recipeID) == "number" and C_TradeSkillUI and C_TradeSkillUI.GetTradeSkillLineForRecipe then
+        local ok, _, professionName = pcall(C_TradeSkillUI.GetTradeSkillLineForRecipe, recipeID)
+        local professionKey = ok and not IsSecret(professionName) and professionName and TrainerSpells:GetProfessionKey(professionName)
         if professionKey then return professionKey end
     end
 
-    for professionKey, levels in pairs(TrainerSpells_RecipeData or {}) do
-        for _, recipes in pairs(levels) do
-            if recipes[recipeID] then return professionKey end
+    if type(recipeID) == "number" then
+        for _, sourceTable in ipairs({TrainerSpellsBuiltin_ProfessionRecipe, TrainerSpellsBuiltin_Profession}) do
+            for professionKey, levels in pairs(sourceTable or {}) do
+                for _, recipes in pairs(levels) do
+                    if recipes[recipeID] then return professionKey end
+                end
+            end
         end
     end
     return RECIPE_SUBCLASS_TO_PROFESSION[itemSubclassID]
@@ -370,9 +402,13 @@ local function GetRecipeClassReq(recipeID, itemID)
 end
 
 local function GetTooltipItemID(tooltipData, itemLink)
-    local itemID = tooltipData and tooltipData.id
-    if itemID then return tonumber(itemID) end
-    if type(itemLink) == "string" then return tonumber(itemLink:match("item:(%d+)")) end
+    if CanAccessTable(tooltipData) and tooltipData.id ~= nil and not IsSecret(tooltipData.id) then
+        return tonumber(tooltipData.id)
+    end
+    if type(itemLink) == "string" and not IsSecret(itemLink) then
+        return tonumber(itemLink:match("item:(%d+)"))
+    end
+    return nil
 end
 
 local function GetSkillCapBookMax(recipeID, itemID)
@@ -412,13 +448,17 @@ local function CollectMissingCharacters(currentKey, currentRealm, professionKey,
 end
 
 local function AddRecipeKnowledgeToTooltip(tooltip, tooltipData)
-    local itemLink = tooltipData and tooltipData.hyperlink
-    if not itemLink and tooltip.GetItem then _, itemLink = tooltip:GetItem() end
-    local itemID = GetTooltipItemID(tooltipData, itemLink)
+    local safeData = CanAccessTable(tooltipData) and tooltipData or nil
+    local itemLink = safeData and not IsSecret(safeData.hyperlink) and safeData.hyperlink or nil
+    if not itemLink and tooltip and tooltip.GetItem then
+        local ok, _, link = pcall(tooltip.GetItem, tooltip)
+        if ok and not IsSecret(link) then itemLink = link end
+    end
+    local itemID = GetTooltipItemID(safeData, itemLink)
     if not itemLink and not itemID then return end
     local itemClassID, itemSubclassID = GetItemClass(itemLink or itemID)
     if itemClassID ~= RECIPE_ITEM_CLASS then return end
-    local recipeID = itemLink and GetRecipeSpellID(tooltipData, itemLink) or nil
+    local recipeID = (safeData or itemLink) and GetRecipeSpellID(safeData, itemLink) or nil
     local classReq = GetRecipeClassReq(recipeID, itemID)
     local classHint = classReq and TrainerSpells.GetRecipeClassHint and TrainerSpells:GetRecipeClassHint(classReq) or nil
     local missing = {}
@@ -483,7 +523,7 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_UPDATE" then
         ScheduleOpenProfessionSync()
     elseif event == "NEW_RECIPE_LEARNED" or event == "LEARNED_SPELL_IN_SKILL_LINE" or event == "LEARNED_SPELL_IN_TAB" then
-        local recipeID = tonumber(arg1)
+        local recipeID = not IsSecret(arg1) and tonumber(arg1) or nil
         local professionKey = recipeID and GetRecipeProfession(recipeID)
         if professionKey then
             SyncProfessionRoster()

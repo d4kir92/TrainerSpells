@@ -280,6 +280,7 @@ function RE.Refresh()
 	RE.checkedAt = GetTime and GetTime() or 0
 	if not RE.StatesDiffer(previous, RE.active) then return end
 	if TrainerSpells.RefreshRecipeMapPins then TrainerSpells:RefreshRecipeMapPins() end
+	if TrainerSpells.RefreshRecipeNameplates then TrainerSpells:RefreshRecipeNameplates() end
 	if TrainerSpells_ProfessionRefresh then TrainerSpells_ProfessionRefresh() end
 end
 

@@ -904,6 +904,7 @@ function TrainerSpells:CreateRecipeControls(parent, onChange, includeGrouping)
         hideEvents:SetScript("OnClick", function(button)
             if TrainerSpells_Character then TrainerSpells_Character.hideInactiveEventRecipes = button:GetChecked() and true or false end
             if TrainerSpells.RefreshRecipeMapPins then TrainerSpells:RefreshRecipeMapPins() end
+            if TrainerSpells.RefreshRecipeNameplates then TrainerSpells:RefreshRecipeNameplates() end
             NotifyChange()
         end)
     end
@@ -2884,7 +2885,7 @@ tradeSkillWatcher:SetScript("OnEvent", function(_, event, itemID, success)
     if (event == "TRADE_SKILL_UPDATE" or event == "TRADE_SKILL_LIST_UPDATE") and professionFrame:IsShown() then
         TrainerSpells_ProfessionRefresh()
         if not professionFrame.compendiumHost then HideNativeTradeSkillWidgets() end
-    elseif (event == "PLAYER_MONEY" or event == "UPDATE_FACTION") and professionFrame:IsShown() then
+    elseif (event == "PLAYER_MONEY" or event == "UPDATE_FACTION") and (professionFrame:IsShown() or (TrainerSpells.CompendiumProfessionView and TrainerSpells.CompendiumProfessionView.host and TrainerSpells.CompendiumProfessionView.host:IsShown())) then
         TrainerSpells_ProfessionRefresh()
     end
 end)
