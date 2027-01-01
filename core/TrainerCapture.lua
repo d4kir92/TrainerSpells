@@ -99,8 +99,8 @@ local function TrainerTitleMatchesClass(className)
     local ok, data = pcall(C_TooltipInfo.GetUnit, "npc")
     if not ok or not data or not data.lines then return false end
     for i = 2, #data.lines do
-        local text = data.lines[i].leftText
-        if type(text) == "string" and text:find(className, 1, true) then return true end
+        local text = data.lines[i] and data.lines[i].leftText
+        if type(text) == "string" and not TrainerSpells:IsSecret(text) and text:find(className, 1, true) then return true end
     end
     return false
 end

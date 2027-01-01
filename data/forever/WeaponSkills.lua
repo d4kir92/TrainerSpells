@@ -1,338 +1,52 @@
-TrainerSpellsWeaponSkills = {
-    order = {196, 197, 198, 199, 201, 202, 1180, 15590, 227, 200, 264, 266, 5011, 2567},
-    trainers = {
-        [2704] = {
-            zoneID = 1637,
-            x = 81.5,
-            y = 19.6,
-            names = {enUS = "Hanashi", koKR = "하나시", ruRU = "Ханаши", zhCN = "哈纳什", zhTW = "哈納什"},
-        },
-        [11865] = {
-            zoneID = 1537,
-            x = 61.2,
-            y = 89.5,
-            names = {deDE = "Buliwyf Steinhand", enUS = "Buliwyf Stonehand", esES = "Buliwyf Petramano", koKR = "불리위프 스톤헤드", ptBR = "Bulif Manopedra", ruRU = "Бульвайф Крепкорук", zhCN = "布里维夫·石手", zhTW = "布里維夫·石拳"},
-        },
-        [11866] = {
-            zoneID = 1657,
-            x = 57.7,
-            y = 46.0,
-            names = {deDE = "Ilyenia Mondfeuer", enUS = "Ilyenia Moonfire", esES = "Ilyenia Fuegolunar", frFR = "Ilyenia Lunéclat", koKR = "일예니아 문파이어", ptBR = "Ilyenia Flameluna", ruRU = "Илиения Лунное Пламя", zhCN = "伊琳尼雅·月火", zhTW = "伊琳尼雅·月火"},
-        },
-        [11867] = {
-            zoneID = 1519,
-            x = 63.9,
-            y = 69.1,
-            names = {enUS = "Woo Ping", koKR = "우 핑", ruRU = "Ву Пинг", zhCN = "吴平", zhTW = "吳平"},
-        },
-        [11868] = {
-            zoneID = 1637,
-            x = 81.7,
-            y = 19.6,
-            names = {enUS = "Sayoc", koKR = "사요크", ruRU = "Сайок", zhCN = "塞尤克", zhTW = "塞尤克"},
-        },
-        [11869] = {
-            zoneID = 1638,
-            x = 40.0,
-            y = 63.1,
-            names = {enUS = "Ansekhwa", koKR = "안세크화", ruRU = "Ансеква", zhCN = "安塞瓦", zhTW = "安塞瓦"},
-        },
-        [11870] = {
-            zoneID = 1497,
-            x = 57.3,
-            y = 32.8,
-            names = {enUS = "Archibald", koKR = "아키발드", ptBR = "Arquibaldo", ruRU = "Арчибальд", zhCN = "阿基巴德", zhTW = "阿基巴德"},
-        },
-        [13084] = {
-            zoneID = 1537,
-            x = 62.2,
-            y = 89.6,
-            names = {deDE = "Bixi Wobbelbonk", enUS = "Bixi Wobblebonk", esES = "Bixi Tambaleapié", frFR = "Bixi Oscillognon", koKR = "빅시 와블봉크", ptBR = "Bixi Bateagita", ruRU = "Бикси Пошатушка", zhCN = "比克斯", zhTW = "比克斯"},
-        },
-    },
-    zones = {
-        [1497] = {
-            uiMapID = 1458,
-            icon = 135766
-        },
-        [1519] = {
-            uiMapID = 1453,
-            icon = 135763
-        },
-        [1537] = {
-            uiMapID = 1455,
-            icon = 135757
-        },
-        [1637] = {
-            uiMapID = 1454,
-            icon = 135759
-        },
-        [1638] = {
-            uiMapID = 1456,
-            icon = 135765
-        },
-        [1657] = {
-            uiMapID = 1457,
-            icon = 135755
-        },
-    },
-    skills = {
-        [196] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                HUNTER = true,
-                SHAMAN = true,
-                ROGUE = true
-            },
-            locations = {
-                Alliance = {1537},
-                Horde = {1637}
-            },
-            trainers = {
-                Alliance = {11865},
-                Horde = {2704}
-            },
-        },
-        [197] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                HUNTER = true,
-                SHAMAN = true
-            },
-            locations = {
-                Alliance = {1537},
-                Horde = {1637}
-            },
-            trainers = {
-                Alliance = {11865},
-                Horde = {2704}
-            },
-        },
-        [198] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                ROGUE = true,
-                PRIEST = true,
-                SHAMAN = true,
-                DRUID = true
-            },
-            locations = {
-                Alliance = {1537},
-                Horde = {1638}
-            },
-            trainers = {
-                Alliance = {11865},
-                Horde = {11869}
-            },
-        },
-        [199] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                SHAMAN = true,
-                DRUID = true
-            },
-            locations = {
-                Alliance = {1537},
-                Horde = {1638}
-            },
-            trainers = {
-                Alliance = {11865},
-                Horde = {11869}
-            },
-        },
-        [200] = {
-            cost = 10000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                HUNTER = true,
-                DRUID = true
-            },
-            level = 20,
-            locations = {
-                Alliance = {1519},
-                Horde = {1497}
-            },
-            trainers = {
-                Alliance = {11867},
-                Horde = {11870}
-            },
-        },
-        [201] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                HUNTER = true,
-                ROGUE = true,
-                MAGE = true,
-                WARLOCK = true
-            },
-            locations = {
-                Alliance = {1519},
-                Horde = {1497}
-            },
-            trainers = {
-                Alliance = {11867},
-                Horde = {11870}
-            },
-        },
-        [202] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                PALADIN = true,
-                HUNTER = true
-            },
-            locations = {
-                Alliance = {1519},
-                Horde = {1497}
-            },
-            trainers = {
-                Alliance = {11867},
-                Horde = {11870}
-            },
-        },
-        [227] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                PRIEST = true,
-                SHAMAN = true,
-                DRUID = true,
-                WARLOCK = true,
-                MAGE = true
-            },
-            locations = {
-                Alliance = {1519, 1657},
-                Horde = {1637, 1638}
-            },
-            trainers = {
-                Alliance = {11867, 11866},
-                Horde = {2704, 11869}
-            },
-        },
-        [264] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true
-            },
-            locations = {
-                Alliance = {1657},
-                Horde = {1637}
-            },
-            trainers = {
-                Alliance = {11866},
-                Horde = {2704}
-            },
-        },
-        [266] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true
-            },
-            locations = {
-                Alliance = {1537},
-                Horde = {1638}
-            },
-            trainers = {
-                Alliance = {11865},
-                Horde = {11869}
-            },
-        },
-        [1180] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true,
-                PRIEST = true,
-                SHAMAN = true,
-                DRUID = true,
-                WARLOCK = true,
-                MAGE = true
-            },
-            locations = {
-                Alliance = {1537, 1519, 1657},
-                Horde = {1637, 1497}
-            },
-            trainers = {
-                Alliance = {13084, 11867, 11866},
-                Horde = {11868, 11870}
-            },
-        },
-        [2567] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true
-            },
-            locations = {
-                Alliance = {1537, 1657},
-                Horde = {1637}
-            },
-            trainers = {
-                Alliance = {13084, 11866},
-                Horde = {2704}
-            },
-        },
-        [5011] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true
-            },
-            locations = {
-                Alliance = {1537, 1519},
-                Horde = {1497}
-            },
-            trainers = {
-                Alliance = {13084, 11867},
-                Horde = {11870}
-            },
-        },
-        [15590] = {
-            cost = 1000,
-            classes = {
-                WARRIOR = true,
-                HUNTER = true,
-                ROGUE = true,
-                SHAMAN = true,
-                DRUID = true
-            },
-            locations = {
-                Alliance = {1537, 1657},
-                Horde = {1637}
-            },
-            trainers = {
-                Alliance = {11865, 11866},
-                Horde = {11868}
-            },
-        },
-    },
+local _, TrainerSpells = ...
+local _, _, _, tocVersion = GetBuildInfo()
+local interfaceVersion = tonumber(tocVersion) or 0
+local isForever = interfaceVersion >= 16000 and interfaceVersion < 20000
+
+local function ClassSet(...)
+    local set = {}
+    for i = 1, select("#", ...) do
+        local token = select(i, ...)
+        if token then set[token] = true end
+    end
+    return set
+end
+
+local proficiencies = {
+    {spellID = 196, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "HUNTER", "SHAMAN", (isForever or interfaceVersion >= 30000) and "ROGUE" or nil)},
+    {spellID = 197, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "HUNTER", (isForever or interfaceVersion >= 20000) and "SHAMAN" or nil)},
+    {spellID = 198, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "ROGUE", "PRIEST", "SHAMAN", "DRUID")},
+    {spellID = 199, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "DRUID", (isForever or interfaceVersion >= 20000) and "SHAMAN" or nil)},
+    {spellID = 201, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "MAGE", "WARLOCK")},
+    {spellID = 202, cost = 1000, classes = ClassSet("WARRIOR", "PALADIN", "HUNTER")},
+    {spellID = 1180, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "DRUID", "WARLOCK", "MAGE")},
+    {spellID = 15590, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE", "SHAMAN", "DRUID")},
+    {spellID = 227, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "PRIEST", "SHAMAN", "DRUID", "WARLOCK", "MAGE")},
+    {spellID = 200, cost = 10000, level = 20, classes = ClassSet("WARRIOR", "PALADIN", "HUNTER", (isForever or interfaceVersion >= 30000) and "DRUID" or nil)},
+    {spellID = 264, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE")},
+    {spellID = 266, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE")},
+    {spellID = 5011, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE")},
+    {spellID = 2567, cost = 1000, classes = ClassSet("WARRIOR", "HUNTER", "ROGUE")},
 }
 
-local _, _, _, weaponSkillsInterface = GetBuildInfo()
-weaponSkillsInterface = tonumber(weaponSkillsInterface) or 0
-if weaponSkillsInterface ~= 16001 then
-    if weaponSkillsInterface < 30000 then TrainerSpellsWeaponSkills.skills[196].classes.ROGUE = nil end
-    if weaponSkillsInterface < 20000 then
-        TrainerSpellsWeaponSkills.skills[197].classes.SHAMAN = nil
-        TrainerSpellsWeaponSkills.skills[199].classes.SHAMAN = nil
-    end
-end
+TrainerSpells.WeaponSkills = {
+    cities = {
+        [1497] = {uiMapID = 1458, icon = 135766},
+        [1519] = {uiMapID = 1453, icon = 135763},
+        [1537] = {uiMapID = 1455, icon = 135757},
+        [1637] = {uiMapID = 1454, icon = 135759},
+        [1638] = {uiMapID = 1456, icon = 135765},
+        [1657] = {uiMapID = 1457, icon = 135755},
+    },
+    masters = {
+        {npcID = 2704, fallbackName = "Hanashi", faction = "Horde", areaID = 1637, x = 81.5, y = 19.6, teaches = {196, 197, 227, 264, 2567}},
+        {npcID = 11865, fallbackName = "Buliwyf Stonehand", faction = "Alliance", areaID = 1537, x = 61.2, y = 89.5, teaches = {196, 197, 198, 199, 266, 15590}},
+        {npcID = 11866, fallbackName = "Ilyenia Moonfire", faction = "Alliance", areaID = 1657, x = 57.6, y = 46.7, teaches = {227, 264, 1180, 2567, 15590}},
+        {npcID = 11867, fallbackName = "Woo Ping", faction = "Alliance", areaID = 1519, x = 63.9, y = 69.1, teaches = {200, 201, 202, 227, 1180, 5011}},
+        {npcID = 11868, fallbackName = "Sayoc", faction = "Horde", areaID = 1637, x = 81.7, y = 19.6, teaches = {1180, 15590}},
+        {npcID = 11869, fallbackName = "Ansekhwa", faction = "Horde", areaID = 1638, x = 40.9, y = 62.7, teaches = {198, 199, 227, 266}},
+        {npcID = 11870, fallbackName = "Archibald", faction = "Horde", areaID = 1497, x = 57.3, y = 32.8, teaches = {200, 201, 202, 1180, 5011}},
+        {npcID = 13084, fallbackName = "Bixi Wobblebonk", faction = "Alliance", areaID = 1537, x = 62.2, y = 89.6, teaches = {1180, 2567, 5011}},
+    },
+    proficiencies = proficiencies,
+}

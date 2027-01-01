@@ -40,10 +40,30 @@ TrainerSpells_PetTrainerData = TrainerSpells_PetTrainerData or {}
 TrainerSpells_ProfessionData = TrainerSpells_ProfessionData or {}
 TrainerSpells_RecipeData = TrainerSpells_RecipeData or {}
 TrainerSpells:SetAddonOutput()
+
+TrainerSpells.SpellInfoCache = {}
+function TrainerSpells:GetSpellInfo(spell)
+    if spell == nil then return nil end
+    if not C_Spell or not C_Spell.GetSpellInfo then
+        if GetSpellInfo then return GetSpellInfo(spell) end
+
+        return nil
+    end
+    if type(spell) == "number" then
+        local cached = self.SpellInfoCache[spell]
+        if cached then return cached[1], cached[2], cached[3], cached[4], cached[5], cached[6], cached[7] end
+    end
+
+    local info = C_Spell.GetSpellInfo(spell)
+    if not info then return nil end
+    if type(spell) == "number" and info.name and info.name ~= "" then
+        self.SpellInfoCache[spell] = {info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID}
+    end
+    return info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID
+end
+
 local BEAST_TRAINING_SPELL_ID = 5149
-local PET_TRAINER_SKILL_LINE = ""
-local trainingSpellInfo = C_Spell.GetSpellInfo(BEAST_TRAINING_SPELL_ID)
-if trainingSpellInfo and trainingSpellInfo.name then PET_TRAINER_SKILL_LINE = trainingSpellInfo.name end
+local PET_TRAINER_SKILL_LINE = TrainerSpells:GetSpellInfo(BEAST_TRAINING_SPELL_ID) or ""
 local PROFESSION_SKILL_LINES = {}
 local PROFESSION_NAME_TO_KEY = {}
 local PROFESSION_KEY_TO_NAME = {}
@@ -132,11 +152,11 @@ function TrainerSpells:IsPlayerSpellKnown(spellID, bookRanks)
 end
 
 for key, spellID in pairs(PROFESSION_SPELLS) do
-    local spellInfo = C_Spell.GetSpellInfo(spellID)
-    if spellInfo and spellInfo.name then
-        PROFESSION_SKILL_LINES[spellInfo.name] = true
-        PROFESSION_NAME_TO_KEY[spellInfo.name] = key
-        PROFESSION_KEY_TO_NAME[key] = spellInfo.name
+    local spellName = TrainerSpells:GetSpellInfo(spellID)
+    if spellName then
+        PROFESSION_SKILL_LINES[spellName] = true
+        PROFESSION_NAME_TO_KEY[spellName] = key
+        PROFESSION_KEY_TO_NAME[key] = spellName
     end
 end
 
@@ -172,8 +192,9 @@ local PROFESSION_ICON_SPELLS = {
 
 function TrainerSpells:GetProfessionIcon(key)
     local spellID = PROFESSION_ICON_SPELLS[key] or PROFESSION_SPELLS[key]
-    local spellInfo = spellID and C_Spell.GetSpellInfo(spellID)
-    return spellInfo and spellInfo.iconID
+    if not spellID then return nil end
+    local _, _, icon = self:GetSpellInfo(spellID)
+    return icon
 end
 
 function TrainerSpells:DetectTrainerProfession()
@@ -218,36 +239,15 @@ function TrainerSpells:IsSaneSpellID(spellID)
     return type(spellID) == "number" and spellID > 0 and spellID < 2000000
 end
 
-TrainerSpells.SpellInfoCache = {}
-function TrainerSpells:GetSpellInfo(spell)
-    if spell == nil then return nil end
-    if not C_Spell or not C_Spell.GetSpellInfo then
-        if GetSpellInfo then return GetSpellInfo(spell) end
-
-        return nil
-    end
-    if type(spell) == "number" then
-        local cached = self.SpellInfoCache[spell]
-        if cached then return cached[1], cached[2], cached[3], cached[4], cached[5], cached[6], cached[7] end
-    end
-
-    local info = C_Spell.GetSpellInfo(spell)
-    if not info then return nil end
-    if type(spell) == "number" and info.name and info.name ~= "" then
-        self.SpellInfoCache[spell] = {info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID}
-    end
-    return info.name, nil, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID
-end
-
 function TrainerSpells:GetTooltipSpellID(tooltip)
-    if tooltip.GetSpell then
-        local _, spellID = tooltip:GetSpell()
-        return spellID
+    if tooltip and tooltip.GetSpell then
+        local ok, _, spellID = pcall(tooltip.GetSpell, tooltip)
+        if ok and not self:IsSecret(spellID) then return spellID end
     end
 
-    if TooltipUtil and TooltipUtil.GetDisplayedSpell then
-        local _, spellID = TooltipUtil.GetDisplayedSpell(tooltip)
-        return spellID
+    if tooltip and TooltipUtil and TooltipUtil.GetDisplayedSpell then
+        local ok, _, spellID = pcall(TooltipUtil.GetDisplayedSpell, tooltip)
+        if ok and not self:IsSecret(spellID) then return spellID end
     end
 end
 

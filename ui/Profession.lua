@@ -416,8 +416,8 @@ end
 
 function professionPicker.GetSpecName(spec)
     for _, spellID in ipairs(spec.spells) do
-        local spellInfo = C_Spell.GetSpellInfo(spellID)
-        if spellInfo and spellInfo.name and spellInfo.name ~= "" then return spellInfo.name end
+        local spellName = TrainerSpells:GetSpellInfo(spellID)
+        if spellName and spellName ~= "" then return spellName end
     end
     return spec.name
 end

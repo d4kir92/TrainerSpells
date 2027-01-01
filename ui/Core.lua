@@ -972,9 +972,9 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, tooltipData)
             if not pendingItemTooltipExtra then return end
             local itemID = tooltipData and tooltipData.id
-            if not itemID and tooltip.GetItem then
-                local _, link = tooltip:GetItem()
-                itemID = link and tonumber(link:match("item:(%d+)"))
+            if not itemID and tooltip and tooltip.GetItem then
+                local ok, _, link = pcall(tooltip.GetItem, tooltip)
+                if ok and type(link) == "string" and not TrainerSpells:IsSecret(link) then itemID = tonumber(link:match("item:(%d+)")) end
             end
             AddItemTooltipExtra(tooltip, itemID)
         end)
@@ -988,8 +988,8 @@ end
 if not (TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item) and GameTooltip:HasScript("OnTooltipSetItem") then
     GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
         if not pendingItemTooltipExtra then return end
-        local _, link = tooltip:GetItem()
-        local itemID = link and tonumber(link:match("item:(%d+)"))
+        local ok, _, link = pcall(tooltip.GetItem, tooltip)
+        local itemID = ok and type(link) == "string" and not TrainerSpells:IsSecret(link) and tonumber(link:match("item:(%d+)")) or nil
         if AddItemTooltipExtra(tooltip, itemID) then tooltip:Show() end
     end)
 end

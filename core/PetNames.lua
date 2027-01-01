@@ -62,8 +62,8 @@ end
 
 local rawPetSummonNames = {}
 for _, spellID in ipairs(PET_SUMMON_SPELL_IDS) do
-    local spellInfo = C_Spell.GetSpellInfo(spellID)
-    if spellInfo and spellInfo.name then rawPetSummonNames[spellID] = spellInfo.name end
+    local spellName = TrainerSpells:GetSpellInfo(spellID)
+    if spellName then rawPetSummonNames[spellID] = spellName end
 end
 
 local PET_NAMES = StripCommonAffixes(rawPetSummonNames)

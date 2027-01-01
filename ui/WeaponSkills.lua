@@ -1,12 +1,53 @@
 local _, TrainerSpells = ...
-local weaponData = TrainerSpellsWeaponSkills
+local weaponData = TrainerSpells.WeaponSkills
 if not weaponData then return end
 
 local classFrame = TrainerSpells.ClassFrame
 local orderBySpellID = {}
-local localeAliases = {enGB = "enUS", esMX = "esES"}
-for index, spellID in ipairs(weaponData.order) do
-    orderBySpellID[spellID] = index
+local mastersBySkill = {}
+local localizedMasterNames = {}
+
+for index, skill in ipairs(weaponData.proficiencies) do
+    orderBySpellID[skill.spellID] = index
+end
+
+for _, master in ipairs(weaponData.masters) do
+    for _, spellID in ipairs(master.teaches) do
+        mastersBySkill[spellID] = mastersBySkill[spellID] or {}
+        mastersBySkill[spellID][master.faction] = mastersBySkill[spellID][master.faction] or {}
+        table.insert(mastersBySkill[spellID][master.faction], master)
+    end
+end
+
+local function ResolveMasterName(npcID, fallbackName)
+    local cached = localizedMasterNames[npcID]
+    if cached then return cached end
+    local link = "unit:Creature-0-0-0-0-" .. tostring(npcID) .. "-0"
+    local resolved
+    if C_TooltipInfo and C_TooltipInfo.GetHyperlink then
+        local ok, info = pcall(C_TooltipInfo.GetHyperlink, link)
+        if ok and type(info) == "table" and type(info.lines) == "table" and info.lines[1] then
+            local text = info.lines[1].leftText
+            if type(text) == "string" and text ~= "" and not TrainerSpells:IsSecret(text) then resolved = text end
+        end
+    elseif TrainerSpells.ScanTooltip and TrainerSpells.ScanTooltip.SetHyperlink then
+        local ok = pcall(function()
+            TrainerSpells.ScanTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
+            TrainerSpells.ScanTooltip:SetHyperlink(link)
+            local left = _G["TrainerSpellsScanTooltipTextLeft1"]
+            local text = left and left:GetText()
+            if type(text) == "string" and text ~= "" and not TrainerSpells:IsSecret(text) then resolved = text end
+            TrainerSpells.ScanTooltip:Hide()
+        end)
+        if not ok then resolved = nil end
+    end
+
+    if resolved then
+        localizedMasterNames[npcID] = resolved
+        return resolved
+    end
+
+    return fallbackName
 end
 
 local function IsWeaponSkillKnown(spellID)
@@ -19,23 +60,21 @@ local function IsWeaponSkillKnown(spellID)
     return IsPlayerSpell and IsPlayerSpell(spellID) or false
 end
 
-local function BuildLocations(skill, faction)
+local function BuildLocations(spellID, faction)
     local locations = {}
-    local trainerIDs = skill.trainers and skill.trainers[faction]
-    local locale = localeAliases[GetLocale()] or GetLocale()
-    for _, trainerID in ipairs(trainerIDs or {}) do
-        local trainer = weaponData.trainers and weaponData.trainers[trainerID]
-        local zone = trainer and weaponData.zones[trainer.zoneID]
-        if zone then
+    local list = mastersBySkill[spellID] and mastersBySkill[spellID][faction]
+    for _, master in ipairs(list or {}) do
+        local city = weaponData.cities[master.areaID]
+        if city then
             table.insert(locations, {
-                id = trainer.zoneID,
-                icon = zone.icon,
-                name = C_Map.GetAreaInfo(trainer.zoneID) or tostring(trainer.zoneID),
-                uiMapID = zone.uiMapID,
-                npcID = trainerID,
-                npcName = trainer.names[locale] or trainer.names.enUS,
-                x = trainer.x,
-                y = trainer.y,
+                id = master.areaID,
+                icon = city.icon,
+                name = C_Map.GetAreaInfo(master.areaID) or tostring(master.areaID),
+                uiMapID = city.uiMapID,
+                npcID = master.npcID,
+                npcName = ResolveMasterName(master.npcID, master.fallbackName),
+                x = master.x,
+                y = master.y,
             })
         end
     end
@@ -157,19 +196,18 @@ function TrainerSpells:BuildWeaponSkillItems(items, searchText, selectedLevel)
     local classToken = select(2, UnitClass("player"))
     local faction = UnitFactionGroup("player")
     local entries = {}
-    for _, spellID in ipairs(weaponData.order) do
-        local skill = weaponData.skills[spellID]
-        if skill and skill.classes[classToken] then
-            local name, _, icon = TrainerSpells:GetSpellInfo(spellID)
-            local locations = BuildLocations(skill, faction)
+    for _, skill in ipairs(weaponData.proficiencies) do
+        if skill.classes[classToken] then
+            local name, _, icon = TrainerSpells:GetSpellInfo(skill.spellID)
+            local locations = BuildLocations(skill.spellID, faction)
             if name and icon and #locations > 0 then
                 table.insert(entries, {
-                    spellID = spellID,
+                    spellID = skill.spellID,
                     name = name,
                     icon = icon,
                     level = skill.level or 1,
                     cost = skill.cost,
-                    known = IsWeaponSkillKnown(spellID),
+                    known = IsWeaponSkillKnown(skill.spellID),
                     locations = locations,
                 })
             end

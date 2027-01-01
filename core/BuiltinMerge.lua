@@ -24,8 +24,8 @@ local function RelocalizeProfessionData()
             local builtin = builtinLevels and builtinLevels[skillReq]
             if builtin then
                 for spellID, data in pairs(builtin) do
-                    local spellInfo = C_Spell.GetSpellInfo(spellID)
-                    if spellInfo and spellInfo.name and data.icon then builtinIcons[data.icon] = builtinIcons[data.icon] == nil and spellInfo.name or false end
+                    local spellName = TrainerSpells:GetSpellInfo(spellID)
+                    if spellName and data.icon then builtinIcons[data.icon] = builtinIcons[data.icon] == nil and spellName or false end
                 end
             end
             for name, entry in pairs(bucket) do
@@ -33,8 +33,7 @@ local function RelocalizeProfessionData()
                 if type(entry) ~= "table" or entry.rankRow then
                     localized = nil
                 elseif entry.spellID then
-                    local spellInfo = C_Spell.GetSpellInfo(entry.spellID)
-                    localized = spellInfo and spellInfo.name
+                    localized = TrainerSpells:GetSpellInfo(entry.spellID)
                 elseif entry.icon and builtinIcons[entry.icon] and bucket[builtinIcons[entry.icon]] then
                     localized = builtinIcons[entry.icon]
                 end
@@ -157,8 +156,7 @@ function TrainerSpells:MergeBuiltinData()
             for skillReq, recipes in pairs(skillLevels) do
                 local bucket = TrainerSpells:EnsureProfessionPath(profession, skillReq)
                 for spellID, data in pairs(recipes) do
-                    local spellInfo = C_Spell.GetSpellInfo(spellID)
-                    local name = spellInfo and spellInfo.name
+                    local name = TrainerSpells:GetSpellInfo(spellID)
                     if name then
                         if bucket[name] == nil then
                             bucket[name] = {
@@ -186,8 +184,7 @@ function TrainerSpells:MergeBuiltinData()
             for skillReq, recipes in pairs(skillLevels) do
                 local bucket = TrainerSpells:EnsureRecipePath(profession, skillReq)
                 for spellID, data in pairs(recipes) do
-                    local spellInfo = C_Spell.GetSpellInfo(spellID)
-                    local name = spellInfo and spellInfo.name
+                    local name = TrainerSpells:GetSpellInfo(spellID)
                     if name and not IsTrainerTaught(profession, name) then
                         if bucket[name] == nil then
                             bucket[name] = {
