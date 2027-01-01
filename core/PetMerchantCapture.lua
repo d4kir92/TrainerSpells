@@ -1,12 +1,19 @@
 local _, TrainerSpells = ...
 local function DetectPetFromTooltip(tooltip)
-    for i = 1, tooltip:NumLines() do
-        local fs = _G[tooltip:GetName() .. "TextLeft" .. i]
-        local text = fs and fs:GetText()
-        local petWord = text and text:match("Teaches%s+(%S+)") or text and text:match("Lehrt%s+(%S+)")
-        if petWord then
-            for _, pet in pairs(TrainerSpells.PetNames) do
-                if petWord:lower() == pet:lower() then return pet end
+    if not tooltip or not tooltip.NumLines or not tooltip.GetName then return nil end
+    local okLines, numLines = pcall(tooltip.NumLines, tooltip)
+    local okName, tipName = pcall(tooltip.GetName, tooltip)
+    if not okLines or not okName or TrainerSpells:IsSecret(numLines) or TrainerSpells:IsSecret(tipName) or type(numLines) ~= "number" or type(tipName) ~= "string" then return nil end
+    for i = 1, numLines do
+        local fs = _G[tipName .. "TextLeft" .. i]
+        local okText, text = false, nil
+        if fs and fs.GetText then okText, text = pcall(fs.GetText, fs) end
+        if okText and type(text) == "string" and not TrainerSpells:IsSecret(text) then
+            local petWord = text:match("Teaches%s+(%S+)") or text:match("Lehrt%s+(%S+)")
+            if petWord then
+                for _, pet in pairs(TrainerSpells.PetNames) do
+                    if petWord:lower() == pet:lower() then return pet end
+                end
             end
         end
     end
@@ -99,11 +106,17 @@ end
 
 local function OnTooltipSetItem(self)
     local pet = DetectPetFromTooltip(self)
-    local family = UnitCreatureFamily("pet")
     if not pet then return end
-    local itemName, itemLink = self:GetItem()
-    local rankNum = itemName and tonumber(itemName:match("%(.-(%d+)%)"))
-    local spellName = itemLink and C_Item and C_Item.GetItemSpell(itemLink)
+    local family = UnitCreatureFamily and UnitCreatureFamily("pet")
+    if TrainerSpells:IsSecret(family) then family = nil end
+    if not self.GetItem then return end
+    local okItem, itemName, itemLink = pcall(self.GetItem, self)
+    if not okItem or TrainerSpells:IsSecret(itemName) or TrainerSpells:IsSecret(itemLink) then return end
+    local rankNum = type(itemName) == "string" and tonumber(itemName:match("%(.-(%d+)%)")) or nil
+    local getItemSpell = (C_Item and C_Item.GetItemSpell) or GetItemSpell
+    local okSpell, spellName = false, nil
+    if itemLink and getItemSpell then okSpell, spellName = pcall(getItemSpell, itemLink) end
+    if not okSpell or TrainerSpells:IsSecret(spellName) then return end
     local spellID = FindPetSpellIDByNameAndRank(pet, spellName, rankNum)
     if not spellID then return end
     local isPetSpellKnown = TrainerSpells:IsPetSpellKnown(spellID, family)
@@ -123,7 +136,7 @@ if GameTooltip:HasScript("OnTooltipSetItem") then GameTooltip:HookScript("OnTool
 local function ReadPetBook()
     if not UnitExists("pet") then return end
     local dead = UnitIsDead and UnitIsDead("pet")
-    if dead == true and not TrainerSpells:IsSecret(dead) then return end
+    if not TrainerSpells:IsSecret(dead) and dead == true then return end
     local petSpells, petSpellIDs = {}, {}
     local function RankFromText(text)
         if type(text) ~= "string" or TrainerSpells:IsSecret(text) then return nil end
