@@ -21,7 +21,7 @@ f:SetScript("OnEvent", function(self, event, arg1)
         TrainerSpells_Character.collapsedGroups = TrainerSpells_Character.collapsedGroups or {}
         TrainerSpells_Character.learnedSpellsPet = TrainerSpells_Character.learnedSpellsPet or {}
         if TrainerSpells_Character.showIgnoredInTrainer == nil then TrainerSpells_Character.showIgnoredInTrainer = false end
-        TrainerSpells_Character.rowHeight = TrainerSpells_Character.rowHeight or 16
+        TrainerSpells_Character.rowHeight = TrainerSpells_Character.rowHeight or 32
         TrainerSpells_PetData = TrainerSpells_PetData or {}
         TrainerSpells_PetTrainerData = TrainerSpells_PetTrainerData or {}
         TrainerSpells_ProfessionData = TrainerSpells_ProfessionData or {}
@@ -38,8 +38,8 @@ f:SetScript("OnEvent", function(self, event, arg1)
         self:UnregisterEvent(event)
         if TrainerSpells.WhatsNew then TrainerSpells.WhatsNew:ShowIfNew() end
     elseif event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then
-        if TrainerSpells.DebugTrainerEnabled then TrainerSpells:EnableTrainerDebugFilters() end
-        do
+        if TrainerSpells.DebugTrainerEnabled then
+            TrainerSpells:EnableTrainerDebugFilters()
             local isTradeskill = IsTradeskillTrainer and IsTradeskillTrainer()
             local professionKey, professionSkillLine
             if isTradeskill then professionKey, professionSkillLine = TrainerSpells:DetectTrainerProfession() end
