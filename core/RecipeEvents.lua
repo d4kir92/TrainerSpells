@@ -48,6 +48,19 @@ local RE = {
 		aq = "LID_PHASE_AQ",
 		naxx = "LID_PHASE_NAXX",
 	},
+	removedInCataSpecs = {
+		[9787] = true,
+		[9788] = true,
+		[10656] = true,
+		[10658] = true,
+		[10660] = true,
+		[17039] = true,
+		[17040] = true,
+		[17041] = true,
+		[26797] = true,
+		[26798] = true,
+		[26801] = true,
+	},
 	factionFallbackNames = {
 		[59] = "Thorium Brotherhood",
 		[92] = "Gelkis Clan Centaur",
@@ -449,6 +462,67 @@ function TrainerSpells:GetRecipeReputationHints(entry, loc)
 	end
 
 	return #hints > 0 and hints or nil
+end
+
+function RE.IsSpecRemovedInClient(spellID)
+	if not RE.removedInCataSpecs[spellID] then return false end
+	local _, _, _, tocVersion = GetBuildInfo()
+
+	return (tonumber(tocVersion) or 0) >= 40000
+end
+
+function TrainerSpells:IsRequirementSpellKnown(spellID)
+	if type(spellID) ~= "number" then return true end
+	if RE.IsSpecRemovedInClient(spellID) then return true end
+	if IsPlayerSpell then
+		local ok, known = pcall(IsPlayerSpell, spellID)
+		if ok and known then return true end
+	end
+	if C_SpellBook and C_SpellBook.IsSpellKnown then
+		local ok, known = pcall(C_SpellBook.IsSpellKnown, spellID)
+		if ok and known then return true end
+	end
+	if IsSpellKnown then
+		local ok, known = pcall(IsSpellKnown, spellID)
+		if ok and known then return true end
+	end
+
+	return false
+end
+
+function TrainerSpells:MeetsRecipeRequirements(requires)
+	if type(requires) ~= "table" or #requires == 0 then return true end
+	for _, reqSpellID in ipairs(requires) do
+		if not self:IsRequirementSpellKnown(reqSpellID) then return false end
+	end
+
+	return true
+end
+
+function TrainerSpells:GetRecipeRequirementHints(requires)
+	if type(requires) ~= "table" or #requires == 0 then return nil end
+	local hints, seen = {}, {}
+	for _, reqSpellID in ipairs(requires) do
+		if not RE.IsSpecRemovedInClient(reqSpellID) and not seen[reqSpellID] then
+			seen[reqSpellID] = true
+			local name = self.GetSpellInfo and self:GetSpellInfo(reqSpellID) or ("#" .. tostring(reqSpellID))
+			local met = self:IsRequirementSpellKnown(reqSpellID)
+			local color = met and "|cff40ff40" or "|cffff3333"
+			table.insert(hints, color .. self:Trans("LID_REQUIRES") .. ": " .. name .. "|r")
+		end
+	end
+
+	return #hints > 0 and hints or nil
+end
+
+function TrainerSpells:HasGossipLocation(entry, loc)
+	if type(loc) == "table" then return loc.gossip == true end
+	if type(entry) ~= "table" or type(entry.sourceLocations) ~= "table" then return false end
+	for _, location in ipairs(entry.sourceLocations) do
+		if type(location) == "table" and location.gossip == true then return true end
+	end
+
+	return false
 end
 
 local frame = CreateFrame("Frame")

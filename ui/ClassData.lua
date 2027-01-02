@@ -105,6 +105,7 @@ end
 function TrainerSpells:FormatSourceLocationsText(locations)
     local vendors, seenVendors = {}, {}
     local teachers, seenTeachers = {}, {}
+    local gossips, seenGossips = {}, {}
     local drops, seenDrops = {}, {}
     local quests, seenQuests = {}, {}
     for _, loc in ipairs(locations or {}) do
@@ -113,6 +114,12 @@ function TrainerSpells:FormatSourceLocationsText(locations)
             if not seenQuests[name] then
                 seenQuests[name] = true
                 table.insert(quests, name)
+            end
+        elseif loc.gossip then
+            local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName
+            if label and not seenGossips[label] then
+                seenGossips[label] = true
+                table.insert(gossips, label)
             end
         elseif loc.taught then
             local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName
@@ -137,6 +144,7 @@ function TrainerSpells:FormatSourceLocationsText(locations)
     local parts = {}
     if #vendors > 0 then table.insert(parts, "Sold by " .. table.concat(vendors, ", ")) end
     if #teachers > 0 then table.insert(parts, "Taught by " .. table.concat(teachers, ", ")) end
+    if #gossips > 0 then table.insert(parts, "Talk to " .. table.concat(gossips, ", ")) end
     if #drops > 0 then table.insert(parts, "Dropped by " .. table.concat(drops, ", ")) end
     if #quests > 0 then table.insert(parts, "Quest reward: " .. table.concat(quests, ", ")) end
     return parts
@@ -149,7 +157,7 @@ local function ExtractNonLocationSourceParts(rawSource)
     while true do
         local sepStart, sepEnd = rawSource:find(" / ", start, true)
         local segment = sepStart and rawSource:sub(start, sepStart - 1) or rawSource:sub(start)
-        if segment ~= "" and not segment:find("^Sold by ") and not segment:find("^Taught by ") and not segment:find("^Dropped by ") and not segment:find("^Quest reward:") then
+        if segment ~= "" and not segment:find("^Sold by ") and not segment:find("^Taught by ") and not segment:find("^Talk to ") and not segment:find("^Dropped by ") and not segment:find("^Quest reward:") then
             table.insert(parts, segment)
         end
         if not sepStart then break end
@@ -448,6 +456,19 @@ local function FinalizeGroups(allEntries, knownMaxRank, searchText, selectedLeve
         if reqCtx then
             reqCtx.checkSpellReqs = entry.level <= selectedLevel
             hasMissingReq, missingReqs = TrainerSpells:GetMissingRequirements(entry, talentNames, learnedTalents, reqCtx)
+        elseif professionKey and type(entry.requires) == "table" and #entry.requires > 0 and TrainerSpells.IsRequirementSpellKnown then
+            local seenReq
+            for _, reqSpellID in ipairs(entry.requires) do
+                if not TrainerSpells:IsRequirementSpellKnown(reqSpellID) and (not seenReq or not seenReq[reqSpellID]) then
+                    if not missingReqs then
+                        missingReqs, seenReq = {}, {}
+                    end
+                    seenReq[reqSpellID] = true
+                    local reqName = TrainerSpells:GetSpellInfo(reqSpellID) or ("#" .. tostring(reqSpellID))
+                    table.insert(missingReqs, reqName)
+                    hasMissingReq = true
+                end
+            end
         end
 
         entry.missingRequirements = missingReqs

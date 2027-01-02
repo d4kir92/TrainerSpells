@@ -110,6 +110,7 @@ function RN.AddRecipeLocations(byNpc, professionKey, requiredSkill, spellID, dat
                 phase = data.phase,
                 repFactionID = loc.repFactionID or data.repFactionID,
                 repStanding = loc.repStanding or data.repStanding,
+                requires = data.requires,
             })
         end
     end
@@ -173,6 +174,7 @@ function RN.IsRecipeKnown(spellID, professionKey, savedProfessions)
 end
 
 function RN.IsEntryHidden(entry)
+    if entry.requires ~= nil and TrainerSpells.MeetsRecipeRequirements ~= nil and not TrainerSpells:MeetsRecipeRequirements(entry.requires) then return true end
     if entry.eventKey ~= nil and TrainerSpells.IsRecipeEventHidden ~= nil and TrainerSpells:IsRecipeEventHidden(entry.eventKey) then return true end
     if entry.phase ~= nil and TrainerSpells.IsRecipePhaseHidden ~= nil and TrainerSpells:IsRecipePhaseHidden(entry.phase) then return true end
     if entry.repFactionID ~= nil and entry.repStanding ~= nil and TrainerSpells.IsRecipeReputationHidden ~= nil and TrainerSpells:IsRecipeReputationHidden(entry.repFactionID, entry.repStanding) then return true end

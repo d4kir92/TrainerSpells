@@ -793,12 +793,13 @@ local recipeGrouping = {
     sourceTypes = {
         vendor = {key = "vendor", label = "LID_SOURCETYPE_VENDOR", bucket = 1},
         taught = {key = "taught", label = "LID_SOURCETYPE_TRAINER", bucket = 2},
-        quest = {key = "quest", label = "LID_QUEST_SPELL", bucket = 3},
-        drop = {key = "drop", label = "LID_SOURCETYPE_DROP", bucket = 4},
-        worldDrop = {key = "worldDrop", label = "LID_SOURCETYPE_WORLDDROP", bucket = 5},
-        discovery = {key = "discovery", label = "LID_SOURCETYPE_DISCOVERY", bucket = 6},
-        other = {key = "other", label = "LID_SOURCETYPE_OTHER", bucket = 7},
-        unknown = {key = "unknown", label = "LID_UNKNOWNSOURCE", bucket = 8},
+        gossip = {key = "gossip", label = "LID_SOURCETYPE_GOSSIP", bucket = 3},
+        quest = {key = "quest", label = "LID_QUEST_SPELL", bucket = 4},
+        drop = {key = "drop", label = "LID_SOURCETYPE_DROP", bucket = 5},
+        worldDrop = {key = "worldDrop", label = "LID_SOURCETYPE_WORLDDROP", bucket = 6},
+        discovery = {key = "discovery", label = "LID_SOURCETYPE_DISCOVERY", bucket = 7},
+        other = {key = "other", label = "LID_SOURCETYPE_OTHER", bucket = 8},
+        unknown = {key = "unknown", label = "LID_UNKNOWNSOURCE", bucket = 9},
     },
     updaters = {},
 }
@@ -1052,11 +1053,11 @@ function recipeGrouping.GetSourceTypeTargets(entry)
     if type(locations) == "table" and #locations > 0 then
         local byType = {}
         for _, loc in ipairs(locations) do
-            local typeKey = loc.questID and "quest" or loc.taught and "taught" or loc.drop and "drop" or "vendor"
+            local typeKey = loc.questID and "quest" or loc.gossip and "gossip" or loc.taught and "taught" or loc.drop and "drop" or "vendor"
             byType[typeKey] = byType[typeKey] or {}
             table.insert(byType[typeKey], loc)
         end
-        for _, typeKey in ipairs({"vendor", "taught", "quest", "drop"}) do
+        for _, typeKey in ipairs({"vendor", "taught", "gossip", "quest", "drop"}) do
             local locs = byType[typeKey]
             if locs and #locs > 0 then
                 local spec = recipeGrouping.sourceTypes[typeKey]
@@ -1079,6 +1080,8 @@ function recipeGrouping.GetSourceTypeTargets(entry)
             spec = recipeGrouping.sourceTypes.vendor
         elseif src:find("^Taught by ") then
             spec = recipeGrouping.sourceTypes.taught
+        elseif src:find("^Talk to ") then
+            spec = recipeGrouping.sourceTypes.gossip
         elseif src:find("^Quest") then
             spec = recipeGrouping.sourceTypes.quest
         elseif src:lower():find("world drop", 1, true) or src:find("^Widespread rare BoE drop") then
@@ -1110,7 +1113,7 @@ local function GetRecipeSourceTargets(entry)
                 if not seenVendors[targetPrefix .. vendorID] then
                     seenVendors[targetPrefix .. vendorID] = true
                     local label = loc.npcName and loc.zoneName and (loc.npcName .. " (" .. loc.zoneName .. ")") or loc.npcName or loc.zoneName or TrainerSpells:Trans("LID_SOURCE")
-                    local prefix = loc.drop and "Dropped by " or loc.taught and "Taught by " or "Sold by "
+                    local prefix = loc.drop and "Dropped by " or loc.gossip and "Talk to " or loc.taught and "Taught by " or "Sold by "
                     local vendorSource = (loc.npcName or loc.zoneName) and (prefix .. label) or entry.source
                     table.insert(targets, {key = targetPrefix .. vendorID, label = label, bucket = loc.drop and 3 or 1, entry = CloneRecipeEntryWithLocations(entry, {loc}, vendorSource)})
                 end
@@ -1135,7 +1138,7 @@ local function GetRecipeSourceTargets(entry)
             table.insert(targets, {key = "unknown", label = TrainerSpells:Trans("LID_UNKNOWNSOURCE"), bucket = 4, entry = entry})
         elseif src:find("^Quest") then
             table.insert(targets, {key = "quest", label = TrainerSpells:Trans("LID_QUEST_SPELL"), bucket = 2, entry = entry})
-        elseif src:find("^Sold by ") or src:find("^Taught by ") then
+        elseif src:find("^Sold by ") or src:find("^Taught by ") or src:find("^Talk to ") then
             table.insert(targets, {key = "sold_" .. src, label = src, bucket = 1, entry = entry})
         elseif src:find("^Dropped by ") then
             table.insert(targets, {key = "drop_" .. src, label = src, bucket = 3, entry = entry})

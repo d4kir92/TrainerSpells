@@ -1253,6 +1253,38 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
+            [23486] = {
+                icon = "Interface\\Icons\\inv_misc_enggizmos_07",
+                requires = {20222},
+                source = "Talk to Zap Farflinger (Winterspring)",
+                sourceLocations = {
+                    {
+                        npcID = 14742,
+                        npcName = "Zap Farflinger",
+                        gossip = true,
+                        uiMapID = 1452,
+                        zoneName = "Winterspring",
+                        x = 61.2,
+                        y = 37.6,
+                    },
+                },
+            },
+            [23489] = {
+                icon = "Interface\\Icons\\inv_misc_enggizmos_12",
+                requires = {20219},
+                source = "Talk to Jhordy Lapforge (Tanaris)",
+                sourceLocations = {
+                    {
+                        npcID = 14743,
+                        npcName = "Jhordy Lapforge",
+                        gossip = true,
+                        uiMapID = 1446,
+                        zoneName = "Tanaris",
+                        x = 52.3,
+                        y = 26.9,
+                    },
+                },
+            },
         },
         [265] = {
             [19793] = {

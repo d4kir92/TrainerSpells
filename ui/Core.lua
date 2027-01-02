@@ -895,6 +895,15 @@ function TrainerSpells:ShowIgnoreMenu(anchor, entry)
 end
 
 local function AddRecipeMetaTooltips(tooltip, entry, loc)
+    if TrainerSpells.HasGossipLocation and TrainerSpells:HasGossipLocation(entry, loc) then
+        tooltip:AddLine("|TInterface\\GossipFrame\\GossipGossipIcon:14:14|t " .. TrainerSpells:Trans("LID_RECIPE_GOSSIP_HINT"), 1, 1, 1, true)
+    end
+    if type(entry) == "table" and entry.professionKey and entry.requires and TrainerSpells.GetRecipeRequirementHints then
+        local reqHints = TrainerSpells:GetRecipeRequirementHints(entry.requires)
+        if reqHints then
+            for _, hint in ipairs(reqHints) do tooltip:AddLine(hint, 1, 1, 1, true) end
+        end
+    end
     local repHints = TrainerSpells.GetRecipeReputationHints and TrainerSpells:GetRecipeReputationHints(entry, loc)
     if repHints then
         for _, hint in ipairs(repHints) do tooltip:AddLine(hint, 1, 1, 1, true) end
@@ -910,7 +919,8 @@ local function AddSpellTooltipExtra(tooltip, spellID)
     if not extra or tooltip ~= GameTooltip then return false end
     if TrainerSpells:IsSecret(spellID) then return false end
     if spellID ~= extra.spellID then return false end
-    if extra.missingRequirements and #extra.missingRequirements > 0 then tooltip:AddLine(TrainerSpells:Trans("LID_REQUIRES") .. ": " .. table.concat(extra.missingRequirements, ", "), 1, 0.2, 0.2, true) end
+    local profHandlesReq = extra.recipeEntry and extra.recipeEntry.professionKey and extra.recipeEntry.requires and TrainerSpells.GetRecipeRequirementHints
+    if not profHandlesReq and extra.missingRequirements and #extra.missingRequirements > 0 then tooltip:AddLine(TrainerSpells:Trans("LID_REQUIRES") .. ": " .. table.concat(extra.missingRequirements, ", "), 1, 0.2, 0.2, true) end
     if extra.showCost then
         local canAfford = not extra.cost or extra.cost == 0 or (GetMoney() or 0) >= extra.cost
         local costColor = canAfford and "|cffffffff" or "|cffff3333"
@@ -1651,6 +1661,9 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 if locationInfo.questID then
                     button.icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon")
                     button.icon:SetTexCoord(0, 1, 0, 1)
+                elseif locationInfo.gossip then
+                    button.icon:SetTexture("Interface\\GossipFrame\\GossipGossipIcon")
+                    button.icon:SetTexCoord(0, 1, 0, 1)
                 else
                     button.icon:SetTexture("Interface\\Icons\\INV_Misc_Map_01")
                     button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
@@ -1849,6 +1862,9 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 if locationInfo.questID then
                     button.icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon")
                     button.icon:SetTexCoord(0, 1, 0, 1)
+                elseif locationInfo.gossip then
+                    button.icon:SetTexture("Interface\\GossipFrame\\GossipGossipIcon")
+                    button.icon:SetTexCoord(0, 1, 0, 1)
                 else
                     button.icon:SetTexture("Interface\\Icons\\INV_Misc_Map_01")
                     button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
@@ -1911,7 +1927,8 @@ function TrainerSpells:InitScrollRow(rowFrame, elementData, rowHeight)
                 pendingSpellTooltipExtra = nil
                 pendingItemTooltipExtra = nil
                 GameTooltip:SetText(entry.name)
-                if entry.missingRequirements and #entry.missingRequirements > 0 then GameTooltip:AddLine(TrainerSpells:Trans("LID_REQUIRES") .. ": " .. table.concat(entry.missingRequirements, ", "), 1, 0.2, 0.2, true) end
+                local profHandlesReq = entry.professionKey and entry.requires and TrainerSpells.GetRecipeRequirementHints
+                if not profHandlesReq and entry.missingRequirements and #entry.missingRequirements > 0 then GameTooltip:AddLine(TrainerSpells:Trans("LID_REQUIRES") .. ": " .. table.concat(entry.missingRequirements, ", "), 1, 0.2, 0.2, true) end
                 if showCost then
                     local canAfford = not entry.cost or entry.cost == 0 or (GetMoney() or 0) >= entry.cost
                     local costColor = canAfford and "|cffffffff" or "|cffff3333"

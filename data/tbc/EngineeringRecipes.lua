@@ -346,6 +346,38 @@ TrainerSpellsBuiltin_AddProfessionRecipes(
                     },
                 },
             },
+            [36954] = {
+                icon = "Interface\\Icons\\inv_misc_enggizmos_07",
+                requires = {20222},
+                source = "Talk to Kablamm Farflinger (Netherstorm)",
+                sourceLocations = {
+                    {
+                        npcID = 21493,
+                        npcName = "Kablamm Farflinger",
+                        gossip = true,
+                        uiMapID = 1953,
+                        zoneName = "Netherstorm",
+                        x = 32,
+                        y = 63,
+                    },
+                },
+            },
+            [36955] = {
+                icon = "Interface\\Icons\\inv_misc_enggizmos_12",
+                requires = {20219},
+                source = "Talk to Smiles O'Byron (Blade's Edge Mountains)",
+                sourceLocations = {
+                    {
+                        npcID = 21494,
+                        npcName = "Smiles O'Byron",
+                        gossip = true,
+                        uiMapID = 1949,
+                        zoneName = "Blade's Edge Mountains",
+                        x = 60.3,
+                        y = 65.2,
+                    },
+                },
+            },
         },
         [355] = {
             [30556] = {
